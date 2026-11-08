@@ -9,7 +9,7 @@ html, body {
     background-color: #ddd;
     height: 100vh;
 }
-ul, li {
+h1, h2, h3, ul, li {
     margin: 0;
     padding: 0;
 }
@@ -19,6 +19,11 @@ a {
 }
 a:hover {
     text-decoration: underline;
+}
+
+.content-container {
+    display: flex;
+    justify-content: center;
 }
 
 /* header */
@@ -37,4 +42,43 @@ a:hover {
 .header .menu-item {
     padding: 0.75em;
     list-style: none;
+}
+
+/* login */
+.form-container {
+    margin-top: 20%;
+    background-color: whitesmoke;
+    box-shadow: #000 2px 2px 2px;
+    width: 25em;
+    border: 1px solid #ccc;
+    border-radius: 0.5em;
+}
+.form-container .form-header {
+    border-bottom: 1px solid #ccc;
+    padding: 0.75em;
+}
+.form-container .form-body {
+    padding: 0.75em;
+}
+.form-container .form-body form {
+    display: flex;
+    flex-direction: column;
+}
+.form-container .form-body .login-input-field {
+    margin: 0.5em;
+    padding: 0.5em;
+    border: 1px solid #ccc;
+    border-radius: 0.5em;
+}
+.form-container .form-body .submit-field {
+    margin: 0.5em;
+    padding: 0.5em;
+    border-radius: 0.5em;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.form-container .form-body .submit-field:hover {
+    transform: translate(-2px, -2px);
+    background-color: #ddd;
 }

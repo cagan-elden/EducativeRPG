@@ -26,5 +26,7 @@
 		</div>
 	</div>
 
-	{@render children()}
+	<div class="content-container">
+		{@render children()}
+	</div>
 </div>
