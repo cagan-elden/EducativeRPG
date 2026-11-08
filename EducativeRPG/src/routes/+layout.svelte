@@ -11,5 +11,20 @@
 </svelte:head>
 
 <div class="container">
+<div class="header">
+		<div class="left">
+			<ul>
+				<li class="menu-item"><a href="/home">anasayfa</a></li>
+				<li class="menu-item"><a href="/home">hakkımızda</a></li>
+				<li class="menu-item"><a href="/home">kontroller</a></li>
+			</ul>
+		</div>
+		<div class="right">
+			<ul>
+				<li class="menu-item"><a href="/login">giriş yap</a></li>
+			</ul>
+		</div>
+	</div>
+
 	{@render children()}
 </div>
