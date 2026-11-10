@@ -17,7 +17,7 @@ cd EducativeRpg
 npm install
 ```
 
-Import `db.schema` using a `PostgreSQL` client such as [PgAdmin](https://www.pgadmin.org/).
+Import `db.sql` using a `PostgreSQL` client such as [PgAdmin](https://www.pgadmin.org/).
 
 Then create an `.env` file in `/EducativeRPG` with the following code according to your `postgres` configurations:
 
