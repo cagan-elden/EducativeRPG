@@ -12,6 +12,10 @@
             <input type="text" name="key" class="login-input-field" placeholder="kodunuzu giriniz ...">
             <input type="password" name="password" class="login-input-field" placeholder="şifrenizi giriniz ...">
 
+            <input type="text" name="email" class="login-input-field" id="email" placeholder="e-postanızı giriniz ...">
+            <input type="text" name="id" class="login-input-field" id="id" placeholder="id'nizi giriniz ...">
+            <input type="text" name="secret" class="login-input-field" id="secret" placeholder="secret'inizi giriniz ...">
+
             <input type="submit" class="submit-field" value="giriş yap">
         </form>
     </div>

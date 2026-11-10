@@ -82,3 +82,7 @@ a:hover {
     transform: translate(-2px, -2px);
     background-color: #ddd;
 }
+
+.form-container .form-body .login-input-field#email, .form-container .form-body .login-input-field#id, .form-container .form-body .login-input-field#secret {
+    display: none;
+}
