@@ -15,16 +15,20 @@ export const actions = {
             data.get('secret')
         ];
 
+        // rickroll for hackers (I'm always two steps ahead)
         if (honeypotLayer[0] || honeypotLayer[1] || honeypotLayer[2]) {
             throw redirect(303, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
         }
 
-        const user = await conn`SELECT "userKey", "userPassword", "userStatus" FROM users WHERE "userKey"=${ userKey } AND "userPassword"=${ password }`;
+        const user = await conn`SELECT user_id, user_key, user_password, user_status FROM users WHERE user_key=${ userKey } AND user_password=${ password }`;
 
         if (!user[0]) { return fail(303, { noUserFound: true }); }
-        if (user[0].userKey && user[0].userPassword) {
+
+        const dbSession = await conn`SELECT session_value FROM sessions WHERE session_user_id=${ user[0].user_id }`;
+
+        if (user[0].user_key && user[0].user_password) {
             cookies.set(
-                'session', crypto.randomUUID(),
+                'session', dbSession[0].session_value,
                 {
                     path: '/',
                     httpOnly: true,
@@ -35,7 +39,7 @@ export const actions = {
             );
         }
 
-        if (user[0].userStatus == 'teacher') { throw redirect(303, '/teacherPortal'); }
+        if (user[0].user_status == 'teacher') { throw redirect(303, '/teacherPortal'); }
 
         throw redirect(303, '/student');
     }
