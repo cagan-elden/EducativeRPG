@@ -1,6 +1,5 @@
 <script>
 	import { enhance } from "$app/forms";
-    let { form } = $props();
 </script>
 
 <div class="form-container">
