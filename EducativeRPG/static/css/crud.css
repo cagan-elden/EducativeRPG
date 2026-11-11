@@ -37,3 +37,19 @@ h1 {
 .left .menu ul li:hover {
     background-color: #ddd;
 }
+
+.right {
+    background-color: whitesmoke;
+    border: 1px solid #ccc;
+    border-radius: 0.5em;
+    box-shadow: #000 3px 3px 3px;
+    width: 60%;
+    margin-left: 7.5%;
+    padding: 0.5em;
+}
+.right .crud-header {
+    border-bottom: 1px solid #ccc;
+}
+.right .crud-body {
+    padding: 0.5em;
+}

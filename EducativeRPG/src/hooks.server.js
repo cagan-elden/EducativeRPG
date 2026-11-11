@@ -4,7 +4,7 @@ import conn from "#lib/server/db.js";
 export async function handle({ event, resolve }) {
     const sessionValue = event.cookies.get("session");
     event.locals.user = null;
-    
+
     if (sessionValue) {
         const dbSession = await conn`SELECT session_user_id FROM sessions WHERE session_value=${ sessionValue }`;
 
@@ -15,8 +15,6 @@ export async function handle({ event, resolve }) {
             // since I store user_status as TEXT[] it causes a problem, I found this fix but don't toy a lot with it.
             const rawStatus = userDetail[0].user_status;
             const user_status = Array.isArray(rawStatus) ? rawStatus[0] : rawStatus;
-
-            console.log("user status: " + user_status);
 
             switch (user_status) {
                 case 'admin':
