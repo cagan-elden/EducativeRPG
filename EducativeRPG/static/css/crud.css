@@ -1,0 +1,39 @@
+.crud-container {
+    display: flex;
+    flex-direction: row;
+    padding: 0.5em;
+}
+a {
+    color: blue;
+}
+h1 {
+    padding: 0;
+    margin: 0;
+}
+
+/* default */
+.left {
+    background-color: whitesmoke;
+    border: 1px solid #ccc;
+    border-radius: 0.5em;
+    box-shadow: #000 3px 3px 3px;
+    width: 25%;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    height: 95vh;
+}
+.left .menu {
+    border-top: 1px solid #ccc;
+    width: 100%;
+}
+.left .menu ul li {
+    list-style: none;
+    padding: 0.5em;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    justify-content: center;
+}
+.left .menu ul li:hover {
+    background-color: #ddd;
+}
