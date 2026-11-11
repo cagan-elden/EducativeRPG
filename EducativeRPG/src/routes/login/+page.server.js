@@ -2,7 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import conn from '#lib/server/db.js';
 
 export const actions = {
-    login: async ({ request, cookies }) => {
+    login: async ({ request, cookies, event }) => {
         const data = await request.formData();
 
         // don't forget to use base64 encryption afterwards
@@ -25,10 +25,11 @@ export const actions = {
         if (!user[0]) { return fail(303, { noUserFound: true }); }
 
         const dbSession = await conn`SELECT session_value FROM sessions WHERE session_user_id=${ user[0].user_id }`;
+        const sessionValueStr = dbSession[0].session_value;
 
         if (user[0].user_key && user[0].user_password) {
             cookies.set(
-                'session', dbSession[0].session_value,
+                'session', sessionValueStr,
                 {
                     path: '/',
                     httpOnly: true,
@@ -39,7 +40,7 @@ export const actions = {
             );
         }
 
-        if (user[0].user_status == 'teacher') { throw redirect(303, '/teacherPortal'); }
+        if (user[0].user_status == 'teacher') { throw redirect(303, '/teacher'); }
 
         throw redirect(303, '/student');
     }
