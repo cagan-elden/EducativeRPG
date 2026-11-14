@@ -15,7 +15,7 @@ export const actions = {
             data.get('secret')
         ];
 
-        // rickroll for hackers (I'm always two steps ahead)
+        // honeypot protection against hacking attempts (rickrolling them)
         if (honeypotLayer[0] || honeypotLayer[1] || honeypotLayer[2]) {
             throw redirect(303, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
         }
