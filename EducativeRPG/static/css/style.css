@@ -45,8 +45,12 @@ a:hover {
 }
 
 /* login */
+.align-center {
+    display: flex;
+    align-items: center;
+    height: 100vh;
+}
 .form-container {
-    margin-top: 20%;
     background-color: whitesmoke;
     box-shadow: #000 2px 2px 2px;
     width: 25em;
