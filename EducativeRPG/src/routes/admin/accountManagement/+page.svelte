@@ -1,8 +1,18 @@
 <script>
     import millisToHours from "#lib/tools/timeConversion.js";
+    import { goto } from "$app/navigation";
 
     let { data } = $props();
-    const { students, studentNum, teacherNum } = data;
+
+    let users      = $derived(data.users);
+    let studentNum = $derived(data.studentNum);
+    let teacherNum = $derived(data.teacherNum);
+    let userType   = $derived(data.userType);
+
+    let reactiveUserTypeHandler = (event) => {
+        const userType = event.target.value;
+        goto(`?type=${userType}`, { invalidateAll: true });
+    }
 </script>
 
 <div class="crud-header">
@@ -21,7 +31,7 @@
                     <button type="submit" class="search-button" >sorgula</button>
                 </div>
                 <div class="data-right">
-                    <select name="user-type" id="user-type">
+                    <select name="user-type" id="user-type" value={ userType } onchange={ reactiveUserTypeHandler }>
                         <option value="student">öğrenci</option>
                         <option value="teacher">öğretmen</option>
                     </select>
@@ -29,30 +39,45 @@
             </div>
         </div>
 
-        <table class="crud-table">
-            <thead>
-                <tr>
-                    <th>kullanıcı kodu</th>
-                    <th>doğru sayısı</th>
-                    <th>yanlış sayısı</th>
-                    <th>çözüm sayısı</th>
-                    <th>oyun süresi</th>
-                    <th>ders süresi</th>
-                </tr>
-            </thead>
-            <tbody>
-                {#each students as student}
+        <div class="table-container">
+            <table class="crud-table">
+                <thead>
                     <tr>
-                        <td>{ student.student_key }</td>
-                        <td>{ student.student_right_num }</td>
-                        <td>{ student.student_wrong_num }</td>
-                        <td>{ student.student_right_num + student.student_wrong_num }</td>
-                        <td>{ millisToHours(student.student_total_playtime).hours }s {millisToHours(student.student_total_playtime).minutes }dk</td>
-                        <td>{ millisToHours(student.student_total_studytime).hours }s {millisToHours(student.student_total_playtime).minutes}dk</td>
+                        <th>kullanıcı kodu</th>
+                        {#if userType === 'student'}
+                            <th>doğru sayısı</th>
+                            <th>yanlış sayısı</th>
+                            <th>çözüm sayısı</th>
+                            <th>oyun süresi</th>
+                            <th>ders süresi</th>
+                        {:else}
+                            <th>ders</th>
+                        {/if}
                     </tr>
-                {/each}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    {#if userType === 'student'}
+                        {#each users as student}
+                            <tr>
+                                <td>{ student.student_key }</td>
+                                <td>{ student.student_right_num }</td>
+                                <td>{ student.student_wrong_num }</td>
+                                <td>{ student.student_right_num + student.student_wrong_num }</td>
+                                <td>{ millisToHours(student.student_total_playtime).hours }s {millisToHours(student.student_total_playtime).minutes }dk</td>
+                                <td>{ millisToHours(student.student_total_studytime).hours }s {millisToHours(student.student_total_playtime).minutes}dk</td>
+                            </tr>
+                        {/each}
+                    {:else}
+                        {#each users as teacher}
+                            <tr>
+                                <td>{ teacher.teacher_key }</td>
+                                <td>{ teacher.teacher_profession }</td>
+                            </tr>
+                        {/each}
+                    {/if}
+                </tbody>
+            </table>
+        </div>
 
         <div class="crud-script-buttons">
             <button type="submit" id="add-students">öğrenci oluştur</button>

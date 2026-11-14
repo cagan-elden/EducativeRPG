@@ -1,7 +1,14 @@
 import conn from "#lib/server/db.js";
 
-export async function load() {
-    const students = await conn`SELECT * FROM students ORDER BY student_id DESC LIMIT 12`;
+export async function load({ url }) {
+    const userType = url.searchParams.get('type') || 'student';
+    
+    let users = [];
+    if (userType === 'teacher') {
+        users = await conn`SELECT * FROM teachers ORDER BY teacher_id DESC LIMIT 12`;
+    } else {
+        users = await conn`SELECT * FROM students ORDER BY student_id DESC LIMIT 12`;
+    }
     
     const studentRowCount = await conn`SELECT COUNT(*) AS rows FROM students`;
     const studentNum = studentRowCount[0].rows;
@@ -9,5 +16,5 @@ export async function load() {
     const teacherRowCount = await conn`SELECT COUNT(*) AS rows FROM teachers`;
     const teacherNum = teacherRowCount[0].rows;
 
-    return { students, studentNum, teacherNum };
+    return { users, userType, studentNum, teacherNum };
 }
