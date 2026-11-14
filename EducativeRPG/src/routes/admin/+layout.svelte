@@ -3,8 +3,8 @@
 </script>
 
 <svelte:head>
-	<link rel="stylesheet" href="css/style.css">
-	<link rel="stylesheet" href="css/crud.css">
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/crud.css">
 
 	<link rel="icon" href="icons/favicon.svg" />
 	<title>EducativeRPG - admin paneli</title>
