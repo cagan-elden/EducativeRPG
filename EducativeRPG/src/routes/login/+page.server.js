@@ -5,7 +5,7 @@ export const actions = {
     login: async ({ request, cookies, event }) => {
         const data = await request.formData();
 
-        // don't forget to use base64 encryption afterwards
+        // don't forget to use encryption methods afterwards
         const userKey = data.get('key');
         const password = data.get('password');
 
@@ -40,7 +40,8 @@ export const actions = {
             );
         }
 
-        if (user[0].user_status == 'teacher') { throw redirect(303, '/teacher'); }
+        if (user[0].user_status == 'admin') { throw redirect(303, '/admin'); }
+        else if (user[0].user_status == 'teacher') { throw redirect(303, '/teacher'); }
 
         throw redirect(303, '/student');
     }
