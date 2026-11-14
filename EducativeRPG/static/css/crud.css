@@ -141,6 +141,12 @@ ul li {
     min-width: 175px;
 }
 
+.table-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
 /* cards */
 .card {
     border: 1px solid #ccc;
