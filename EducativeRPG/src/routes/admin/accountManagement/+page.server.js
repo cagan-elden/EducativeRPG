@@ -33,7 +33,7 @@ export async function load({ url }) {
     const teacherRowCount = await conn`SELECT COUNT(*) AS rows FROM teachers`;
     const teacherNum = teacherRowCount[0].rows;
 
-    return { users, userType, studentNum, teacherNum };
+    return { users, userType, studentNum, teacherNum, searchQuery };
 }
 
 // POST request handling
