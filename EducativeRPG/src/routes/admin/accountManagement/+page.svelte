@@ -1,17 +1,35 @@
 <script>
     import millisToHours from "#lib/tools/timeConversion.js";
     import { goto } from "$app/navigation";
+    import { page } from "$app/state";
 
     let { data } = $props();
 
+    // data from db
     let users      = $derived(data.users);
     let studentNum = $derived(data.studentNum);
     let teacherNum = $derived(data.teacherNum);
-    let userType   = $derived(data.userType);
+    
+    // element data
+    let userType    = $derived(data.userType);
+    let searchInput = $derived(data.searchQuery || '');
 
+    // data handlers
     let reactiveUserTypeHandler = (event) => {
         const userType = event.target.value;
         goto(`?type=${userType}`, { invalidateAll: true });
+    }
+
+    let reactiveSearchHandler = () => {
+        const params = new URLSearchParams(page.url.search);
+
+        if (searchInput.trim()) {
+            params.set('q', searchInput.trim());
+        } else {
+            params.delete('q');
+        }
+
+        goto(`?${params.toString()}`, { invalidateAll: true });
     }
 </script>
 
@@ -26,16 +44,19 @@
             <span><strong>öğretmen sayısı:</strong>{ teacherNum }</span>
 
             <div class="crud-data-handler">
+
                 <div class="data-left">
-                    <input type="text" class="search-bar" placeholder="kullanıcı kodu girin">
-                    <button type="submit" class="search-button" >sorgula</button>
+                    <input type="text" class="search-bar" bind:value={searchInput} onkeydown={ (e) => e.key === 'Enter' && reactiveSearchHandler() } placeholder="kullanıcı kodu girin">
+                    <button type="submit" class="search-button" onclick={ reactiveSearchHandler }>sorgula</button>
                 </div>
+
                 <div class="data-right">
                     <select name="user-type" id="user-type" value={ userType } onchange={ reactiveUserTypeHandler }>
                         <option value="student">öğrenci</option>
                         <option value="teacher">öğretmen</option>
                     </select>
                 </div>
+                
             </div>
         </div>
 
