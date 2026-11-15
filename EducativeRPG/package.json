@@ -38,6 +38,7 @@
 	},
 	"dependencies": {
 		"@caganelden/markdjs": "^1.0.5",
+		"bcrypt": "^6.0.0",
 		"postgres": "^4.1.0"
 	}
 }

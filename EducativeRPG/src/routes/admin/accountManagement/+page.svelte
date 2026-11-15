@@ -2,6 +2,7 @@
     import millisToHours from "#lib/tools/timeConversion.js";
     import { goto } from "$app/navigation";
     import { page } from "$app/state";
+    import { enhance } from "$app/forms";
 
     let { data } = $props();
 
@@ -47,9 +48,18 @@
             <h2>öğrenci oluştur</h2>
         </div>
         <div class="dialog-body">
-            <form action="" method="post">
-                <input type="text" name="class" placeholder="sınıf karakteri girin">
-                <input type="number" min="1" max="40" name="student-num" placeholder="öğrenci sayısı girin">
+            <form action="?/generateStudents"
+                use:enhance={() => {
+                    return async ({ result, update }) => {
+                        if (result.type === 'success') {
+                            studentDialog.close();
+                            await update();
+                        }
+                    };
+                }}
+            method="post">
+                <input type="text" name="studentClass" placeholder="sınıf karakteri girin">
+                <input type="number" min="1" max="40" name="studentNum" placeholder="öğrenci sayısı girin">
                 <button type="submit">oluştur</button>
             </form>
         </div>

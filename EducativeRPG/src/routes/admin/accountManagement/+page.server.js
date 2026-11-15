@@ -1,4 +1,6 @@
-import conn from "#lib/server/db.js";
+import conn from '#lib/server/db.js';
+import generatePassword from '#lib/tools/passwordGenerator.js';
+import bcrypt from 'bcrypt';
 
 export async function load({ url }) {
     // url params
@@ -32,4 +34,34 @@ export async function load({ url }) {
     const teacherNum = teacherRowCount[0].rows;
 
     return { users, userType, studentNum, teacherNum };
+}
+
+// POST request handling
+export const actions = {
+    generateStudents: async({ request }) => {
+        const data = await request.formData();
+
+        const studentClass = data.get('studentClass');
+        const studentNum   = parseInt(data.get('studentNum'));
+
+        let studentKey, studentPassword, hash, query;
+        let loginDetails = [];
+
+        for (let i= 0; i < studentNum; i++) {
+            studentKey = studentClass + (1000-i).toString();
+            studentPassword = generatePassword(16, { symbols: false });
+
+            loginDetails.push({
+                key : studentKey,
+                password : studentPassword
+            });
+
+            hash = await bcrypt.hash(studentPassword, 10);
+
+            query = await conn`INSERT INTO users (user_key, user_password, user_status) VALUES (${ studentKey }, ${ hash }, 'student') RETURNING user_id`;
+            query = await conn`INSERT INTO students (student_key, student_user_id) VALUES (${ studentKey }, ${ query[0].user_id })`;
+        }
+
+        return { success : true, loginDetails };
+    }
 }
