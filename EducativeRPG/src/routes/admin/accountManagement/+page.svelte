@@ -38,6 +38,20 @@
 </div>
 
 <div class="crud-body">
+    <!-- öğrenci oluşturma -->
+    <dialog class="crud-dialog" open>
+        <div class="dialog-header">
+            <h2>öğrenci oluştur</h2>
+        </div>
+        <div class="dialog-body">
+            <form action="" method="post">
+                <input type="text" name="class" placeholder="sınıf karakteri girin">
+                <input type="number" min="1" max="40" name="student-num" placeholder="öğrenci sayısı girin">
+                <button type="submit">oluştur</button>
+            </form>
+        </div>
+    </dialog>
+
     <div class="column-direction">
         <div class="crud-info">
             <span><strong>öğrenci sayısı:</strong>{ studentNum }</span>
