@@ -14,6 +14,9 @@
     let userType    = $derived(data.userType);
     let searchInput = $derived(data.searchQuery || '');
 
+    // dialog elements
+    let studentDialog, teacherDialog;
+
     // data handlers
     let reactiveUserTypeHandler = (event) => {
         const userType = event.target.value;
@@ -39,7 +42,7 @@
 
 <div class="crud-body">
     <!-- öğrenci oluşturma -->
-    <dialog class="crud-dialog" open>
+    <dialog class="crud-dialog" bind:this={ studentDialog }>
         <div class="dialog-header">
             <h2>öğrenci oluştur</h2>
         </div>
@@ -115,7 +118,7 @@
         </div>
 
         <div class="crud-script-buttons">
-            <button type="submit" id="add-students">öğrenci oluştur</button>
+            <button type="submit" id="add-students" onclick={() => studentDialog.showModal() }>öğrenci oluştur</button>
             <button type="submit" id="add-teachers">öğretmen ekle</button>
         </div>
     </div>
