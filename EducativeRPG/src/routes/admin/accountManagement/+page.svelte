@@ -112,7 +112,7 @@
                                 <td>{ student.student_wrong_num }</td>
                                 <td>{ student.student_right_num + student.student_wrong_num }</td>
                                 <td>{ millisToHours(student.student_total_playtime).hours }s {millisToHours(student.student_total_playtime).minutes }dk</td>
-                                <td>{ millisToHours(student.student_total_studytime).hours }s {millisToHours(student.student_total_playtime).minutes}dk</td>
+                                <td>{ millisToHours(student.student_total_studytime).hours }s {millisToHours(student.student_total_studytime).minutes}dk</td>
                             </tr>
                         {/each}
                     {:else}
