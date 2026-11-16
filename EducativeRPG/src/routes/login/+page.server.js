@@ -1,5 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import conn from '#lib/server/db.js';
+import bcrypt from 'bcrypt';
 
 export const actions = {
     login: async ({ request, cookies, event }) => {
@@ -20,9 +21,15 @@ export const actions = {
             throw redirect(303, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
         }
 
-        const user = await conn`SELECT user_id, user_key, user_password, user_status FROM users WHERE user_key=${ userKey } AND user_password=${ password }`;
+        // retrieving the hash & checking if the account exists
+        const passwordHash = await conn`SELECT user_password FROM users WHERE user_key=${ userKey }`;
+        if (!passwordHash[0]) { return fail(303, { noUserFound: true }); }
 
-        if (!user[0]) { return fail(303, { noUserFound: true }); }
+        // checking passwords
+        const passwordCheck = await bcrypt.compare(password, passwordHash[0].user_password);
+        if (!passwordCheck) { return fail(303, { wrongPassword: true }); }
+
+        const user = await conn`SELECT user_id, user_key, user_password, user_status FROM users WHERE user_key=${ userKey }`;
 
         const dbSession = await conn`SELECT session_value FROM sessions WHERE session_user_id=${ user[0].user_id }`;
         const sessionValueStr = dbSession[0].session_value;
