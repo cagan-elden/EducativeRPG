@@ -44,6 +44,8 @@ export const actions = {
         const studentClass = data.get('studentClass');
         const studentNum   = parseInt(data.get('studentNum'));
 
+        if (studentNum < 1 || studentNum > 40) { return { success : false }; }
+
         let studentKey, studentPassword, hash, session;
 
         let userId;
