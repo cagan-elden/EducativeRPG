@@ -68,13 +68,13 @@
 
     <dialog class="crud-dialog" bind:this={ jsonDialog }>
         <div class="dialog-header">
-            <h2>öğrenci bilgileri</h2>
+            <h2>hesap bilgileri</h2>
         </div>
 
         <div class="dialog-body">
-            <em>Verileri kaydetmeyi unutmayınız, aksi takdirde şifre verilerine bir daha erişilemez ...</em>
+            <em class="dialog-info">hesap verilerine daha sonra erişilemez, verileri <strong>kopyalayın</strong> ...</em>
 
-            <textarea name="loginInfo" id="loginInfo" value="{ form?.loginDetails ? JSON.stringify(form.loginDetails, null, 2) : '' }"></textarea>
+            <textarea name="loginInfo" id="loginInfo" value={ form?.loginDetails ? JSON.stringify(form.loginDetails, null, 2) : '' } disabled></textarea>
         </div>
     </dialog>
 

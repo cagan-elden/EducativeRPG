@@ -128,6 +128,11 @@ ul li {
     border-bottom: 1px solid #ccc;
     margin-bottom: 0.5em;
 }
+.crud-dialog .dialog-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 .crud-dialog .dialog-body form {
     display: flex;
     flex-direction: column;
@@ -139,6 +144,18 @@ ul li {
 }
 .crud-dialog .dialog-body form button {
     margin-top: 0.75em;
+}
+
+.crud-dialog .dialog-info {
+    margin-bottom: 1.25em;
+    font-size: 14px;
+}
+.crud-dialog .dialog-body #loginInfo {
+    height: 250px;
+    width: 325px;
+    border: 1px solid #ccc;
+    border-radius: 0.5em;
+    box-shadow: #000 1px 1px 1px;
 }
 
 .crud-info {
