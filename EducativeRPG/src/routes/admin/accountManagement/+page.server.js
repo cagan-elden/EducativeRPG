@@ -12,17 +12,17 @@ export async function load({ url }) {
     if (userType === 'teacher') {
 
         if (searchQuery) {
-            users = await conn`SELECT * FROM teachers WHERE teacher_key ILIKE ${'%' + searchQuery + '%'} ORDER BY teacher_id DESC LIMIT 12`;
+            users = await conn`SELECT * FROM teachers WHERE teacher_key ILIKE ${'%' + searchQuery + '%'} ORDER BY teacher_id DESC LIMIT 6`;
         } else {
-            users = await conn`SELECT * FROM teachers ORDER BY teacher_id DESC LIMIT 12`;
+            users = await conn`SELECT * FROM teachers ORDER BY teacher_id DESC LIMIT 6`;
         }
 
     } else {
 
         if (searchQuery) {
-            users = await conn`SELECT * FROM students WHERE student_key ILIKE ${'%' + searchQuery + '%'} ORDER BY student_id DESC LIMIT 12`;
+            users = await conn`SELECT * FROM students WHERE student_key ILIKE ${'%' + searchQuery + '%'} ORDER BY student_id DESC LIMIT 6`;
         } else {
-            users = await conn`SELECT * FROM students ORDER BY student_id DESC LIMIT 12`;
+            users = await conn`SELECT * FROM students ORDER BY student_id DESC LIMIT 6`;
         }
         
     }
