@@ -44,7 +44,8 @@ export const actions = {
         const studentClass = data.get('studentClass');
         const studentNum   = parseInt(data.get('studentNum'));
 
-        let studentKey, studentPassword, hash, query;
+        let studentKey, studentPassword, hash, session, query;
+        let userId;
         let loginDetails = [];
 
         for (let i= 0; i < studentNum; i++) {
@@ -56,10 +57,14 @@ export const actions = {
                 password : studentPassword
             });
 
-            hash = await bcrypt.hash(studentPassword, 10);
-
+            hash    = await bcrypt.hash(studentPassword, 10);
+            session = crypto.randomUUID();
+            
             query = await conn`INSERT INTO users (user_key, user_password, user_status) VALUES (${ studentKey }, ${ hash }, 'student') RETURNING user_id`;
-            query = await conn`INSERT INTO students (student_key, student_user_id) VALUES (${ studentKey }, ${ query[0].user_id })`;
+            userId = query[0].user_id;
+
+            query = await conn`INSERT INTO sessions (session_user_id, session_value) VALUES (${ userId }, ${ session })`;
+            query = await conn`INSERT INTO students (student_key, student_user_id) VALUES (${ studentKey }, ${ userId })`;
         }
 
         return { success : true, loginDetails };
