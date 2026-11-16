@@ -4,7 +4,7 @@
     import { page } from "$app/state";
     import { enhance } from "$app/forms";
 
-    let { data } = $props();
+    let { data, form } = $props();
 
     // data from db
     let users      = $derived(data.users);
@@ -16,7 +16,7 @@
     let searchInput = $derived(data.searchQuery || '');
 
     // dialog elements
-    let studentDialog, teacherDialog;
+    let studentDialog, teacherDialog, jsonDialog;
 
     // data handlers
     let reactiveUserTypeHandler = (event) => {
@@ -54,6 +54,7 @@
                         if (result.type === 'success') {
                             studentDialog.close();
                             await update();
+                            jsonDialog.showModal();
                         }
                     };
                 }}
@@ -62,6 +63,18 @@
                 <input type="number" min="1" max="40" name="studentNum" placeholder="öğrenci sayısı girin">
                 <button type="submit">oluştur</button>
             </form>
+        </div>
+    </dialog>
+
+    <dialog class="crud-dialog" bind:this={ jsonDialog }>
+        <div class="dialog-header">
+            <h2>öğrenci bilgileri</h2>
+        </div>
+
+        <div class="dialog-body">
+            <em>Verileri kaydetmeyi unutmayınız, aksi takdirde şifre verilerine bir daha erişilemez ...</em>
+
+            <textarea name="loginInfo" id="loginInfo" value="{ form?.loginDetails ? JSON.stringify(form.loginDetails, null, 2) : '' }"></textarea>
         </div>
     </dialog>
 
