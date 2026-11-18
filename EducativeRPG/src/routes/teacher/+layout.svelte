@@ -19,9 +19,8 @@
 
             <div class="menu">
                 <ul>
-                    <li><a href="#">anasayfa</a></li>
-                    <li><a href="#">soru ekle</a></li>
-                    <li><a href="#">soru havuzu</a></li>
+                    <li><a href="/teacher/home">anasayfa</a></li>
+                    <li><a href="/teacher/questionPool/">soru havuzu</a></li>
                 </ul>
             </div>
 

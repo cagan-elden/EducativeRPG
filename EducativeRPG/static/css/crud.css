@@ -10,6 +10,12 @@ h1 {
     padding: 0;
     margin: 0;
 }
+code {
+    background-color: #eceff1;;
+    border-radius: 0.5em;
+    padding: 0.25em;
+    font-size: 12px;
+}
 button {
     cursor: pointer;
     padding: 0.5em;
@@ -195,6 +201,11 @@ ul li {
     justify-content: center;
 }
 
+.row-direction {
+    display: flex;
+    flex-direction: row;
+}
+
 /* cards */
 .card {
     border: 1px solid #ccc;
@@ -219,4 +230,17 @@ ul li {
 .card .card-body .card-list {
     padding: 0.5em;
     margin: 0.5em;
+}
+.card .card-body #question-text {
+    margin: 0.25em;
+    font-size: 14px;
+}
+.card .card-body .info {
+    font-size: 14px;
+    margin: 0.25em;
+}
+.card .card-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
