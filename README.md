@@ -54,14 +54,14 @@ The map of the project structure is bellow:
   ↳ hooks.server.js (runs session checks)
   ↳ /src/lib
     ↳ /tools
-      ↳ /passwordGenerator.js (helps generating secure passwords using Fisher-Yates)
-      ↳ /timeConversion.js (a time conversion module to convert from millis to hours:minutes format)
+      ↳ passwordGenerator.js (helps generating secure passwords using Fisher-Yates)
+      ↳ timeConversion.js (a time conversion module to convert from millis to hours:minutes format)
     ↳ /server
       db.js (establishing database connection)
   ↳ /src/routes
     ↳ /(app) (what the clients with empty sessions view)
       ↳ +layout.svelte
-      ↳ [...slug]
+      ↳ /[...slug]
         ↳ +page.svelte
         ↳ +page.server.js
     ↳ /login
@@ -78,7 +78,7 @@ The map of the project structure is bellow:
         ↳ +page.server.js
     ↳ /teacher (teacher panel)
       ↳ +layout.svelte
-      ↳ [...slug]
+      ↳ /[...slug]
         ↳ +page.server.js
         ↳ +page.svelte
 ↳ /static
