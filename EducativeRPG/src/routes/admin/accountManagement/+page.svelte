@@ -107,8 +107,8 @@
 
     <div class="column-direction">
         <div class="crud-info">
-            <span><strong>öğrenci sayısı:</strong>{ studentNum }</span>
-            <span><strong>öğretmen sayısı:</strong>{ teacherNum }</span>
+            <span><strong>öğrenci sayısı:</strong> { studentNum }</span>
+            <span><strong>öğretmen sayısı:</strong> { teacherNum }</span>
 
             <div class="crud-data-handler">
 
