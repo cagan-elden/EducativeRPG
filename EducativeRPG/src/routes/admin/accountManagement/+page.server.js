@@ -74,5 +74,39 @@ export const actions = {
 
 
         return { success : true, loginDetails };
+    },
+
+    createTeacher: async({ request }) => {
+        const data = await request.formData();
+
+        // POST details
+        const teacherKey        = data.get('teacherCode');
+        const teacherProfession = data.get('teacherProfession');
+
+        // security check
+        const validProfessions = ['french', 'mathematics', 'science'];
+        if (!validProfessions.includes(teacherProfession)) { return { success : false }; }
+
+        const teacherPassword = generatePassword(16, { symbols: false });
+        const session         = crypto.randomUUID();
+
+        const loginDetails = [
+            {
+                key: teacherKey,
+                password: teacherPassword
+            }
+        ];
+
+        const hash = await bcrypt.hash(teacherPassword, 10);
+
+        await conn.begin(async execSQL => {
+            const [query] = await execSQL`INSERT INTO users (user_key, user_password, user_status) VALUES (${ teacherKey }, ${ hash }, 'teacher') RETURNING user_id`;
+            const userId = query.user_id;
+
+            await execSQL`INSERT INTO sessions (session_user_id, session_value) VALUES (${ userId }, ${ session })`;
+            await execSQL`INSERT INTO teachers (teacher_key, teacher_user_id, teacher_profession) VALUES (${ teacherKey }, ${ userId }, ${ teacherProfession })`;
+        });
+
+        return { success : true, loginDetails };
     }
 }
