@@ -157,6 +157,9 @@ ul li {
     border-radius: 0.5em;
     box-shadow: #000 1px 1px 1px;
 }
+.crud-dialog .dialog-body #adminTeacherSelect {
+    width: 240px;
+}
 
 .crud-info {
     display: flex;

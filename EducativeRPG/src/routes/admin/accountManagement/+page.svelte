@@ -66,6 +66,33 @@
         </div>
     </dialog>
 
+    <dialog class="crud-dialog" bind:this={ teacherDialog }>
+        <div class="dialog-header">
+            <h2>öğretmen ekle</h2>
+        </div>
+        <div class="dialog-body">
+            <form action="?/createTeacher"
+                use:enhance={() => {
+                    return async ({ result, update }) => {
+                        if (result.type === 'success') {
+                            teacherDialog.close();
+                            await update();
+                            jsonDialog.showModal();
+                        }
+                    };
+                }}
+            method="post">
+                <input type="text" name="teacherCode" placeholder="öğretmen kodu belirleyin ...">
+                <select name="teacherProfession" id="adminTeacherSelect">
+                    <option value="french">fransızca</option>
+                    <option value="mathematics">matematik</option>
+                    <option value="science">fen</option>
+                </select>
+                <button type="submit">oluştur</button>
+            </form>
+        </div>
+    </dialog>
+
     <dialog class="crud-dialog" bind:this={ jsonDialog }>
         <div class="dialog-header">
             <h2>hesap bilgileri</h2>
@@ -142,7 +169,7 @@
 
         <div class="crud-script-buttons">
             <button type="submit" id="add-students" onclick={() => studentDialog.showModal() }>öğrenci oluştur</button>
-            <button type="submit" id="add-teachers">öğretmen ekle</button>
+            <button type="submit" id="add-teachers" onclick={() => teacherDialog.showModal() }>öğretmen ekle</button>
         </div>
     </div>
 </div>
