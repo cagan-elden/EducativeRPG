@@ -6,7 +6,7 @@
 a {
     color: blue;
 }
-h1 {
+h1, p {
     padding: 0;
     margin: 0;
 }
@@ -55,8 +55,20 @@ select {
 select:hover {
     background-color: #ddd;
 }
-input:focus, select:focus {
+input:focus, select:focus, textarea:focus {
     outline: none;
+}
+textarea {
+    height: 250px;
+    width: 325px;
+    border: 1px solid #ccc;
+    border-radius: 0.5em;
+    box-shadow: #000 1px 1px 1px;
+}
+
+label {
+    font-size: 14px;
+    margin: 0.5em;
 }
 
 ul li {
@@ -119,6 +131,14 @@ ul li {
     justify-content: center;
 }
 
+.form-object {
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    margin-bottom: 0.5em;
+}
+
+/* dialog */
 .crud-dialog {
     border: 1px solid #ccc;
     border-radius: 0.5em;
@@ -165,6 +185,40 @@ ul li {
 }
 .crud-dialog .dialog-body #adminTeacherSelect {
     width: 240px;
+}
+
+.crud-dialog .dialog-body #questionTextarea {
+    padding: 0.5em;
+}
+
+/* markdown editor */
+.md-container {
+    display: flex;
+}
+.md-container .md-editor {
+    margin-right: 1em;
+}
+.md-container .md-editor .editor-header {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 0.5em;
+}
+.md-container .md-parser {
+    border-left: 1px solid #ccc;
+}
+.md-container .md-parser .parser-header {
+    border-bottom: 1px solid #ccc;
+    margin-left: 1em;
+    margin-bottom: 0.5em;
+}
+.md-container .md-parser .parser-container {
+    margin-left: 1em;
+    width: 300px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding: 0;
+}
+.md-container .md-parser .parser-container p {
+    font-size: 14px;
 }
 
 .crud-info {
