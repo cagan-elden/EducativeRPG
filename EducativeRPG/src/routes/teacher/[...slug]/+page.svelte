@@ -2,7 +2,7 @@
     import rendMD from "@caganelden/markdjs";
 
     let { data }    = $props();
-    let { teacher } = data;
+    let { teacher, subjects } = data;
 
     let questionDialog;
     let questionText = $derived('');
@@ -23,9 +23,9 @@
                     <div class="form-object">
                         <label for="subject"><strong>tema: </strong></label>
                         <select name="subject">
-                            <option value="trigonometry">trigonometri</option>
-                            <option value="functions">fonksiyonlar</option>
-                            <option value="statistics">istatistik</option>
+                            {#each subjects as subject}
+                                <option value="{ subject.subject_id }">{ subject.subject_title }</option>
+                            {/each}
                         </select>
                     </div>
 

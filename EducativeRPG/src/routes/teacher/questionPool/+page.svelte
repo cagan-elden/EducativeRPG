@@ -41,15 +41,15 @@
                     <tr>
                         <th>tema adı</th>
                         <th>soru sayısı</th>
-                        <th>soru ekle</th>
                     </tr>
                 </thead>
                 <tbody>
                     {#each subjects as subject}
                         <tr>
-                            <td>{ subject.subject_title }</td>
+                            <td>
+                                <a href="/teacher/questionPool/{ subject.subject_id }">{ subject.subject_title }</a>
+                            </td>
                             <td>12</td> <!-- sonra düzenle -->
-                            <td><button>soru ekle</button></td>
                         </tr>
                     {/each}
                 </tbody>
