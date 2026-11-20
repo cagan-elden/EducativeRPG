@@ -1,11 +1,15 @@
 <script>
-    import rendMD from "@caganelden/markdjs";
+    import rendMD, { clearTags } from "@caganelden/markdjs";
 
     let { data }    = $props();
     let { teacher, subjects } = data;
 
     let questionDialog;
     let questionText = $derived('');
+    let questionType = $derived('mcq');
+
+    let answers   = $state(['', '', '', '']);
+    let answerFRQ = $state('');
 </script>
 
 <div class="crud-header">
@@ -29,7 +33,27 @@
                         </select>
                     </div>
 
+                    <div class="form-object">
+                        <label for="format"><strong>format: </strong></label>
+                        <select name="format" bind:value={ questionType }>
+                            <option value="mcq">çoktan seçmeli</option>
+                            <option value="frq">açık uçlu</option>
+                        </select>
+                    </div>
+
                     <textarea name="markdownText" id="questionTextarea" placeholder="soru yazın ..." bind:value={ questionText }></textarea>
+
+                    {#if questionType == 'mcq' }
+                        <div class="form-object" id="response-container">
+                            <input type="text" placeholder="A şıkkı" name="responseA" bind:value={ answers[0] }>
+                            <input type="text" placeholder="B şıkkı" name="responseB" bind:value={ answers[1] }>
+                            <input type="text" placeholder="C şıkkı" name="responseC" bind:value={ answers[2] }>
+                            <input type="text" placeholder="D şıkkı" name="responseD" bind:value={ answers[3] }>
+                        </div>
+                    {:else}
+                        <input type="text" placeholder="doğru cevap ..." id="frqAnswer" style="margin-top: 0.5em;" bind:value={ answerFRQ }>
+                    {/if}
+
                     <button type="submit">ekle</button>
                 </form>
             </div>
@@ -39,7 +63,24 @@
                     <h2>markdown önizleme</h2>
                 </div>
                 <div class="parser-container">
-                    {@html rendMD(questionText) }
+                    <div class="question-container">
+                        {@html rendMD(questionText) }
+                    </div>
+
+                    <div class="answer-container">
+                        {#if questionType == 'mcq'}
+                            <div class="mcq-container">
+                                {#each answers as answer}
+                                    <button class="mcq-answer">
+                                        {@html clearTags(answer)}
+                                    </button>
+                                {/each}
+                            </div>
+                        {:else}
+                            <strong>Cevap: </strong>
+                            {@html clearTags(answerFRQ) }
+                        {/if}
+                    </div>
                 </div>
             </div>
         </div>

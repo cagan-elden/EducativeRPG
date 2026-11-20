@@ -202,6 +202,14 @@ ul li {
     border-bottom: 1px solid #ccc;
     margin-bottom: 0.5em;
 }
+.md-container .md-editor #response-container {
+    margin-top: 0.5em;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+.md-container .md-editor #response-container input {
+    max-width: 150px;
+}
 .md-container .md-parser {
     border-left: 1px solid #ccc;
 }
@@ -219,6 +227,11 @@ ul li {
 }
 .md-container .md-parser .parser-container p {
     font-size: 14px;
+}
+.md-container .md-parser .parser-container .mcq-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .crud-info {
