@@ -78,7 +78,7 @@
                 </div>
 
                 <div class="card-body">
-                    <span class="info">Soru yazma sistemi <a href="https://www.markdownguide.org/">markdown</a> adlı biçimleme dili ile yapılır.</span>
+                    <span class="info">Soru yazma sistemi <a href="https://www.markdownguide.org/" target="_blank">markdown</a> adlı biçimleme dili ile yapılır.</span>
                     <span class="info"><strong>HTML</strong> karakterleri <code>@caganelden/markdjs</code> tarafından kabul edilmez.</span>
                 </div>
                 
