@@ -45,10 +45,26 @@
 
                     {#if questionType == 'mcq' }
                         <div class="form-object" id="response-container">
-                            <input type="text" placeholder="A şıkkı" name="responseA" bind:value={ answers[0] }>
-                            <input type="text" placeholder="B şıkkı" name="responseB" bind:value={ answers[1] }>
-                            <input type="text" placeholder="C şıkkı" name="responseC" bind:value={ answers[2] }>
-                            <input type="text" placeholder="D şıkkı" name="responseD" bind:value={ answers[3] }>
+
+                            <div class="choice-container">
+                                <input type="text" placeholder="A şıkkı" name="responseA" bind:value={ answers[0] } autocomplete="off">
+                                <input type="radio" name="choiceA" class="radio">
+                            </div>
+
+                            <div class="choice-container">
+                                <input type="text" placeholder="B şıkkı" name="responseB" bind:value={ answers[1] } autocomplete="off">
+                                <input type="radio" name="choiceB" class="radio">
+                            </div>
+
+                            <div class="choice-container">
+                                <input type="text" placeholder="C şıkkı" name="responseC" bind:value={ answers[2] } autocomplete="off">
+                                <input type="radio" name="choiceC" class="radio">
+                            </div>
+
+                            <div class="choice-container">
+                                <input type="text" placeholder="D şıkkı" name="responseD" bind:value={ answers[3] } autocomplete="off">
+                                <input type="radio" name="choiceD" class="radio">
+                            </div>
                         </div>
                     {:else}
                         <input type="text" placeholder="doğru cevap ..." id="frqAnswer" style="margin-top: 0.5em;" bind:value={ answerFRQ }>
