@@ -42,7 +42,7 @@ export const actions = {
                     httpOnly: true,
                     sameSite: 'strict',
                     secure: process.env.NODE_ENV === 'production',
-                    maxAge: 60 * 60 * 24 * 7 // meaning 7 days
+                    maxAge: 60 * 60 * 24 * 7 * 4 // meaning 4 weeks
                 }
             );
         }
