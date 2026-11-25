@@ -1,5 +1,6 @@
 <script>
     import rendMD, { clearTags } from "@caganelden/markdjs";
+    import { enhance } from "$app/forms";
 
     let { data }    = $props();
     let { teacher, subjects } = data;
@@ -8,9 +9,9 @@
     let questionText = $derived('');
     let questionType = $derived('mcq');
 
-    let answers    = $state(['','','','']);
-    let answerFRQ  = $state('');
-    let correctMCQ = $state(['','','','']);
+    let answers       = $state(['','','','']);
+    let correctAnswer = $state(0);
+
 </script>
 
 <div class="crud-header">
@@ -24,7 +25,7 @@
                 <div class="editor-header">
                     <h2>soru ekle</h2>
                 </div>
-                <form action="" method="post">
+                <form method="post">
                     <div class="form-object">
                         <label for="subject"><strong>tema: </strong></label>
                         <select name="subject">
@@ -49,12 +50,12 @@
                             {#each answers as answer, i }
                                 <div class="choice-container">
                                     <input type="text" name="response{ ['A','B','C','D'][i] }" autocomplete="off" bind:value={ answers[i] } placeholder="{ ['A', 'B', 'C', 'D'][i] } şıkkı">
-                                    <input type="radio" name="correct{ ['A','B','C','D'][i] }" class="radio" bind:group={ correctMCQ } value={i} >
+                                    <input type="radio" name="correct{ ['A','B','C','D'][i] }" class="radio" bind:group={ correctAnswer } value={i} >
                                 </div>
                             {/each}
                         </div>
                     {:else}
-                        <input type="text" placeholder="doğru cevap ..." id="frqAnswer" style="margin-top: 0.5em;" bind:value={ answerFRQ }>
+                        <input type="text" placeholder="doğru cevap ..." id="frqAnswer" style="margin-top: 0.5em;" bind:value={ answers[0] }>
                     {/if}
 
                     <button type="submit">ekle</button>
@@ -81,7 +82,7 @@
                             </div>
                         {:else}
                             <strong>Cevap: </strong>
-                            {@html clearTags(answerFRQ) }
+                            {@html clearTags(answers[0]) }
                         {/if}
                     </div>
                 </div>
