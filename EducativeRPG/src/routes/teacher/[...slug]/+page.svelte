@@ -8,7 +8,7 @@
 
     let questionDialog;
     let questionText = $state('');
-    let questionType = $derived('mcq');
+    let questionType = $state('mcq');
 
     let letterArr = ['A','B','C','D'];
 
@@ -22,23 +22,42 @@
 </div>
 
 <dialog class="crud-dialog" bind:this={ questionDialog } style="min-width: 725px;">
+
     <div class="dialog-body">
         <div class="md-container">
             <div class="md-editor">
                 <div class="editor-header">
                     <h2>soru ekle</h2>
                 </div>
-                <form action="?/insertQuestion" method="POST" use:enhance={
+
+                <form action="?/insertQuestion" method="POST"
+                use:enhance={
+
                     ({ formData }) => {
                         formData.set('questionType', questionType);
-                        formData.set('questionChoices', createArrayLiteral(answers));
-                        formData.set('correctAnswer', correctAnswer);
-    
+
+                        // checking question types
+                        let choices;
+                        let correctFinal;
+
+                        if (questionType === 'frq') {
+                            choices = [answers[0],'','',''];
+                            correctFinal = 0;
+                        } else {
+                            choices = answers;
+                            correctFinal = correctAnswer;
+                        }
+
+                        formData.set('questionChoices', createArrayLiteral(choices));
+                        formData.set('correctAnswer', correctFinal);
+        
                         return async ({ update }) => {
                             await update();
                         };
                     }
+
                 }>
+                
                     <div class="form-object">
                         <label for="subject"><strong>tema: </strong></label>
                         <select name="subject">
@@ -58,7 +77,7 @@
 
                     <textarea name="questionText" id="questionTextarea" placeholder="soru yazın ..." bind:value={ questionText }></textarea>
 
-                    {#if questionType == 'mcq' }
+                    {#if questionType === 'mcq' }
                         <div class="form-object" id="response-container">
                             {#each answers as answer, i }
                                 <div class="choice-container">
@@ -85,7 +104,7 @@
                     </div>
 
                     <div class="answer-container">
-                        {#if questionType == 'mcq'}
+                        {#if questionType === 'mcq'}
                             <div class="mcq-container">
                                 {#each answers as answer}
                                     <button class="mcq-answer">
