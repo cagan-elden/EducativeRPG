@@ -1,13 +1,16 @@
 <script>
     import rendMD, { clearTags } from "@caganelden/markdjs";
     import { enhance } from "$app/forms";
+    import createArrayLiteral from "#lib/tools/stringManipulator.js";
 
     let { data }    = $props();
     let { teacher, subjects } = data;
 
     let questionDialog;
-    let questionText = $derived('');
+    let questionText = $state('');
     let questionType = $derived('mcq');
+
+    let letterArr = ['A','B','C','D'];
 
     let answers       = $state(['','','','']);
     let correctAnswer = $state(0);
@@ -25,7 +28,17 @@
                 <div class="editor-header">
                     <h2>soru ekle</h2>
                 </div>
-                <form method="post">
+                <form action="?/insertQuestion" method="POST" use:enhance={
+                    ({ formData }) => {
+                        formData.set('questionType', questionType);
+                        formData.set('questionChoices', createArrayLiteral(answers));
+                        formData.set('correctAnswer', correctAnswer);
+    
+                        return async ({ update }) => {
+                            await update();
+                        };
+                    }
+                }>
                     <div class="form-object">
                         <label for="subject"><strong>tema: </strong></label>
                         <select name="subject">
@@ -43,14 +56,14 @@
                         </select>
                     </div>
 
-                    <textarea name="markdownText" id="questionTextarea" placeholder="soru yazın ..." bind:value={ questionText }></textarea>
+                    <textarea name="questionText" id="questionTextarea" placeholder="soru yazın ..." bind:value={ questionText }></textarea>
 
                     {#if questionType == 'mcq' }
                         <div class="form-object" id="response-container">
                             {#each answers as answer, i }
                                 <div class="choice-container">
-                                    <input type="text" name="response{ ['A','B','C','D'][i] }" autocomplete="off" bind:value={ answers[i] } placeholder="{ ['A', 'B', 'C', 'D'][i] } şıkkı">
-                                    <input type="radio" name="correct{ ['A','B','C','D'][i] }" class="radio" bind:group={ correctAnswer } value={i} >
+                                    <input type="text" name="response" autocomplete="off" bind:value={ answers[i] } placeholder="{ letterArr[i] } şıkkı">
+                                    <input type="radio" name="correct{ letterArr[i] }" class="radio" bind:group={ correctAnswer } value={i} >
                                 </div>
                             {/each}
                         </div>
