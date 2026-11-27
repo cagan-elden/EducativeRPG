@@ -3,9 +3,21 @@ import conn from '#lib/server/db.js';
 export async function load({ cookies }) {
     const sessionValue = cookies.get("session");
 
+    // teacher details
     const [userData]    = await conn`SELECT session_user_id FROM sessions WHERE session_value=${ sessionValue }`;
     const [teacherData] = await conn`SELECT teacher_profession FROM teachers WHERE teacher_user_id=${ userData.session_user_id }`;
-    const subjects      = await conn`SELECT * FROM subjects WHERE subject_lesson=${ teacherData.teacher_profession }`;
+
+    // subject details
+    const subjects = await conn`SELECT
+        s.*, COUNT(q.*) AS question_count
+        
+        FROM subjects s
+        LEFT JOIN questions q ON q.question_subject_id = s.subject_id
+        
+        WHERE s.subject_lesson=${ teacherData.teacher_profession }
+    
+        GROUP BY s.subject_id
+    `;
 
     return { subjects };
 }

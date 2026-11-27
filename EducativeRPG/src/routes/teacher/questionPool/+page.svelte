@@ -3,7 +3,7 @@
 
     let { data } = $props();
 
-    let subjects = $derived(data.subjects);
+    let subjects      = $derived(data.subjects);
 
     let subjectDialog;
 </script>
@@ -49,7 +49,7 @@
                             <td>
                                 <a href="/teacher/questionPool/{ subject.subject_id }">{ subject.subject_title }</a>
                             </td>
-                            <td>12</td> <!-- sonra düzenle -->
+                            <td>{ subject.question_count }</td>
                         </tr>
                     {/each}
                 </tbody>
