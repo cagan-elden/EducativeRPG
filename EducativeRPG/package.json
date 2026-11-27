@@ -37,7 +37,7 @@
 		"vitest-browser-svelte": "^2.1.1"
 	},
 	"dependencies": {
-		"@caganelden/markdjs": "^1.0.5",
+		"@caganelden/markdjs": "^1.1.6",
 		"bcrypt": "^6.0.0",
 		"postgres": "^4.1.0"
 	}
