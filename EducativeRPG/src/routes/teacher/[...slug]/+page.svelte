@@ -4,14 +4,16 @@
     import createArrayLiteral from "#lib/tools/stringManipulator.js";
 
     let { data }    = $props();
-    let { teacher, subjects } = data;
+    let { teacher, subjects, lastQuestion } = data;
 
+    // reactive elements
     let questionDialog;
     let questionText = $state('');
     let questionType = $state('mcq');
 
     let letterArr = ['A','B','C','D'];
 
+    // value holders
     let answers       = $state(['','','','']);
     let correctAnswer = $state(0);
 
@@ -128,19 +130,18 @@
         <div class="crud-info">
             <span><b>kod:</b> { teacher[0].teacher_key }</span>
             <span><b>alan:</b> { teacher[0].teacher_profession }</span>
-
-            <span style="margin-top: 0.5em;"><b>soru sayısı:</b> 0</span>
         </div>
 
         <div class="row-direction">
             <div class="card">
                 <div class="card-header">
-                    <h2>eklediğiniz son soru</h2>
+                    <h2>eklenen son soru</h2>
                 </div>
 
+                <!-- I don't use clearTags because @caganelden/markdjs 1.1.6 doesn't support code tags in clearTags -->
                 <div class="card-body">
                     <span id="question-text">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia excepturi ullam alias cumque aliquid. Recusandae autem quisquam voluptas, cum dicta quis eum, ab assumenda mollitia deserunt eaque ea corporis cupiditate ...
+                        {@html rendMD(lastQuestion[0].question_text.slice(0, 100)) } ...
                     </span>
                 </div>
                 
