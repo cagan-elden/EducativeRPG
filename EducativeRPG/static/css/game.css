@@ -11,9 +11,9 @@
 }
 .fight-dialog .card-container {
     display: flex;
-    width: 100%;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    margin: 0.5em;
 }
 .fight-dialog .card-container .game-card {
     padding: 0.25em;
