@@ -137,14 +137,22 @@
                 <div class="card-header">
                     <h2>eklenen son soru</h2>
                 </div>
-
-                <!-- I don't use clearTags because @caganelden/markdjs 1.1.6 doesn't support code tags in clearTags -->
-                <div class="card-body">
-                    <span id="question-text">
-                        {@html rendMD(lastQuestion[0].question_text.slice(0, 100)) } ...
-                    </span>
-                </div>
                 
+                {#if lastQuestion.length > 1}
+                    <!-- I don't use clearTags because @caganelden/markdjs 1.1.6 doesn't support code tags in clearTags -->
+                    <div class="card-body">
+                        <span id="question-text">
+                            {@html rendMD(lastQuestion[0].question_text.slice(0, 100)) } ...
+                        </span>
+                    </div>
+                {:else}
+                    <div class="card-body">
+                        <span id="question-text">
+                            Daha bu ders için herhangi bir soru eklenmemiştir ...
+                        </span>
+                    </div>
+                {/if}
+
                 <div class="card-footer">
                     <button onclick={ questionDialog.showModal() }>soru ekle</button>
                 </div>

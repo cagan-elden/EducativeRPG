@@ -27,7 +27,7 @@ export async function handle({ event, resolve }) {
     }
 
     if (event.url.pathname.startsWith('/admin') && (event.locals.user?.role !== 'admin')) { throw redirect(303, '/home'); }
-    else if (event.url.pathname.startsWith('/teacher') && event.locals.user?.role !== 'admin' && event.locals.user?.role !== 'teacher') { throw redirect(303, '/home'); }
+    else if (event.url.pathname.startsWith('/teacher') && event.locals.user?.role !== 'teacher') { throw redirect(303, '/home'); }
     else if (event.url.pathname.startsWith('/student') && !event.locals.user?.role) { throw redirect(303, '/home'); }
 
     return await resolve(event);
