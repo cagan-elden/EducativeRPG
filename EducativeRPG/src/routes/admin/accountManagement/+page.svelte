@@ -84,9 +84,8 @@
             method="post">
                 <input type="text" name="teacherCode" placeholder="öğretmen kodu belirleyin ...">
                 <select name="teacherProfession" id="adminTeacherSelect">
-                    <option value="french">fransızca</option>
+                    <option value="cs">bilişim</option>
                     <option value="mathematics">matematik</option>
-                    <option value="science">fen</option>
                 </select>
                 <button type="submit">oluştur</button>
             </form>

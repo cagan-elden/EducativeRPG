@@ -84,7 +84,7 @@ export const actions = {
         const teacherProfession = data.get('teacherProfession');
 
         // security check
-        const validProfessions = ['french', 'mathematics', 'science'];
+        const validProfessions = ['cs', 'mathematics'];
         if (!validProfessions.includes(teacherProfession)) { return { success : false }; }
 
         const teacherPassword = generatePassword(16, { symbols: false });
