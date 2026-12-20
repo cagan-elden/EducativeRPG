@@ -137,8 +137,8 @@
                 <div class="card-header">
                     <h2>eklenen son soru</h2>
                 </div>
-                
-                {#if lastQuestion.length > 1}
+
+                {#if lastQuestion.length > 0}
                     <!-- I don't use clearTags because @caganelden/markdjs 1.1.6 doesn't support code tags in clearTags -->
                     <div class="card-body">
                         <span id="question-text">

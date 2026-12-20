@@ -17,7 +17,7 @@ export async function load({ cookies }) {
 
         WHERE s.subject_lesson = ${ teacher[0].teacher_profession }
 
-        ORDER BY q.question_id DESC
+        ORDER BY q.question_id DESC LIMIT 1
     `;
 
     return { teacher, subjects, lastQuestion };
