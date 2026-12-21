@@ -1,5 +1,6 @@
 .fight-dialog {
     min-width: 50em;
+    max-width: 60em;
     min-height: 27.5em;
     background-color: wheat;
     border: 10px solid rgb(61, 51, 51);
