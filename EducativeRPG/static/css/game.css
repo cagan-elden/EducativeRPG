@@ -1,8 +1,15 @@
+/* markdjs tags */
+.md-line {
+    height: 0.5em;
+}
+
+/* main css */
 .fight-dialog {
     min-width: 50em;
     max-width: 60em;
     min-height: 27.5em;
-    background-color: wheat;
+    background-image: url('/gameAssets/backgrounds/fight-bg.jpg');
+    background-size: cover;
     border: 10px solid rgb(61, 51, 51);
     border-style: double;
     padding: 0.25em;
@@ -17,7 +24,7 @@
     margin: 0.5em;
 }
 
-.fight-dialog .card-container .question-scene {
+.fight-dialog .card-container .question-card {
     max-width: 40%;
     padding: 0.5em;
     background-color: #000000;
@@ -25,8 +32,26 @@
     border: 1px solid #ccc;
     border-radius: 0.25em;
 }
-.fight-dialog .card-container .question-scene .question-text {
+.fight-dialog .card-container .question-card .question-text {
     font-size: 14px;
+}
+.fight-dialog .card-container .question-card .question-text code {
+    background-color: #222;
+}
+.fight-dialog .card-container .question-card .question-choices {
+    margin-top: 1em;
+    display: flex;
+    max-width: 30em;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.fight-dialog .card-container .question-card .question-choices .choice-button {
+    color: whitesmoke;
+    background-color: #000000;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+    min-width: 10em;
 }
 
 .fight-dialog .card-container .game-card {
@@ -35,7 +60,7 @@
     border-style: groove;
     display: flex;
     flex-direction: column;
-    background-color: rgb(207, 148, 70);
+    background-color: wheat;
     border-radius: 0.25em;
     box-shadow: 2px 2px 2px #000000;
 }
@@ -45,7 +70,7 @@
 }
 .fight-dialog .card-container .game-card .card-img {
     min-width: 7.5em;
-    max-height: 10em;
+    min-height: 7.5em;
     border: 3px solid #ccc;
     border-style: groove;
     border-radius: 0.25em;
@@ -64,13 +89,20 @@
     flex-direction: column;
     font-size: 12px;
 }
+.fight-dialog .card-container .game-card .card-body .card-info .mini-text {
+    font-size: 8.5px;
+}
 .fight-dialog .card-container .game-card .card-body .card-info .health-bar {
-    min-width: 5em;
-    background-color: gray;
+    max-width: 7.5em;
+    background-color: #000;
+    border: 1px solid #ccc;
 }
 .fight-dialog .card-container .game-card .card-body .card-info .health-bar::-webkit-progress-value {
-    background-color: green;
+    background-color: rgb(124, 42, 124);
     border: 1px solid #ccc;
+}
+.fight-dialog .card-container .game-card .card-body .card-info .health-bar#enemy-health::-webkit-progress-value {
+    background-color: rgb(255, 0, 0);
 }
 
 .fight-dialog .dialog-child-container {
@@ -92,6 +124,7 @@
     flex-direction: column;
     margin-bottom: 1.25em;
     align-items: start;
+    color: whitesmoke;
 }
 .fight-dialog .dialog-child-container .status-container .fight-status {
     font-size: 14px;
@@ -108,4 +141,7 @@
     border-radius: 0.25em;
     color: whitesmoke;
     font-weight: bold;
+}
+.fight-dialog .dialog-child-container .decision-container .decision-button:hover {
+    background-color: #111;
 }

@@ -28,13 +28,13 @@
                 <h3 class="card-title">HERO</h3>
 
                 <div class="card-info">
+                    <span><b>sağlık</b> : <progress value="60" class="health-bar"></progress> <span class="mini-text">100/100 hp</span></span>
                     <span><b>ruh hâli</b> : mutlu</span>
-                    <span><progress value="60" class="health-bar"></progress> 100/100 hp</span>
                 </div>
             </div>
         </div>
 
-        <div class="question-scene">
+        <div class="question-card">
             {#each questions as q}
                 <div class="question-text">
                     {@html rendMD(q.question_text) }
@@ -42,7 +42,7 @@
 
                 <div class="question-choices">
                     {#each q.question_choices as choice}
-                        <button>{@html choice }</button>
+                        <button class="choice-button">{@html choice }</button>
                     {/each}
                 </div>
             {/each}
@@ -54,11 +54,11 @@
             </div>
 
             <div class="card-body">
-                <h3 class="card-title">HERO</h3>
+                <h3 class="card-title">ENTITY</h3>
 
                 <div class="card-info">
+                    <span><b>sağlık</b> : <progress value="60" class="health-bar" id="enemy-health"></progress> <span class="mini-text">100/100 hp</span></span>
                     <span><b>ruh hâli</b> : mutlu</span>
-                    <span><progress value="60" class="health-bar"></progress> 100/100 hp</span>
                 </div>
             </div>
         </div>
