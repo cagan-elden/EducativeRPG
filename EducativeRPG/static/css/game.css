@@ -15,6 +15,19 @@
     align-items: center;
     margin: 0.5em;
 }
+
+.fight-dialog .card-container .question-scene {
+    max-width: 40%;
+    padding: 0.5em;
+    background-color: #000000;
+    color: whitesmoke;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+}
+.fight-dialog .card-container .question-scene .question-text {
+    font-size: 14px;
+}
+
 .fight-dialog .card-container .game-card {
     padding: 0.25em;
     border: 5px solid #ccc;
@@ -83,6 +96,7 @@
     font-size: 14px;
     margin: 0.5em;
 }
+
 /* CSS for decisions */
 .fight-dialog .dialog-child-container .decision-container {
     max-width: 100%;

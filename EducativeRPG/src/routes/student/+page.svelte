@@ -1,29 +1,67 @@
 <script>
+    import rendMD from "@caganelden/markdjs";
+
+    // get onload data
+    let { data } = $props();
+
+    let questions = $derived(data.questions);
+
+    // dialog stuff
     let fightDialog;
     let repeat = [1,2];
+
+    let abilitySelect = () => {
+
+    }
 </script>
 
 <!-- this is a fight dialog, maybe I may move this to a seperate file & refer it as a child -->
 <dialog class="fight-dialog" bind:this={ fightDialog }>
     <div class="card-container">
 
-        <!-- create an opposite enemy card after taking tests -->
-        {#each repeat as r}
-            <div class="game-card" id="player-card">
-                <div class="card-header">
-                    <img src="/gameAssets/cards/test-card.jpg" alt="couldn't load asset ..." draggable="false" class="card-img">
-                </div>
+        <div class="game-card" id="player-card">
+            <div class="card-header">
+                <img src="/gameAssets/cards/test-card.jpg" alt="couldn't load asset ..." draggable="false" class="card-img">
+            </div>
 
-                <div class="card-body">
-                    <h3 class="card-title">HERO</h3>
+            <div class="card-body">
+                <h3 class="card-title">HERO</h3>
 
-                    <div class="card-info">
-                        <span><b>ruh hâli</b> : mutlu</span>
-                        <span><progress value="60" class="health-bar"></progress> 100/100 hp</span>
-                    </div>
+                <div class="card-info">
+                    <span><b>ruh hâli</b> : mutlu</span>
+                    <span><progress value="60" class="health-bar"></progress> 100/100 hp</span>
                 </div>
             </div>
-        {/each}
+        </div>
+
+        <div class="question-scene">
+            {#each questions as q}
+                <div class="question-text">
+                    {@html rendMD(q.question_text) }
+                </div>
+
+                <div class="question-choices">
+                    {#each q.question_choices as choice}
+                        <button>{@html choice }</button>
+                    {/each}
+                </div>
+            {/each}
+        </div>
+
+        <div class="game-card" id="enemy-card">
+            <div class="card-header">
+                <img src="/gameAssets/cards/test-card.jpg" alt="couldn't load asset ..." draggable="false" class="card-img">
+            </div>
+
+            <div class="card-body">
+                <h3 class="card-title">HERO</h3>
+
+                <div class="card-info">
+                    <span><b>ruh hâli</b> : mutlu</span>
+                    <span><progress value="60" class="health-bar"></progress> 100/100 hp</span>
+                </div>
+            </div>
+        </div>
 
     </div>
 
