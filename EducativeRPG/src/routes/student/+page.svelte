@@ -24,7 +24,24 @@
                 </div>
             </div>
         {/each}
+
     </div>
+
+    <div class="dialog-child-container">
+        <div class="dummy-class">
+                <div class="status-container">
+                    <span class="fight-status"><b>ENTITY</b> <em>yetenek</em> kullanarak <b>10hp</b> hasar verdi ...</span>
+                    <em class="turn-status">sıra sende, ne yapmayı planlıyorsun?</em>
+                </div>
+
+                <div class="decision-container">
+                    <button class="decision-button">SALDIR</button>
+                    <button class="decision-button">YETENEK KULLAN</button>
+                    <button class="decision-button">SAVUN</button>
+                    <button class="decision-button">KAÇ</button>
+                </div>
+            </div>
+        </div>
 </dialog>
 
 <button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button>

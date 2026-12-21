@@ -58,3 +58,39 @@
     background-color: green;
     border: 1px solid #ccc;
 }
+
+.fight-dialog .dialog-child-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.fight-dialog .dialog-child-container .dummy-class {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+}
+
+.fight-dialog .dialog-child-container .status-container {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.25em;
+    align-items: start;
+}
+.fight-dialog .dialog-child-container .status-container .fight-status {
+    font-size: 14px;
+    margin: 0.5em;
+}
+/* CSS for decisions */
+.fight-dialog .dialog-child-container .decision-container {
+    max-width: 100%;
+}
+.fight-dialog .dialog-child-container .decision-container .decision-button {
+    background-color: black;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+    color: whitesmoke;
+    font-weight: bold;
+}
