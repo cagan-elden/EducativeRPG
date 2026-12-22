@@ -99,6 +99,8 @@ a:hover {
     display: flex;
     justify-content: right;
 }
+
+/* menu css */
 .fixed-header .menu-button {
     width: 3.5em;
     height: 3.5em;
@@ -119,4 +121,13 @@ a:hover {
     width: 2.5em;
     height: 2.5em;
     padding: 0;
+}
+
+/* menu dialog */
+.menu-dialog {
+    width: 25%;
+    height: 75%;
+}
+.menu-dialog::backdrop {
+    background-color: rgba(204, 204, 204, 25%);
 }
