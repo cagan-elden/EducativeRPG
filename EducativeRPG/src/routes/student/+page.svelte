@@ -85,6 +85,7 @@
             </div>
         </div>
 </dialog>
+
 <!--
 <button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button>
 -->
