@@ -7,12 +7,24 @@
 .game-canvas {
     width: 100vw;
     height: 100vh;
-    background-image: url("/gameAssets/scenes/groundmap.jpg");
-    background-size: 100% 100%;
+    background-image: url("/gameAssets/scenes/groundmap.png"), url("/gameAssets/scenes/collisionmap.png");
+    background-color: #000;
+    background-repeat: no-repeat, no-repeat;
+    image-rendering: crisp-edges, crisp-edges;
+    background-size: contain, contain;
+    image-rendering: pixelated, pixelated;
+    background-position: -12px 4px, 0px 0px;
+}
+/*
+.collision-displayer {
+    width: 100vw;
+    height: 100vh;
+    background-image: url("/gameAssets/scenes/collisionmap.png");
     background-repeat: no-repeat;
     image-rendering: crisp-edges;
     image-rendering: pixelated;
 }
+*/
 
 /* fight dialog */
 .fight-dialog {
