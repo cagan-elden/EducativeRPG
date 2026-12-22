@@ -127,7 +127,52 @@ a:hover {
 .menu-dialog {
     width: 25%;
     height: 75%;
+    background-color: #000;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+    color: whitesmoke;
+    box-shadow: 1px 1px 1px #000;
 }
 .menu-dialog::backdrop {
     background-color: rgba(204, 204, 204, 25%);
+}
+.menu-header {
+    display: flex;
+    width: 100%;
+    border-bottom: 1px solid #ccc;
+    justify-content: space-between;
+}
+.menu-header .menu-title {
+    margin-left: 0.25em;
+    padding: 0;
+}
+.menu-header .header-button {
+    max-width: 3em;
+    margin-right: 0.25em;
+    background-color: #000;
+    color: whitesmoke;
+    border: 5px solid #ccc;
+    border-style: double;
+    transition: none;
+}
+.menu-header .header-button:hover {
+    background-color: #111;
+}
+.menu-dialog .menu-item-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80%;
+}
+.menu-dialog .menu-item-container .menu-item .menu-dialog-button {
+    background-color: #000;
+    color: whitesmoke;
+    border: 5px solid #ccc;
+    border-style: double;
+    border-radius: 0.25em;
+    transition: none;
+    min-width: 22.5em;
+}
+.menu-dialog .menu-item-container .menu-item .menu-dialog-button:hover {
+    background-color: #111;
 }
