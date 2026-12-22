@@ -15,6 +15,10 @@
     }
 </script>
 
+<canvas class="game-canvas" id="game-canvas">
+
+</canvas>
+
 <!-- this is a fight dialog, maybe I may move this to a seperate file & refer it as a child -->
 <dialog class="fight-dialog" bind:this={ fightDialog }>
     <div class="card-container">
@@ -81,5 +85,6 @@
             </div>
         </div>
 </dialog>
-
+<!--
 <button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button>
+-->
