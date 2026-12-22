@@ -7,13 +7,13 @@
 .game-canvas {
     width: 100vw;
     height: 100vh;
-    background-image: url("/gameAssets/scenes/groundmap.png"), url("/gameAssets/scenes/collisionmap.png");
+    /* background-image: url("/gameAssets/scenes/groundmap.png"), url("/gameAssets/scenes/collisionmap.png"); */
     background-color: #000;
     background-repeat: no-repeat, no-repeat;
     image-rendering: crisp-edges, crisp-edges;
     background-size: contain, contain;
     image-rendering: pixelated, pixelated;
-    background-position: -12px 4px, 0px 0px;
+    /* background-position: -12px 4px, 0px 0px; */
 }
 /*
 .collision-displayer {

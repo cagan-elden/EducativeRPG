@@ -1,6 +1,18 @@
 <script>
     import rendMD from "@caganelden/markdjs";
 
+    // game engine related imports
+    import { canvasHandler } from "#lib/gameEngine/canvas/canvasHandler.js";
+
+    // game engine related stuff
+    let gameCanvas = $state();
+
+    // game loop
+    $effect(() => {
+        let gameCanvasHandler = new canvasHandler(gameCanvas);
+        gameCanvasHandler.setBackground('/gameAssets/scenes/groundmap.png', '/gameAssets/scenes/collisionmap.png');
+    });
+
     // get onload data
     let { data } = $props();
 
@@ -15,7 +27,7 @@
     }
 </script>
 
-<canvas class="game-canvas" id="game-canvas">
+<canvas class="game-canvas" id="game-canvas" bind:this={ gameCanvas }>
 </canvas>
 
 <!-- this is a fight dialog, maybe I may move this to a seperate file & refer it as a child -->
