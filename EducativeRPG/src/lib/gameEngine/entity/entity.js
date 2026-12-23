@@ -1,16 +1,21 @@
 export class entity {
     // root is a DOM object (canvas I mean)
-    constructor (root) {
+    constructor (root, initPosX, initPosY) {
         this.root = root;
+        this.initPosX = initPosX;
+        this.initPosY = initPosY;
     }
 
-    drawEntity (imgUrl) {
+    drawEntity (imgUrl, posX, posY) {
         const ctx = this.root.getContext('2d');
         const img = new Image();
 
         img.onload = () => {
-            ctx.clearRect(130, 20, img.width, img.height);
-            ctx.drawImage(img, 135, 85, 32, 32);
+            ctx.clearRect(this.initPosX, this.initPosY, img.width, img.height);
+            ctx.drawImage(img, posX, posY, 32, 32);
+
+            this.initPosX = posX;
+            this.initPosY = posY;
         }
 
         img.src = imgUrl;

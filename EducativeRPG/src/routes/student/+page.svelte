@@ -4,17 +4,58 @@
     // game engine related imports
     import { canvasHandler } from "#lib/gameEngine/canvas/canvasHandler.js";
     import { entity } from "#lib/gameEngine/entity/entity.js";
+    import { inputListener } from "#lib/gameEngine/adapters/inputListener.js";
 
     // game engine related stuff
     let gameCanvas = $state();
 
-    // game loop
+    let initPosX = 130;
+    let initPosY = 50;
+
     $effect(() => {
         let gameCanvasHandler = new canvasHandler(gameCanvas);
         gameCanvasHandler.setBackground('/gameAssets/scenes/groundmap.png', '/gameAssets/scenes/collisionmap.png');
 
-        let player = new entity(gameCanvas);
-        player.drawEntity('/gameAssets/entity/player/playerYPosIdle.gif');
+        let keyHandler = new inputListener(gameCanvas);
+
+        let player = new entity(gameCanvas, initPosX, initPosY);
+        player.drawEntity('/gameAssets/entity/player/playerYPosIdle.gif', initPosX, initPosY);
+
+        const tileChange = 4;
+
+        let animationFrameId;
+
+        // game loop
+        const gameLoop = () => {
+            // movement control
+            if (keyHandler.isKeyDown('KeyW'))
+            {
+                initPosY -= tileChange;
+            }
+            else if (keyHandler.isKeyDown('KeyA'))
+            {
+                initPosX -= tileChange;
+            }
+            else if (keyHandler.isKeyDown('KeyD'))
+            {
+                initPosX += tileChange;
+            }
+            else if (keyHandler.isKeyDown('KeyS'))
+            {
+                initPosY += tileChange;
+            }
+
+            player.drawEntity('/gameAssets/entity/player/playerYPosIdle.gif', initPosX, initPosY);
+
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        animationFrameId = requestAnimationFrame(gameLoop);
+
+        return () => {
+            cancelAnimationFrame(animationFrameId);
+            keyHandler.destroy();
+        };
     });
 
     // get onload data
@@ -31,7 +72,7 @@
     }
 </script>
 
-<canvas class="game-canvas" id="game-canvas" bind:this={ gameCanvas }>
+<canvas class="game-canvas" id="game-canvas" tabindex="0" bind:this={ gameCanvas }>
 </canvas>
 
 <!-- this is a fight dialog, maybe I may move this to a seperate file & refer it as a child -->
