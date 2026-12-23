@@ -11,7 +11,9 @@ export class entity {
         const img = new Image();
 
         img.onload = () => {
-            ctx.clearRect(this.initPosX, this.initPosY, img.width, img.height);
+            ctx.clearRect(this.initPosX, this.initPosY, 32, 32);
+
+            ctx.imageSmoothingEnabled = false;
             ctx.drawImage(img, posX, posY, 32, 32);
 
             this.initPosX = posX;

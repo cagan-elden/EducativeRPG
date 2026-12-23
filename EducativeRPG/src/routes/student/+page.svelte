@@ -12,21 +12,30 @@
 
     let initPosX = 130;
     let initPosY = 50;
+
+    let scenePosX;
+    let scenePosY;
     
     let playerAnimationUrl = '/gameAssets/entity/player/playerYPosIdle.gif';
 
     $effect(() => {
         let gameCanvasHandler = new canvasHandler(gameCanvas);
 
-        let testScene = new scene(gameCanvasHandler, '/gameAssets/scenes/groundmap.png', '/gameAssets/scenes/collisionmap.png');
-        testScene.initScene();
+        scenePosX = -7225;
+        scenePosY = -1300;
+
+        let cayirScene = new scene(gameCanvasHandler, '/gameAssets/scenes/cayir/groundmap.png', '/gameAssets/scenes/cayir/collisionmap.png', 700, 700)
+        let evScene = new scene(gameCanvasHandler, '/gameAssets/scenes/ev/groundmap.png', '/gameAssets/scenes/ev/collisionmap.png', 170, 170);
+
+        // evScene.initScene(-460, -700);
+        cayirScene.initScene(-7225, scenePosY);
 
         let keyHandler = new inputListener(gameCanvas);
 
         let player = new entity(gameCanvas, initPosX, initPosY);
         player.drawEntity(playerAnimationUrl, initPosX, initPosY);
 
-        const tileChange = 4;
+        const tileChange = 2;
 
         let animationFrameId;
 
@@ -36,6 +45,8 @@
             if (keyHandler.isKeyDown('KeyW'))
             {
                 playerAnimationUrl = '/gameAssets/entity/player/playerYPosWalk.gif';
+
+                scenePosY -= 1000;
                 initPosY -= tileChange;
             }
             else if (keyHandler.isKeyDown('KeyA'))

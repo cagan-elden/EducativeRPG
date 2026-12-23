@@ -3,7 +3,13 @@ export class canvasHandler {
         this.domObject = domObject;
     }
 
-    setBackground (groundmap, collisionmap) {
-        this.domObject.style.backgroundImage = `url(${groundmap}), url(${collisionmap})`;
+    setBackground (groundmap, collisionmap, ratioX, ratioY, posX, posY) {
+        this.domObject.style.backgroundImage    = `url(${groundmap}), url(${collisionmap})`;
+        this.domObject.style.backgroundSize     = `${ratioX}%, ${ratioY}%`;
+        this.domObject.style.backgroundPosition = `${posX}px ${posY}px`;
+    }
+
+    updateBackgroundPosition (posX, posY) {
+        this.domObject.style.backgroundPosition = `${posX}px ${posY}px`;
     }
 }
