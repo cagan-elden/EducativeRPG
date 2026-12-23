@@ -3,6 +3,7 @@
 
     // game engine related imports
     import { canvasHandler } from "#lib/gameEngine/canvas/canvasHandler.js";
+    import { entity } from "#lib/gameEngine/entity/entity.js";
 
     // game engine related stuff
     let gameCanvas = $state();
@@ -11,6 +12,9 @@
     $effect(() => {
         let gameCanvasHandler = new canvasHandler(gameCanvas);
         gameCanvasHandler.setBackground('/gameAssets/scenes/groundmap.png', '/gameAssets/scenes/collisionmap.png');
+
+        let player = new entity(gameCanvas);
+        player.drawEntity('/gameAssets/entity/player/playerYPosIdle.gif');
     });
 
     // get onload data
