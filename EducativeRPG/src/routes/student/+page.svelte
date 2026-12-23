@@ -11,6 +11,8 @@
 
     let initPosX = 130;
     let initPosY = 50;
+    
+    let playerAnimationUrl = '/gameAssets/entity/player/playerYPosIdle.gif';
 
     $effect(() => {
         let gameCanvasHandler = new canvasHandler(gameCanvas);
@@ -19,7 +21,7 @@
         let keyHandler = new inputListener(gameCanvas);
 
         let player = new entity(gameCanvas, initPosX, initPosY);
-        player.drawEntity('/gameAssets/entity/player/playerYPosIdle.gif', initPosX, initPosY);
+        player.drawEntity(playerAnimationUrl, initPosX, initPosY);
 
         const tileChange = 4;
 
@@ -30,22 +32,26 @@
             // movement control
             if (keyHandler.isKeyDown('KeyW'))
             {
+                playerAnimationUrl = '/gameAssets/entity/player/playerYPosWalk.gif';
                 initPosY -= tileChange;
             }
             else if (keyHandler.isKeyDown('KeyA'))
             {
+                playerAnimationUrl = '/gameAssets/entity/player/playerXNegWalk.gif';
                 initPosX -= tileChange;
             }
             else if (keyHandler.isKeyDown('KeyD'))
             {
+                playerAnimationUrl = '/gameAssets/entity/player/playerXPosWalk.gif';
                 initPosX += tileChange;
             }
             else if (keyHandler.isKeyDown('KeyS'))
             {
+                playerAnimationUrl = '/gameAssets/entity/player/playerYNegWalk.gif';
                 initPosY += tileChange;
             }
 
-            player.drawEntity('/gameAssets/entity/player/playerYPosIdle.gif', initPosX, initPosY);
+            player.drawEntity(playerAnimationUrl, initPosX, initPosY);
 
             animationFrameId = requestAnimationFrame(gameLoop);
         }
