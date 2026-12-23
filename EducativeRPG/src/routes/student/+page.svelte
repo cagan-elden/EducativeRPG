@@ -5,6 +5,7 @@
     import { canvasHandler } from "#lib/gameEngine/canvas/canvasHandler.js";
     import { entity } from "#lib/gameEngine/entity/entity.js";
     import { inputListener } from "#lib/gameEngine/adapters/inputListener.js";
+	import { scene } from "#lib/gameEngine/scene/scene.js";
 
     // game engine related stuff
     let gameCanvas = $state();
@@ -16,7 +17,9 @@
 
     $effect(() => {
         let gameCanvasHandler = new canvasHandler(gameCanvas);
-        gameCanvasHandler.setBackground('/gameAssets/scenes/groundmap.png', '/gameAssets/scenes/collisionmap.png');
+
+        let testScene = new scene(gameCanvasHandler, '/gameAssets/scenes/groundmap.png', '/gameAssets/scenes/collisionmap.png');
+        testScene.initScene();
 
         let keyHandler = new inputListener(gameCanvas);
 
