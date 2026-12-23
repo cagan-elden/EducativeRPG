@@ -2,6 +2,11 @@
 	let { children } = $props();
 
 	let menuDialog;
+
+	let closeMenu = () => {
+		menuDialog.close();
+		document.getElementById('game-canvas').tabindex="0";
+	}
 </script>
 
 <svelte:head>
@@ -18,7 +23,7 @@
 		<dialog class="menu-dialog" bind:this={ menuDialog }>
 			<div class="menu-header">
 				<h1 class="menu-title">MENÜ</h1>
-				<button class="header-button" onclick={ () => menuDialog.close() }><b>X</b></button>
+				<button class="header-button" onclick={ () => closeMenu() }><b>X</b></button>
 			</div>
 
 			<div class="menu-item-container">
