@@ -1,20 +1,37 @@
 export class scene {
-    constructor (canvasHandler, groundmap, collisionmap, ratioX, ratioY) {
-        this.canvasHandler = canvasHandler;
+    constructor (root, groundmap, collisionmap) {
+        this.root = root;
 
         this.groundmap    = groundmap;
         this.collisionmap = collisionmap;
-
-        this.ratioX = ratioX;
-        this.ratioY = ratioY;
     }
 
     // posX & posY takes pixel values
     initScene (posX, posY) {
-        this.canvasHandler.setBackground(this.groundmap, this.collisionmap, this.ratioX, this.ratioY, posX, posY);
-    }
+        const ctx = this.root.getContext('2d');
 
-    updateScene (posX, posY) {
-        this.canvasHandler.updateBackgroundPosition(posX, posY);
+        const groundMap    = new Image();
+        const collisionMap = new Image();
+
+        groundMap.onload = () => {
+            ctx.imageSmoothingEnabled = false;
+
+            ctx.drawImage(groundMap, posX, posY, groundMap.width / 1.5, groundMap.height / 1.5);
+
+            this.initPosX = posX;
+            this.initPosY = posY;
+        }
+
+        collisionMap.onload = () => {
+            ctx.imageSmoothingEnabled = false;
+
+            ctx.drawImage(collisionMap, posX, posY, collisionMap.width / 1.5, collisionMap.height / 1.5);
+
+            this.initPosX = posX;
+            this.initPosY = posY;
+        }
+
+        groundMap.src = this.groundmap;
+        collisionMap.src = this.collisionmap;
     }
 }

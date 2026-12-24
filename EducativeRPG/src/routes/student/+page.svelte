@@ -9,26 +9,31 @@
 
     // game engine related stuff
     let gameCanvas = $state();
-
-    let initPosX = 130;
-    let initPosY = 50;
-
-    let scenePosX;
-    let scenePosY;
     
-    let playerAnimationUrl = '/gameAssets/entity/player/playerYPosIdle.gif';
+    let playerAnimationUrl = '/gameAssets/entity/player/idleYpos/frame0.png';
 
     $effect(() => {
-        let gameCanvasHandler = new canvasHandler(gameCanvas);
+        gameCanvas.width = gameCanvas.clientWidth;
+        gameCanvas.height = gameCanvas.clientHeight;
 
-        scenePosX = -7225;
-        scenePosY = -1300;
+        let initPosX = (gameCanvas.width - 32) / 2;
+        let initPosY = (gameCanvas.height - 32) / 2;
 
-        let cayirScene = new scene(gameCanvasHandler, '/gameAssets/scenes/cayir/groundmap.png', '/gameAssets/scenes/cayir/collisionmap.png', 700, 700)
-        let evScene = new scene(gameCanvasHandler, '/gameAssets/scenes/ev/groundmap.png', '/gameAssets/scenes/ev/collisionmap.png', 170, 170);
+        // Player's world coordinates (top-left)
+        const spawnX = 216;
+        const spawnY = 1188;
 
-        // evScene.initScene(-460, -700);
-        cayirScene.initScene(-7225, scenePosY);
+        // Map offset
+        const posX = initPosX - spawnX;
+        const posY = initPosY - spawnY;
+
+        let cayirScene = new scene(
+            gameCanvas,
+            '/gameAssets/scenes/cayir/groundmap.png',
+            '/gameAssets/scenes/cayir/collisionmap.png'
+        );
+
+        cayirScene.initScene(-2000, -400);
 
         let keyHandler = new inputListener(gameCanvas);
 
@@ -39,30 +44,27 @@
 
         let animationFrameId;
 
+        
+        console.log(initPosX, initPosY);
+
         // game loop
         const gameLoop = () => {
             // movement control
             if (keyHandler.isKeyDown('KeyW'))
             {
                 playerAnimationUrl = '/gameAssets/entity/player/playerYPosWalk.gif';
-
-                scenePosY -= 1000;
-                initPosY -= tileChange;
             }
             else if (keyHandler.isKeyDown('KeyA'))
             {
                 playerAnimationUrl = '/gameAssets/entity/player/playerXNegWalk.gif';
-                initPosX -= tileChange;
             }
             else if (keyHandler.isKeyDown('KeyD'))
             {
                 playerAnimationUrl = '/gameAssets/entity/player/playerXPosWalk.gif';
-                initPosX += tileChange;
             }
             else if (keyHandler.isKeyDown('KeyS'))
             {
                 playerAnimationUrl = '/gameAssets/entity/player/playerYNegWalk.gif';
-                initPosY += tileChange;
             }
 
             player.drawEntity(playerAnimationUrl, initPosX, initPosY);

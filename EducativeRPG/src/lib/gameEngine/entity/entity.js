@@ -2,6 +2,7 @@ export class entity {
     // root is a DOM object (canvas I mean)
     constructor (root, initPosX, initPosY) {
         this.root = root;
+        
         this.initPosX = initPosX;
         this.initPosY = initPosY;
     }
