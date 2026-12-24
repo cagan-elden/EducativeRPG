@@ -6,6 +6,7 @@
     import { entity } from "#lib/gameEngine/entity/entity.js";
     import { inputListener } from "#lib/gameEngine/adapters/inputListener.js";
 	import { scene } from "#lib/gameEngine/scene/scene.js";
+    import { camera } from "#lib/gameEngine/adapters/camera.js";
 
     // game engine related stuff
     let gameCanvas = $state();
@@ -20,11 +21,11 @@
         let initPosX = (gameCanvas.width - 32) / 2;
         let initPosY = (gameCanvas.height - 32) / 2;
 
-        // Player's world coordinates (top-left)
+        // player coordinates
         const spawnX = 216;
         const spawnY = 1188;
 
-        // Map offset
+        // map offset
         const posX = initPosX - spawnX;
         const posY = initPosY - spawnY;
 
@@ -41,37 +42,48 @@
         let player = new entity(gameCanvas, initPosX, initPosY);
         player.drawEntity(playerAnimationUrl, frameNum, initPosX, initPosY);
 
-        const tileChange = 2;
+        let gameCamera = new camera(gameCanvas);
+        gameCamera.bindTo(player);
 
         let animationFrameId;
-
-        
-        console.log(initPosX, initPosY);
+        const velocity = 2;
 
         // game loop
         const gameLoop = () => {
+            gameCamera.update();
+
             // movement control
             if (keyHandler.isKeyDown('KeyW'))
             {
                 playerAnimationUrl = '/gameAssets/entity/player/walkYpos/';
                 frameNum = 2;
+
+                initPosY -= velocity;
             }
             else if (keyHandler.isKeyDown('KeyA'))
             {
                 playerAnimationUrl = '/gameAssets/entity/player/walkXneg/';
                 frameNum = 6;
+
+                initPosX -= velocity;
             }
             else if (keyHandler.isKeyDown('KeyD'))
             {
                 playerAnimationUrl = '/gameAssets/entity/player/walkXpos/';
                 frameNum = 6;
+
+                initPosX += velocity;
             }
             else if (keyHandler.isKeyDown('KeyS'))
             {
                 playerAnimationUrl = '/gameAssets/entity/player/walkYneg/';
                 frameNum = 2;
+
+                initPosY += velocity;
             }
 
+            
+            cayirScene.initScene(-2000, -400);
             player.drawEntity(playerAnimationUrl, frameNum, initPosX, initPosY);
 
             animationFrameId = requestAnimationFrame(gameLoop);
