@@ -7,20 +7,25 @@ export class entity {
         this.initPosY = initPosY;
     }
 
-    drawEntity (imgUrl, posX, posY) {
-        const ctx = this.root.getContext('2d');
-        const img = new Image();
+    drawEntity (animationUrl, frameNum, posX, posY) {
+        const timer = setTimeout(() => {
+            const ctx = this.root.getContext('2d');
 
-        img.onload = () => {
-            ctx.clearRect(this.initPosX, this.initPosY, 32, 32);
+            for (let i = 0; i < frameNum; i++) {
+                const img = new Image();
 
-            ctx.imageSmoothingEnabled = false;
-            ctx.drawImage(img, posX, posY, 32, 32);
+                img.onload = () => {
+                    ctx.clearRect(this.initPosX, this.initPosY, 32, 32);
 
-            this.initPosX = posX;
-            this.initPosY = posY;
-        }
+                    ctx.imageSmoothingEnabled = false;
+                    ctx.drawImage(img, posX, posY, 32, 32);
 
-        img.src = imgUrl;
+                    this.initPosX = posX;
+                    this.initPosY = posY;
+                }
+
+                img.src = animationUrl + `frame${i}.png`;
+            }
+        }, 0);
     }
 }

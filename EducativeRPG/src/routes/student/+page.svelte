@@ -10,7 +10,8 @@
     // game engine related stuff
     let gameCanvas = $state();
     
-    let playerAnimationUrl = '/gameAssets/entity/player/idleYpos/frame0.png';
+    let playerAnimationUrl = '/gameAssets/entity/player/idleYpos/';
+    let frameNum = 2
 
     $effect(() => {
         gameCanvas.width = gameCanvas.clientWidth;
@@ -38,7 +39,7 @@
         let keyHandler = new inputListener(gameCanvas);
 
         let player = new entity(gameCanvas, initPosX, initPosY);
-        player.drawEntity(playerAnimationUrl, initPosX, initPosY);
+        player.drawEntity(playerAnimationUrl, frameNum, initPosX, initPosY);
 
         const tileChange = 2;
 
@@ -52,22 +53,26 @@
             // movement control
             if (keyHandler.isKeyDown('KeyW'))
             {
-                playerAnimationUrl = '/gameAssets/entity/player/playerYPosWalk.gif';
+                playerAnimationUrl = '/gameAssets/entity/player/walkYpos/';
+                frameNum = 2;
             }
             else if (keyHandler.isKeyDown('KeyA'))
             {
-                playerAnimationUrl = '/gameAssets/entity/player/playerXNegWalk.gif';
+                playerAnimationUrl = '/gameAssets/entity/player/walkXneg/';
+                frameNum = 6;
             }
             else if (keyHandler.isKeyDown('KeyD'))
             {
-                playerAnimationUrl = '/gameAssets/entity/player/playerXPosWalk.gif';
+                playerAnimationUrl = '/gameAssets/entity/player/walkXpos/';
+                frameNum = 6;
             }
             else if (keyHandler.isKeyDown('KeyS'))
             {
-                playerAnimationUrl = '/gameAssets/entity/player/playerYNegWalk.gif';
+                playerAnimationUrl = '/gameAssets/entity/player/walkYneg/';
+                frameNum = 2;
             }
 
-            player.drawEntity(playerAnimationUrl, initPosX, initPosY);
+            player.drawEntity(playerAnimationUrl, frameNum, initPosX, initPosY);
 
             animationFrameId = requestAnimationFrame(gameLoop);
         }
