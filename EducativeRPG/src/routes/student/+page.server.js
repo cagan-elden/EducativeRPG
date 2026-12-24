@@ -6,7 +6,7 @@ export async function load() {
         INNER JOIN subjects AS s
 
         ON q.question_subject_id=s.subject_id
-        WHERE s.subject_lesson = 'mathematics' AND q.question_id=2`;
+        WHERE s.subject_lesson = 'cs' AND q.question_id=6`;
     
     return { questions };
 }

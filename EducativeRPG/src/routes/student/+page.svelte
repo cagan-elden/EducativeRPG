@@ -81,9 +81,21 @@
 
                 initPosY += velocity;
             }
-
             
             cayirScene.initScene(-2000, -400);
+
+            let goblin = new entity(gameCanvas, (gameCanvas.width - 32) / 2, (gameCanvas.height - 32) / 2 - 100);
+            goblin.drawEntity('/gameAssets/entity/goblin/', 1, (gameCanvas.width - 32) / 2, (gameCanvas.height - 32) / 2 - 100);
+
+            const triggerDistance = 36;
+            
+            const dx = Math.abs(goblin.initPosX - initPosX);
+            const dy = Math.abs(goblin.initPosY - initPosY);
+
+            if (dx <= triggerDistance && dy <= triggerDistance) {
+                fightDialog.showModal();
+            }
+
             player.drawEntity(playerAnimationUrl, frameNum, initPosX, initPosY);
 
             animationFrameId = requestAnimationFrame(gameLoop);
@@ -181,6 +193,4 @@
         </div>
 </dialog>
 
-<!--
-<button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button>
--->
+<!-- <button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button> -->
