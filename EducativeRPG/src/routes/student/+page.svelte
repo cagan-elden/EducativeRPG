@@ -23,23 +23,23 @@
         
         // scenes
         const cayir = new Scene(sceneRenderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png');
-        const ev    = new Scene(sceneRenderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png')
+        const ev    = new Scene(sceneRenderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png');
 
         // entities
-        const player = new Entity(entityRenderer, 0, 0, 100, 100);
+        const player = new Entity(entityRenderer, 0, 0, 32, 32);
 
-        // initializing scenes
-        ev.init(100, 100);
+        // scenes will be initialized like this
+        // I do this so scenes don't lap over entities
+        const awaitScene = async (scene) => {
+            await scene.init(100, 100);
+            camera.bindTo(player);
+            await player.init(camera, '/gameAssets/Entity/player/idleYpos/frame0.png', 0, 0);
+        }
 
-        // initializing camera
-        camera.bindTo(player);
-
-        // initializing entities
-        player.init(camera, '/gameAssets/Entity/player/idleYpos/frame0.png', 0, 0);
+        awaitScene(ev);
 
         // anything that will be looped is going to be written here
-        const gameLoop = () => {
-        };
+        const gameLoop = () => { };
     });
 
     /* OUTSIDE THE GAME ENGINE */
