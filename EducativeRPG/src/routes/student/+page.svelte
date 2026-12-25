@@ -2,12 +2,8 @@
     import rendMD from "@caganelden/markdjs";
 
     // game engine related imports
-    import { canvasHandler } from "#lib/gameEngine/canvas/canvasHandler.js";
-    // import { entity } from "#lib/gameEngine/entity/entity.js";
-    import { inputListener } from "#lib/gameEngine/adapters/inputListener.js";
-	import { Scene } from "#lib/gameEngine/scene/scene.js";
-	import { Renderer } from "#lib/gameEngine/adapters/render.js";
-    // import { camera } from "#lib/gameEngine/adapters/camera.js";
+	import { Scene } from "#lib/gameEngine/Scene/Scene.js";
+	import { Renderer } from "#lib/gameEngine/adapters/Renderer.js";
 
     /* GAME ENGINE PART */
 
@@ -24,7 +20,7 @@
         const ev    = new Scene(sceneRenderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png')
 
         // initializing scenes
-        ev.init();
+        ev.init(100, 100);
 
         // anything that will be looped is going to be written here
         const gameLoop = () => { };
