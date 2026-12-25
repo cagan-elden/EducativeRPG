@@ -1,37 +1,20 @@
-export class scene {
-    constructor (root, groundmap, collisionmap) {
-        this.root = root;
+export class Scene {
+    constructor (renderer, groundmap, collisionmap) {
+        this.renderer = renderer;
 
         this.groundmap    = groundmap;
         this.collisionmap = collisionmap;
+
+        this.sceneWidth  = 0;
+        this.sceneHeight = 0;
     }
 
-    // posX & posY takes pixel values
-    initScene (posX, posY) {
-        const ctx = this.root.getContext('2d');
+    // initializes a scene
+    async init() {
+        await this.renderer.loadImage(this.groundmap);
+        await this.renderer.loadImage(this.collisionmap);
 
-        const groundMap    = new Image();
-        const collisionMap = new Image();
-
-        groundMap.onload = () => {
-            ctx.imageSmoothingEnabled = false;
-
-            ctx.drawImage(groundMap, posX, posY, groundMap.width / 1.5, groundMap.height / 1.5);
-
-            this.initPosX = posX;
-            this.initPosY = posY;
-        }
-
-        collisionMap.onload = () => {
-            ctx.imageSmoothingEnabled = false;
-
-            ctx.drawImage(collisionMap, posX, posY, collisionMap.width / 1.5, collisionMap.height / 1.5);
-
-            this.initPosX = posX;
-            this.initPosY = posY;
-        }
-
-        groundMap.src = this.groundmap;
-        collisionMap.src = this.collisionmap;
+        this.renderer.draw(this.groundmap, 0, 0, 100, 100);
+        this.renderer.draw(this.collisionmap, 0, 0, 100, 100)
     }
 }

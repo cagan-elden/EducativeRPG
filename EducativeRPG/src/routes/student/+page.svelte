@@ -3,111 +3,34 @@
 
     // game engine related imports
     import { canvasHandler } from "#lib/gameEngine/canvas/canvasHandler.js";
-    import { entity } from "#lib/gameEngine/entity/entity.js";
+    // import { entity } from "#lib/gameEngine/entity/entity.js";
     import { inputListener } from "#lib/gameEngine/adapters/inputListener.js";
-	import { scene } from "#lib/gameEngine/scene/scene.js";
-    import { camera } from "#lib/gameEngine/adapters/camera.js";
+	import { Scene } from "#lib/gameEngine/scene/scene.js";
+	import { Renderer } from "#lib/gameEngine/adapters/render.js";
+    // import { camera } from "#lib/gameEngine/adapters/camera.js";
+
+    /* GAME ENGINE PART */
 
     // game engine related stuff
     let gameCanvas = $state();
-    
-    let playerAnimationUrl = '/gameAssets/entity/player/idleYpos/';
-    let frameNum = 2
 
-    $effect(() => {
-        gameCanvas.width = gameCanvas.clientWidth;
-        gameCanvas.height = gameCanvas.clientHeight;
+    // effect makes sure the site is dynamic
+    $effect (() => {
+        // defining objects
+        const sceneRenderer = new Renderer(gameCanvas);
+        
+        // scenes
+        const cayir = new Scene(sceneRenderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png');
+        const ev    = new Scene(sceneRenderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png')
 
-        let initPosX = (gameCanvas.width - 32) / 2;
-        let initPosY = (gameCanvas.height - 32) / 2;
+        // initializing scenes
+        ev.init();
 
-        // player coordinates
-        const spawnX = 216;
-        const spawnY = 1188;
-
-        // map offset
-        const posX = initPosX - spawnX;
-        const posY = initPosY - spawnY;
-
-        let cayirScene = new scene(
-            gameCanvas,
-            '/gameAssets/scenes/cayir/groundmap.png',
-            '/gameAssets/scenes/cayir/collisionmap.png'
-        );
-
-        cayirScene.initScene(-2000, -400);
-
-        let keyHandler = new inputListener(gameCanvas);
-
-        let player = new entity(gameCanvas, initPosX, initPosY);
-        player.drawEntity(playerAnimationUrl, frameNum, initPosX, initPosY);
-
-        let gameCamera = new camera(gameCanvas);
-        gameCamera.bindTo(player);
-
-        let animationFrameId;
-        const velocity = 2;
-
-        // game loop
-        const gameLoop = () => {
-            gameCamera.update();
-
-            // movement control
-            if (keyHandler.isKeyDown('KeyW'))
-            {
-                playerAnimationUrl = '/gameAssets/entity/player/walkYpos/';
-                frameNum = 2;
-
-                initPosY -= velocity;
-            }
-            else if (keyHandler.isKeyDown('KeyA'))
-            {
-                playerAnimationUrl = '/gameAssets/entity/player/walkXneg/';
-                frameNum = 6;
-
-                initPosX -= velocity;
-            }
-            else if (keyHandler.isKeyDown('KeyD'))
-            {
-                playerAnimationUrl = '/gameAssets/entity/player/walkXpos/';
-                frameNum = 6;
-
-                initPosX += velocity;
-            }
-            else if (keyHandler.isKeyDown('KeyS'))
-            {
-                playerAnimationUrl = '/gameAssets/entity/player/walkYneg/';
-                frameNum = 2;
-
-                initPosY += velocity;
-            }
-            
-            cayirScene.initScene(-2000, -400);
-
-            let goblin = new entity(gameCanvas, (gameCanvas.width - 32) / 2, (gameCanvas.height - 32) / 2 - 100);
-            goblin.drawEntity('/gameAssets/entity/goblin/', 1, (gameCanvas.width - 32) / 2, (gameCanvas.height - 32) / 2 - 100);
-
-            const triggerDistance = 36;
-            
-            const dx = Math.abs(goblin.initPosX - initPosX);
-            const dy = Math.abs(goblin.initPosY - initPosY);
-
-            if (dx <= triggerDistance && dy <= triggerDistance) {
-                fightDialog.showModal();
-            }
-
-            player.drawEntity(playerAnimationUrl, frameNum, initPosX, initPosY);
-
-            animationFrameId = requestAnimationFrame(gameLoop);
-        }
-
-        animationFrameId = requestAnimationFrame(gameLoop);
-
-        return () => {
-            cancelAnimationFrame(animationFrameId);
-            keyHandler.destroy();
-        };
+        // anything that will be looped is going to be written here
+        const gameLoop = () => { };
     });
+
+    /* OUTSIDE THE GAME ENGINE */
 
     // get onload data
     let { data } = $props();
