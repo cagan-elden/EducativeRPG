@@ -1,11 +1,11 @@
 const playerFrames = {
 	up: [
-		'/gameAssets/entity/player/walkYneg/frame0.png',
-		'/gameAssets/entity/player/walkYneg/frame1.png'
-	],
-	down: [
 		'/gameAssets/entity/player/walkYpos/frame0.png',
 		'/gameAssets/entity/player/walkYpos/frame1.png'
+	],
+	down: [
+		'/gameAssets/entity/player/walkYneg/frame0.png',
+		'/gameAssets/entity/player/walkYneg/frame1.png'
 	],
 	left: Array.from(
 		{ length: 6 },
