@@ -1,31 +1,40 @@
 export class inputListener {
-    constructor (target = document) {
-        this.target = target;
-        this.activeKeys = new Set();
+	constructor(target = document) {
+		this.target = target;
+		this.activeKeys = new Set();
+		this.movementKeys = new Set([
+			'ArrowUp',
+			'ArrowDown',
+			'ArrowLeft',
+			'ArrowRight',
+			'KeyW',
+			'KeyA',
+			'KeyS',
+			'KeyD'
+		]);
 
-        // checks if key is down & inserts in the set
-        this.keyDownHandler = (event) => {
-            this.activeKeys.add(event.code);
-        }
-        
-        // checks if key is up & removes from the set
-        this.keyUpHandler   = (event) => {
-            this.activeKeys.delete(event.code);
-        }
+		this.keyDownHandler = (event) => {
+			if (this.movementKeys.has(event.code)) event.preventDefault();
+			this.activeKeys.add(event.code);
+		};
+		this.keyUpHandler = (event) => {
+			this.activeKeys.delete(event.code);
+		};
+		this.blurHandler = () => this.activeKeys.clear();
 
-        this.target.addEventListener('keydown', this.keyDownHandler);
-        this.target.addEventListener('keyup', this.keyUpHandler);
-    }
+		this.target.addEventListener('keydown', this.keyDownHandler);
+		this.target.addEventListener('keyup', this.keyUpHandler);
+		this.target.defaultView?.addEventListener('blur', this.blurHandler);
+	}
 
-    // checks if is key down
-    isKeyDown(key) {
-        return this.activeKeys.has(key);
-    }
+	isKeyDown(key) {
+		return this.activeKeys.has(key);
+	}
 
-    // destroys the object
-    destroy() {
-        this.target.removeEventListener('keydown', this.keyDownHandler);
-        this.target.removeEventListener('keyup', this.keyUpHandler);
-        this.activeKeys.clear();
-    }
+	destroy() {
+		this.target.removeEventListener('keydown', this.keyDownHandler);
+		this.target.removeEventListener('keyup', this.keyUpHandler);
+		this.target.defaultView?.removeEventListener('blur', this.blurHandler);
+		this.activeKeys.clear();
+	}
 }
