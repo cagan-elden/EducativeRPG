@@ -4,6 +4,8 @@
     // game engine related imports
 	import { Scene } from "#lib/gameEngine/Scene/Scene.js";
 	import { Renderer } from "#lib/gameEngine/adapters/Renderer.js";
+	import { Entity } from "#lib/gameEngine/Entity/Entity.js";
+	import { Camera } from "#lib/gameEngine/adapters/Camera.js";
 
     /* GAME ENGINE PART */
 
@@ -12,18 +14,32 @@
 
     // effect makes sure the site is dynamic
     $effect (() => {
-        // defining objects
-        const sceneRenderer = new Renderer(gameCanvas);
+        // renderers
+        const sceneRenderer  = new Renderer(gameCanvas);
+        const entityRenderer = new Renderer(gameCanvas);
+
+        // camera
+        const camera = new Camera(gameCanvas);
         
         // scenes
         const cayir = new Scene(sceneRenderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png');
         const ev    = new Scene(sceneRenderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png')
 
+        // entities
+        const player = new Entity(entityRenderer, 0, 0, 100, 100);
+
         // initializing scenes
         ev.init(100, 100);
 
+        // initializing camera
+        camera.bindTo(player);
+
+        // initializing entities
+        player.init(camera, '/gameAssets/Entity/player/idleYpos/frame0.png', 0, 0);
+
         // anything that will be looped is going to be written here
-        const gameLoop = () => { };
+        const gameLoop = () => {
+        };
     });
 
     /* OUTSIDE THE GAME ENGINE */
