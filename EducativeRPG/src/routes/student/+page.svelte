@@ -10,24 +10,10 @@
 
     // game engine related stuff
     let gameCanvas = $state();
-    
-    let playerAnimationUrl = '/gameAssets/entity/player/idleYpos/';
-    let frameNum = 2
 
     $effect(() => {
         gameCanvas.width = gameCanvas.clientWidth;
         gameCanvas.height = gameCanvas.clientHeight;
-
-        let initPosX = (gameCanvas.width - 32) / 2;
-        let initPosY = (gameCanvas.height - 32) / 2;
-
-        // player coordinates
-        const spawnX = 216;
-        const spawnY = 1188;
-
-        // map offset
-        const posX = initPosX - spawnX;
-        const posY = initPosY - spawnY;
 
         let cayirScene = new scene(
             gameCanvas,
@@ -35,77 +21,90 @@
             '/gameAssets/scenes/cayir/collisionmap.png'
         );
 
-        cayirScene.initScene(-2000, -400);
-
         let keyHandler = new inputListener(gameCanvas);
-
-        let player = new entity(gameCanvas, initPosX, initPosY);
-        player.drawEntity(playerAnimationUrl, frameNum, initPosX, initPosY);
-
         let gameCamera = new camera(gameCanvas);
-        gameCamera.bindTo(player);
-
+        let player;
+        let goblin;
         let animationFrameId;
+        let isDisposed = false;
         const velocity = 2;
+        let playerAnimationUrl = '/gameAssets/entity/player/idleYpos/';
+        let frameNum = 2;
 
-        // game loop
+        const resizeCanvas = () => {
+            gameCanvas.width = gameCanvas.clientWidth;
+            gameCanvas.height = gameCanvas.clientHeight;
+        };
+        window.addEventListener('resize', resizeCanvas);
+
         const gameLoop = () => {
-            gameCamera.update();
+            const ctx = gameCanvas.getContext('2d');
+            ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
 
-            // movement control
-            if (keyHandler.isKeyDown('KeyW'))
-            {
+            if (keyHandler.isKeyDown('KeyW')) {
                 playerAnimationUrl = '/gameAssets/entity/player/walkYpos/';
                 frameNum = 2;
-
-                initPosY -= velocity;
-            }
-            else if (keyHandler.isKeyDown('KeyA'))
-            {
+                player.initPosY -= velocity;
+            } else if (keyHandler.isKeyDown('KeyA')) {
                 playerAnimationUrl = '/gameAssets/entity/player/walkXneg/';
                 frameNum = 6;
-
-                initPosX -= velocity;
-            }
-            else if (keyHandler.isKeyDown('KeyD'))
-            {
+                player.initPosX -= velocity;
+            } else if (keyHandler.isKeyDown('KeyD')) {
                 playerAnimationUrl = '/gameAssets/entity/player/walkXpos/';
                 frameNum = 6;
-
-                initPosX += velocity;
-            }
-            else if (keyHandler.isKeyDown('KeyS'))
-            {
+                player.initPosX += velocity;
+            } else if (keyHandler.isKeyDown('KeyS')) {
                 playerAnimationUrl = '/gameAssets/entity/player/walkYneg/';
                 frameNum = 2;
-
-                initPosY += velocity;
+                player.initPosY += velocity;
+            } else {
+                playerAnimationUrl = '/gameAssets/entity/player/idleYpos/';
+                frameNum = 2;
             }
-            
-            cayirScene.initScene(-2000, -400);
 
-            let goblin = new entity(gameCanvas, (gameCanvas.width - 32) / 2, (gameCanvas.height - 32) / 2 - 100);
-            goblin.drawEntity('/gameAssets/entity/goblin/', 1, (gameCanvas.width - 32) / 2, (gameCanvas.height - 32) / 2 - 100);
+            player.initPosX = Math.max(0, Math.min(cayirScene.width - 32, player.initPosX));
+            player.initPosY = Math.max(0, Math.min(cayirScene.height - 32, player.initPosY));
+            gameCamera.update(cayirScene.width, cayirScene.height);
+            cayirScene.draw(gameCamera);
+
+            player.drawEntity(playerAnimationUrl, frameNum, player.initPosX, player.initPosY, gameCamera);
+            goblin.drawEntity(
+                '/gameAssets/entity/goblin/',
+                1,
+                goblin.initPosX,
+                goblin.initPosY,
+                gameCamera
+            );
 
             const triggerDistance = 36;
-            
-            const dx = Math.abs(goblin.initPosX - initPosX);
-            const dy = Math.abs(goblin.initPosY - initPosY);
+            const dx = Math.abs(goblin.initPosX - player.initPosX);
+            const dy = Math.abs(goblin.initPosY - player.initPosY);
 
-            if (dx <= triggerDistance && dy <= triggerDistance) {
+            if (dx <= triggerDistance && dy <= triggerDistance && !fightDialog.open) {
                 fightDialog.showModal();
             }
 
-            player.drawEntity(playerAnimationUrl, frameNum, initPosX, initPosY);
-
             animationFrameId = requestAnimationFrame(gameLoop);
-        }
+        };
 
-        animationFrameId = requestAnimationFrame(gameLoop);
+        cayirScene.load().then(() => {
+            if (isDisposed) return;
+
+            const spawnX = cayirScene.width * 0.82;
+            const spawnY = cayirScene.height * 0.05;
+            player = new entity(gameCanvas, spawnX, spawnY);
+            goblin = new entity(gameCanvas, spawnX + 100, spawnY);
+            gameCamera.bindTo(player);
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }).catch((error) => {
+            console.error('Unable to initialize the cayir scene.', error);
+        });
 
         return () => {
+            isDisposed = true;
             cancelAnimationFrame(animationFrameId);
             keyHandler.destroy();
+            window.removeEventListener('resize', resizeCanvas);
         };
     });
 

@@ -1,37 +1,50 @@
 export class scene {
-    constructor (root, groundmap, collisionmap) {
-        this.root = root;
+	constructor(root, groundmap, collisionmap) {
+		this.root = root;
+		this.scale = 1.5;
+		this.groundmap = new Image();
+		this.collisionmap = new Image();
+		this.groundmap.src = groundmap;
+		this.collisionmap.src = collisionmap;
+	}
 
-        this.groundmap    = groundmap;
-        this.collisionmap = collisionmap;
-    }
+	get width() {
+		return this.groundmap.naturalWidth / this.scale;
+	}
 
-    // posX & posY takes pixel values
-    initScene (posX, posY) {
-        const ctx = this.root.getContext('2d');
+	get height() {
+		return this.groundmap.naturalHeight / this.scale;
+	}
 
-        const groundMap    = new Image();
-        const collisionMap = new Image();
+	load() {
+		const loadImage = (image) =>
+			new Promise((resolve, reject) => {
+				if (image.complete && image.naturalWidth > 0) {
+					resolve();
+					return;
+				}
+				if (image.complete) {
+					reject(new Error(`Unable to load scene image: ${image.src}`));
+					return;
+				}
 
-        groundMap.onload = () => {
-            ctx.imageSmoothingEnabled = false;
+				image.onload = () => resolve();
+				image.onerror = () => reject(new Error(`Unable to load scene image: ${image.src}`));
+			});
 
-            ctx.drawImage(groundMap, posX, posY, groundMap.width / 1.5, groundMap.height / 1.5);
+		return Promise.all([loadImage(this.groundmap), loadImage(this.collisionmap)]);
+	}
 
-            this.initPosX = posX;
-            this.initPosY = posY;
-        }
+	draw(camera) {
+		const ctx = this.root.getContext('2d');
+		ctx.imageSmoothingEnabled = false;
 
-        collisionMap.onload = () => {
-            ctx.imageSmoothingEnabled = false;
+		if (this.groundmap.complete && this.groundmap.naturalWidth > 0) {
+			ctx.drawImage(this.groundmap, -camera.x, -camera.y, this.width, this.height);
+		}
 
-            ctx.drawImage(collisionMap, posX, posY, collisionMap.width / 1.5, collisionMap.height / 1.5);
-
-            this.initPosX = posX;
-            this.initPosY = posY;
-        }
-
-        groundMap.src = this.groundmap;
-        collisionMap.src = this.collisionmap;
-    }
+		if (this.collisionmap.complete && this.collisionmap.naturalWidth > 0) {
+			ctx.drawImage(this.collisionmap, -camera.x, -camera.y, this.width, this.height);
+		}
+	}
 }
