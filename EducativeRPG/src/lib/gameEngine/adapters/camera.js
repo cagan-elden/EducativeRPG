@@ -1,39 +1,57 @@
 export class Camera {
-    constructor (canvas) {
-        this.canvas = canvas;
-        this.entity = null;
+	constructor(canvas) {
+		this.canvas = canvas;
+		this.entity = null;
 
-        // x & y values in world coordinates
-        this.x = 0;
-        this.y = 0;
+		this.x = 0;
+		this.y = 0;
 
-        this.width  = canvas.width;
-        this.height = canvas.height;
-    }
+		this.width = canvas.width;
+		this.height = canvas.height;
+		this.worldWidth = canvas.width;
+		this.worldHeight = canvas.height;
+	}
 
-    // binds itself to an entity
-    bindTo (entity) {
-        this.entity = entity;
-        this.update();
-    }
+	bindTo(entity) {
+		this.entity = entity;
+		this.update();
+	}
 
-    // updates coordinates
-    update () {
-        this.x = this.entity.x - this.width / 2;
-        this.y = this.entity.y - this.height / 2;
-    }
+	setWorldSize(width, height) {
+		this.worldWidth = width;
+		this.worldHeight = height;
+		this.update();
+	}
 
-    worldToScreen (x, y) {
-        return {
-            x: x - this.x,
-            y: y - this.y
-        };
-    }
+	update() {
+		if (!this.entity) return;
 
-    screenToWorld (x, y) {
-        return {
-            x: x + this.x,
-            y: y + this.y
-        }
-    }
+		const centerX = this.entity.x + this.entity.width / 2;
+		const centerY = this.entity.y + this.entity.height / 2;
+		const maxX = Math.max(0, this.worldWidth - this.width);
+		const maxY = Math.max(0, this.worldHeight - this.height);
+
+		this.x =
+			maxX === 0
+				? (this.worldWidth - this.width) / 2
+				: Math.min(maxX, Math.max(0, centerX - this.width / 2));
+		this.y =
+			maxY === 0
+				? (this.worldHeight - this.height) / 2
+				: Math.min(maxY, Math.max(0, centerY - this.height / 2));
+	}
+
+	worldToScreen(x, y) {
+		return {
+			x: x - this.x,
+			y: y - this.y
+		};
+	}
+
+	screenToWorld(x, y) {
+		return {
+			x: x + this.x,
+			y: y + this.y
+		};
+	}
 }

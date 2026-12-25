@@ -1,31 +1,49 @@
 export class Scene {
-    constructor (renderer, groundmap, collisionmap) {
-        this.renderer = renderer;
+	constructor(renderer, groundmap, collisionmap) {
+		this.renderer = renderer;
 
-        this.groundmap    = groundmap;
-        this.collisionmap = collisionmap;
+		this.groundmap = groundmap;
+		this.collisionmap = collisionmap;
 
-        this.tileSize = 32;
+		this.sceneWidth = 0;
+		this.sceneHeight = 0;
+		this.groundImage = null;
+		this.collisionImage = null;
+		this.collisionContext = null;
+	}
 
-        this.sceneWidth  = 0;
-        this.sceneHeight = 0;
-    }
+	async init() {
+		[this.groundImage, this.collisionImage] = await Promise.all([
+			this.renderer.loadImage(this.groundmap),
+			this.renderer.loadImage(this.collisionmap)
+		]);
 
-    // initializes a scene
-    async init(width, height) {
-        const groundImg    = await this.renderer.loadImage(this.groundmap);
-        const collisionImg = await this.renderer.loadImage(this.collisionmap);
+		this.sceneWidth = this.groundImage.width;
+		this.sceneHeight = this.groundImage.height;
 
-        // calculates the world coordinates
-        this.worldCoordinates(groundImg);
+		const collisionCanvas = document.createElement('canvas');
+		collisionCanvas.width = this.sceneWidth;
+		collisionCanvas.height = this.sceneHeight;
+		this.collisionContext = collisionCanvas.getContext('2d', { willReadFrequently: true });
+		this.collisionContext.drawImage(this.collisionImage, 0, 0);
+	}
 
-        this.renderer.draw(this.groundmap, 100, 25, width, height);
-        this.renderer.draw(this.collisionmap, 100, 25, width, height);
-    }
+	isWalkable(x, y, entity) {
+		const feetY = Math.floor(y + entity.height - 2);
+		const footOffsets = [4, entity.width / 2, entity.width - 4];
 
-    worldCoordinates(imgObj) {
-        // since both collisionmap & groundmap have the same height & width I decided to do like this
-        this.sceneWidth  = imgObj.width;
-        this.sceneHeight = imgObj.height;
-    }
+		return footOffsets.every((offset) => {
+			const feetX = Math.floor(x + offset);
+			if (feetX < 0 || feetY < 0 || feetX >= this.sceneWidth || feetY >= this.sceneHeight) {
+				return false;
+			}
+
+			return this.collisionContext.getImageData(feetX, feetY, 1, 1).data[3] === 0;
+		});
+	}
+
+	render(camera) {
+		this.renderer.drawImage(this.groundImage, 0, 0, this.sceneWidth, this.sceneHeight, camera);
+		this.renderer.drawImage(this.collisionImage, 0, 0, this.sceneWidth, this.sceneHeight, camera);
+	}
 }

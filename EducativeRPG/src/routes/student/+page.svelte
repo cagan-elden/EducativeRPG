@@ -1,45 +1,88 @@
 <script>
-    import rendMD from "@caganelden/markdjs";
+	import rendMD from '@caganelden/markdjs';
 
-    // game engine related imports
-	import { Scene } from "#lib/gameEngine/Scene/Scene.js";
-	import { Renderer } from "#lib/gameEngine/adapters/Renderer.js";
+	import { Camera } from '#lib/gameEngine/adapters/camera.js';
+	import { inputListener } from '#lib/gameEngine/adapters/inputListener.js';
+	import { Renderer } from '#lib/gameEngine/adapters/Renderer.js';
+	import { Entity } from '#lib/gameEngine/entity/entity.js';
+	import { Scene } from '#lib/gameEngine/scene/scene.js';
 
-    /* GAME ENGINE PART */
+	let gameCanvas = $state();
 
-    // game engine related stuff
-    let gameCanvas = $state();
+	$effect(() => {
+		if (!gameCanvas) return;
 
-    // effect makes sure the site is dynamic
-    $effect (() => {
-        // defining objects
-        const sceneRenderer = new Renderer(gameCanvas);
-        
-        // scenes
-        const cayir = new Scene(sceneRenderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png');
-        const ev    = new Scene(sceneRenderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png')
+		const renderer = new Renderer(gameCanvas);
+		const scene = new Scene(
+			renderer,
+			'/gameAssets/scenes/ev/groundmap.png',
+			'/gameAssets/scenes/ev/collisionmap.png'
+		);
+		const player = new Entity(384, 364);
+		const camera = new Camera(gameCanvas);
+		const input = new inputListener(document);
+		let frameId;
+		let previousTime = 0;
+		let disposed = false;
 
-        // initializing scenes
-        ev.init(100, 100);
+		const resizeCanvas = () => {
+			gameCanvas.width = gameCanvas.clientWidth;
+			gameCanvas.height = gameCanvas.clientHeight;
+			renderer.ctx.imageSmoothingEnabled = false;
+			camera.width = gameCanvas.width;
+			camera.height = gameCanvas.height;
+			camera.update();
+		};
 
-        // anything that will be looped is going to be written here
-        const gameLoop = () => { };
-    });
+		resizeCanvas();
+		window.addEventListener('resize', resizeCanvas);
+		gameCanvas.focus();
 
-    /* OUTSIDE THE GAME ENGINE */
+		const gameLoop = (time) => {
+			const deltaTime = Math.min((time - previousTime) / 1000, 0.05);
+			previousTime = time;
 
-    // get onload data
-    let { data } = $props();
+			const directionX =
+				Number(input.isKeyDown('ArrowRight') || input.isKeyDown('KeyD')) -
+				Number(input.isKeyDown('ArrowLeft') || input.isKeyDown('KeyA'));
+			const directionY =
+				Number(input.isKeyDown('ArrowDown') || input.isKeyDown('KeyS')) -
+				Number(input.isKeyDown('ArrowUp') || input.isKeyDown('KeyW'));
 
-    let questions = $derived(data.questions);
+			player.update(deltaTime, directionX, directionY, (x, y) => scene.isWalkable(x, y, player));
+			camera.update();
+			renderer.clear();
+			scene.render(camera);
+			player.render(renderer, camera);
+			frameId = window.requestAnimationFrame(gameLoop);
+		};
 
-    // dialog stuff
-    let fightDialog;
-    let repeat = [1,2];
+		Promise.all([scene.init(), player.init(renderer)])
+			.then(() => {
+				if (disposed) return;
+				camera.setWorldSize(scene.sceneWidth, scene.sceneHeight);
+				camera.bindTo(player);
+				frameId = window.requestAnimationFrame(gameLoop);
+			})
+			.catch((error) => {
+				console.error('Unable to initialize the student game.', error);
+			});
 
-    let abilitySelect = () => {
+		return () => {
+			disposed = true;
+			window.cancelAnimationFrame(frameId);
+			window.removeEventListener('resize', resizeCanvas);
+			input.destroy();
+		};
+	});
 
-    }
+	let { data } = $props();
+	let questions = $derived(data.questions);
+
+	let fightDialog;
+	let repeat = [1, 2];
+
+	let abilitySelect = () => {};
 </script>
 
 <canvas class="game-canvas" id="game-canvas" tabindex="0" bind:this={ gameCanvas }>
@@ -51,7 +94,7 @@
 
         <div class="game-card" id="player-card">
             <div class="card-header">
-                <img src="/gameAssets/cards/test-card.jpg" alt="couldn't load asset ..." draggable="false" class="card-img">
+                <img src="/gameAssets/cards/test-card.jpg" alt="couldn't load image ..." draggable="false" class="card-img">
             </div>
 
             <div class="card-body">
@@ -80,7 +123,7 @@
 
         <div class="game-card" id="enemy-card">
             <div class="card-header">
-                <img src="/gameAssets/cards/test-card.jpg" alt="couldn't load asset ..." draggable="false" class="card-img">
+                <img src="/gameAssets/cards/test-card.jpg" alt="couldn't load image ..." draggable="false" class="card-img">
             </div>
 
             <div class="card-body">
