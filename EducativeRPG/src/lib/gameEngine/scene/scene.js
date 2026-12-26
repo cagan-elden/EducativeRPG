@@ -20,8 +20,12 @@ export class Scene {
         // calculates the world coordinates
         this.worldCoordinates(groundImg);
 
-        this.renderer.draw(this.groundmap, width, height);
-        this.renderer.draw(this.collisionmap, width, height);
+        /*
+            I plan on getting rid of this since gameLoop already does the job
+
+            this.renderer.draw(this.groundmap, width, height);
+            this.renderer.draw(this.collisionmap, width, height);
+        */
     }
 
     draw(camera, x, y) {

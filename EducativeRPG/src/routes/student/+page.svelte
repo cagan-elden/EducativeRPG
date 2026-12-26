@@ -8,7 +8,7 @@
 	import { Camera } from "#lib/gameEngine/adapters/Camera.js";
 	import { InputListener } from "#lib/gameEngine/adapters/InputListener.js";
 	import { MovementController } from "#lib/gameEngine/adapters/MovementControl.js";
-	import { backInOut } from "svelte/easing";
+	import { SceneManager } from "#lib/gameEngine/Scene/SceneManager.js";
 
     /* GAME ENGINE PART */
 
@@ -26,27 +26,34 @@
         // camera
         const camera = new Camera(gameCanvas);
         
+        // entities
+        const player = new Entity(renderer, 0, 0, 32, 32);
+
         // scenes
         const cayir = new Scene(renderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png');
         const ev    = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png');
 
-        // entities
-        const player = new Entity(renderer, 0, 0, 32, 32);
+        // scene manager
+        const sceneManager = new SceneManager(player);
+
+        sceneManager.insertScene('ev', ev);
+        sceneManager.insertScene('cayir', cayir);
 
         // player movement control
         const playerMovement = new MovementController(player, input, 4);
 
-        // scenes will be initialized like this
-        // I do this so scenes don't lap over entities
-        const awaitInitScene = async (scene) => {
-            await scene.init(100, 100);
+        // this is how the first scene gets initialized
+        const initGame = async () => {
+            await sceneManager.loadScene('ev', 0, 0);
+
             camera.bindTo(player);
-            await player.init(camera, '/gameAssets/Entity/player/idleYpos/frame0.png', 0, 0);
 
             await renderer.loadImage('/gameAssets/Entity/player/walkYneg/frame0.png');
             await renderer.loadImage('/gameAssets/Entity/player/walkYpos/frame0.png');
             await renderer.loadImage('/gameAssets/Entity/player/walkXneg/frame0.png');
             await renderer.loadImage('/gameAssets/Entity/player/walkXpos/frame0.png');
+
+            requestAnimationFrame(gameLoop);
         }
 
         // anything that will be looped is going to be written here
@@ -75,15 +82,13 @@
             renderer.clear();
 
             // Player rendering
-            ev.draw(camera, -385, -475);
+            sceneManager.activeScene.draw(camera, -385, -475);
             player.draw(camera);
 
             requestAnimationFrame(gameLoop);
         };
 
-        awaitInitScene(ev).then(() => {
-            requestAnimationFrame(gameLoop);
-        });
+        initGame();
     });
 
     /* OUTSIDE THE GAME ENGINE */
