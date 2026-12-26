@@ -12,6 +12,14 @@
 
     /* GAME ENGINE PART */
 
+    const findDistance = (pos1, pos2) => {
+        const d = Math.abs(pos1 - pos2);
+
+        console.log(`distance : ${d}`);
+
+        return d;
+    }
+
     // game engine related stuff
     let gameCanvas = $state();
 
@@ -32,12 +40,14 @@
         // scenes
         const cayir = new Scene(renderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png');
         const ev    = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png');
+        const kale  = new Scene(renderer, '/gameAssets/Scenes/kale/groundmap.png', '/gameAssets/Scenes/kale/collisionmap.png')
 
         // scene manager
         const sceneManager = new SceneManager(player);
 
         sceneManager.insertScene('ev', ev);
         sceneManager.insertScene('cayir', cayir);
+        sceneManager.insertScene('kale', kale);
 
         // player movement control
         const playerMovement = new MovementController(player, input, 4);
@@ -87,7 +97,8 @@
             let dy = Math.abs(player.y - 0);
 
             // change here again
-            if (input.isKeyDown('KeyE') && dx < 25 && dy < 25) { changeScene('cayir', -50, 2108); }
+            if (input.isKeyDown('KeyE') && findDistance(player.x, 0) < 25 && findDistance(player.y, 0) < 25 && sceneManager.activeScene == ev) { changeScene('cayir', -50, 2108); }
+            else if (input.isKeyDown('KeyE') && findDistance(player.x, 3550) < 25 && findDistance(player.y, 368) < 25 && sceneManager.activeScene == cayir) { changeScene('kale', 578, 2844); }
 
             renderer.clear();
 
