@@ -1,5 +1,5 @@
 export class Camera {
-    constructor (canvas) {
+    constructor (canvas, zoom) {
         this.canvas = canvas;
         this.entity = null;
 
@@ -9,6 +9,8 @@ export class Camera {
 
         this.width  = canvas.width;
         this.height = canvas.height;
+
+        this.zoom = zoom;
     }
 
     // binds itself to an entity
@@ -19,21 +21,21 @@ export class Camera {
 
     // updates coordinates
     update () {
-        this.x = this.entity.x - this.width / 2;
-        this.y = this.entity.y - this.height / 2;
+        this.x = this.entity.x - this.width / (2 * this.zoom);
+        this.y = this.entity.y - this.height / (2 * this.zoom);
     }
 
     worldToScreen (x, y) {
         return {
-            x: x - this.x,
-            y: y - this.y
+            x: (x - this.x) * this.zoom,
+            y: (y - this.y) * this.zoom
         };
     }
 
     screenToWorld (x, y) {
         return {
-            x: x + this.x,
-            y: y + this.y
+            x: x / this.zoom + this.x,
+            y: y / this.zoom + this.y
         }
     }
 }

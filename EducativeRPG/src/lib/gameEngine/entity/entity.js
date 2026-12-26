@@ -27,8 +27,8 @@ export class Entity {
             this.sprite,
             screenPos.x,
             screenPos.y,
-            this.width,
-            this.height
+            this.width * camera.zoom,
+            this.height * camera.zoom
         );
     }
 

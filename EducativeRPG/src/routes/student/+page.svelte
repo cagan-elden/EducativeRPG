@@ -24,7 +24,7 @@
         const input = new InputListener();
 
         // camera
-        const camera = new Camera(gameCanvas);
+        const camera = new Camera(gameCanvas, 1);
         
         // entities
         const player = new Entity(renderer, 0, 0, 32, 32);
@@ -83,7 +83,11 @@
             if (input.isKeyDown('KeyA')) { player.setSprite('/gameAssets/Entity/player/walkXneg/frame0.png'); }
             if (input.isKeyDown('KeyD')) { player.setSprite('/gameAssets/Entity/player/walkXpos/frame0.png'); }
 
-            if (input.isKeyDown('KeyE')) { changeScene('cayir', -50, 2108); }
+            let dx = Math.abs(player.x - 0);
+            let dy = Math.abs(player.y - 0);
+
+            // change here again
+            if (input.isKeyDown('KeyE') && dx < 25 && dy < 25) { changeScene('cayir', -50, 2108); }
 
             renderer.clear();
 

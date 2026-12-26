@@ -31,8 +31,8 @@ export class Scene {
     draw(camera, x, y) {
         const screenPos = camera.worldToScreen(x, y);
 
-        this.renderer.draw(this.groundmap, screenPos.x, screenPos.y, this.sceneWidth, this.sceneHeight);
-        this.renderer.draw(this.collisionmap, screenPos.x, screenPos.y, this.sceneWidth, this.sceneHeight);
+        this.renderer.draw(this.groundmap, screenPos.x, screenPos.y, this.sceneWidth * camera.zoom, this.sceneHeight * camera.zoom);
+        this.renderer.draw(this.collisionmap, screenPos.x, screenPos.y, this.sceneWidth * camera.zoom, this.sceneHeight * camera.zoom);
     }
 
     worldCoordinates(imgObj) {

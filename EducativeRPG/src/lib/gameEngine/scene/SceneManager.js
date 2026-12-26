@@ -11,12 +11,12 @@ export class SceneManager {
         this.sceneMap.set(id, scene);
     }
 
-    async loadScene(id, playerSpawnX, playerSpawnY) {
+    async loadScene(id, playerX, playerY) {
         const scene = this.sceneMap.get(id);
 
         this.activeScene = scene;
         this.activeScene.init();
 
-        this.player.setPosition(playerSpawnX, playerSpawnY);
+        this.player.setPosition(playerX, playerY);
     }
 }
