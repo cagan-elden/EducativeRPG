@@ -54,7 +54,7 @@
 
         // this is how the first scene gets initialized
         const initGame = async () => {
-            await sceneManager.loadScene('ev', 0, 0);
+            await sceneManager.loadScene('ev', 58, -174);
 
             camera.bindTo(player);
 
