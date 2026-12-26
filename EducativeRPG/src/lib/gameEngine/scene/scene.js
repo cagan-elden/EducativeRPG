@@ -1,3 +1,4 @@
+
 export class Scene {
     constructor (renderer, groundmap, collisionmap) {
         this.renderer = renderer;
@@ -23,9 +24,16 @@ export class Scene {
         this.renderer.draw(this.collisionmap, 100, 25, width, height);
     }
 
+    draw(camera) {
+        const screenPos = camera.worldToScreen(100, 25);
+
+        this.renderer.draw(this.groundmap, screenPos.x, screenPos.y, this.sceneWidth, this.sceneHeight);
+        this.renderer.draw(this.collisionmap, screenPos.x, screenPos.y, this.sceneWidth, this.sceneHeight);
+    }
+
     worldCoordinates(imgObj) {
         // since both collisionmap & groundmap have the same height & width I decided to do like this
-        this.sceneWidth  = imgObj.width;
-        this.sceneHeight = imgObj.height;
+        this.sceneWidth  = imgObj.width / 2;
+        this.sceneHeight = imgObj.height / 2;
     }
 }

@@ -41,19 +41,39 @@
             await scene.init(100, 100);
             camera.bindTo(player);
             await player.init(camera, '/gameAssets/Entity/player/idleYpos/frame0.png', 0, 0);
+
+             await renderer.loadImage('/gameAssets/Entity/player/walkYneg/frame0.png');
         }
 
         // anything that will be looped is going to be written here
-        const gameLoop = async () => {
-            playerMovement.update();
+        let lastFrame = 0;
+
+        const gameLoop = (timestamp) => {
+            console.log("game loop running ...");
+
+            const deltaTime = Math.min(
+                (timestamp - lastFrame) / 1000,
+                0.05
+            );
+
+            lastFrame = timestamp;
+
+            playerMovement.update(deltaTime);
             camera.update();
 
-            await player.draw(camera);
+            console.log(player.x, player.y);
+
+            player.setSprite('/gameAssets/Entity/player/walkYneg/frame0.png');
+
+            renderer.clear();
+
+            // Player rendering
+            ev.draw(camera);
+            player.draw(camera);
 
             requestAnimationFrame(gameLoop);
         };
 
-        
         awaitInitScene(ev).then(() => {
             requestAnimationFrame(gameLoop);
         });

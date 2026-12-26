@@ -10,10 +10,10 @@ export class MovementController {
         let dx = 0;
         let dy = 0;
 
-        if (this.input.isKeyDown('KeyW')) { dy -= 30; }
-        if (this.input.isKeyDown('KeyS')) { dy += 30; }
-        if (this.input.isKeyDown('KeyA')) { dx -= 30; }
-        if (this.input.isKeyDown('KeyD')) { dx += 30; }
+        if (this.input.isKeyDown('KeyW')) { dy += 2; }
+        if (this.input.isKeyDown('KeyS')) { dy -= 2; }
+        if (this.input.isKeyDown('KeyA')) { dx += 2; }
+        if (this.input.isKeyDown('KeyD')) { dx -= 2; }
 
         this.entity.move(dx * this.speed, dy * this.speed);
     }
