@@ -8,6 +8,7 @@
 	import { Camera } from "#lib/gameEngine/adapters/Camera.js";
 	import { InputListener } from "#lib/gameEngine/adapters/InputListener.js";
 	import { MovementController } from "#lib/gameEngine/adapters/MovementControl.js";
+	import { backInOut } from "svelte/easing";
 
     /* GAME ENGINE PART */
 
@@ -42,7 +43,10 @@
             camera.bindTo(player);
             await player.init(camera, '/gameAssets/Entity/player/idleYpos/frame0.png', 0, 0);
 
-             await renderer.loadImage('/gameAssets/Entity/player/walkYneg/frame0.png');
+            await renderer.loadImage('/gameAssets/Entity/player/walkYneg/frame0.png');
+            await renderer.loadImage('/gameAssets/Entity/player/walkYpos/frame0.png');
+            await renderer.loadImage('/gameAssets/Entity/player/walkXneg/frame0.png');
+            await renderer.loadImage('/gameAssets/Entity/player/walkXpos/frame0.png');
         }
 
         // anything that will be looped is going to be written here
@@ -63,12 +67,15 @@
 
             console.log(player.x, player.y);
 
-            player.setSprite('/gameAssets/Entity/player/walkYneg/frame0.png');
+            if (input.isKeyDown('KeyW')) { player.setSprite('/gameAssets/Entity/player/walkYpos/frame0.png'); }
+            if (input.isKeyDown('KeyS')) { player.setSprite('/gameAssets/Entity/player/walkYneg/frame0.png'); }
+            if (input.isKeyDown('KeyA')) { player.setSprite('/gameAssets/Entity/player/walkXneg/frame0.png'); }
+            if (input.isKeyDown('KeyD')) { player.setSprite('/gameAssets/Entity/player/walkXpos/frame0.png'); }
 
             renderer.clear();
 
             // Player rendering
-            ev.draw(camera);
+            ev.draw(camera, -385, -475);
             player.draw(camera);
 
             requestAnimationFrame(gameLoop);
@@ -166,3 +173,4 @@
 </dialog>
 
 <!-- <button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button> -->
+

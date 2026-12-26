@@ -20,12 +20,12 @@ export class Scene {
         // calculates the world coordinates
         this.worldCoordinates(groundImg);
 
-        this.renderer.draw(this.groundmap, 100, 25, width, height);
-        this.renderer.draw(this.collisionmap, 100, 25, width, height);
+        this.renderer.draw(this.groundmap, width, height);
+        this.renderer.draw(this.collisionmap, width, height);
     }
 
-    draw(camera) {
-        const screenPos = camera.worldToScreen(100, 25);
+    draw(camera, x, y) {
+        const screenPos = camera.worldToScreen(x, y);
 
         this.renderer.draw(this.groundmap, screenPos.x, screenPos.y, this.sceneWidth, this.sceneHeight);
         this.renderer.draw(this.collisionmap, screenPos.x, screenPos.y, this.sceneWidth, this.sceneHeight);
@@ -33,7 +33,7 @@ export class Scene {
 
     worldCoordinates(imgObj) {
         // since both collisionmap & groundmap have the same height & width I decided to do like this
-        this.sceneWidth  = imgObj.width / 2;
-        this.sceneHeight = imgObj.height / 2;
+        this.sceneWidth  = imgObj.width;
+        this.sceneHeight = imgObj.height;
     }
 }

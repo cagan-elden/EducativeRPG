@@ -19,11 +19,9 @@ export class Entity {
         this.draw(camera);
     }
 
-    async draw (camera) {
+    draw (camera) {
         // to draw in screen coordinates
         const screenPos = camera.worldToScreen(this.x, this.y);
-
-        await this.renderer.loadImage(this.sprite);
 
         this.renderer.draw(
             this.sprite,

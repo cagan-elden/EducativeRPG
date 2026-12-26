@@ -22,20 +22,20 @@ export class Renderer {
             img.src = url;
         });
 
-        this.imgMap.set(url, imgPromise);
+		const imgObj = await imgPromise;
+
+        this.imgMap.set(url, imgObj);
 
         return imgPromise;
     }
 
     // this function gets promises through imgMap and if promise exists does the process only once
     draw(url, x, y, width, height) {
-        const promise = this.imgMap.get(url);
+        const imgObj = this.imgMap.get(url);
 
-        if (!promise) { return; }
+        if (!imgObj) { return; }
 
-        promise.then(img => {
-            this.ctx.drawImage(img, x, y, width, height);
-        });
+        this.ctx.drawImage(imgObj, x, y, width, height);
     }
 
     // clears the entire canvas
