@@ -56,6 +56,10 @@
             requestAnimationFrame(gameLoop);
         }
 
+        const changeScene = async (sceneId, spawnX, spawnY) => {
+            await sceneManager.loadScene(sceneId, spawnX, spawnY);
+        }
+
         // anything that will be looped is going to be written here
         let lastFrame = 0;
 
@@ -78,6 +82,8 @@
             if (input.isKeyDown('KeyS')) { player.setSprite('/gameAssets/Entity/player/walkYneg/frame0.png'); }
             if (input.isKeyDown('KeyA')) { player.setSprite('/gameAssets/Entity/player/walkXneg/frame0.png'); }
             if (input.isKeyDown('KeyD')) { player.setSprite('/gameAssets/Entity/player/walkXpos/frame0.png'); }
+
+            if (input.isKeyDown('KeyE')) { changeScene('cayir', -50, 2108); }
 
             renderer.clear();
 
