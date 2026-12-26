@@ -6,6 +6,8 @@
 	import { Renderer } from "#lib/gameEngine/adapters/Renderer.js";
 	import { Entity } from "#lib/gameEngine/Entity/Entity.js";
 	import { Camera } from "#lib/gameEngine/adapters/Camera.js";
+	import { InputListener } from "#lib/gameEngine/adapters/InputListener.js";
+	import { MovementController } from "#lib/gameEngine/adapters/MovementControl.js";
 
     /* GAME ENGINE PART */
 
@@ -15,31 +17,46 @@
     // effect makes sure the site is dynamic
     $effect (() => {
         // renderers
-        const sceneRenderer  = new Renderer(gameCanvas);
-        const entityRenderer = new Renderer(gameCanvas);
+        const renderer  = new Renderer(gameCanvas);
+
+        // input listener
+        const input = new InputListener();
 
         // camera
         const camera = new Camera(gameCanvas);
         
         // scenes
-        const cayir = new Scene(sceneRenderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png');
-        const ev    = new Scene(sceneRenderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png');
+        const cayir = new Scene(renderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png');
+        const ev    = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png');
 
         // entities
-        const player = new Entity(entityRenderer, 0, 0, 32, 32);
+        const player = new Entity(renderer, 0, 0, 32, 32);
+
+        // player movement control
+        const playerMovement = new MovementController(player, input, 4);
 
         // scenes will be initialized like this
         // I do this so scenes don't lap over entities
-        const awaitScene = async (scene) => {
+        const awaitInitScene = async (scene) => {
             await scene.init(100, 100);
             camera.bindTo(player);
             await player.init(camera, '/gameAssets/Entity/player/idleYpos/frame0.png', 0, 0);
         }
 
-        awaitScene(ev);
-
         // anything that will be looped is going to be written here
-        const gameLoop = () => { };
+        const gameLoop = async () => {
+            playerMovement.update();
+            camera.update();
+
+            await player.draw(camera);
+
+            requestAnimationFrame(gameLoop);
+        };
+
+        
+        awaitInitScene(ev).then(() => {
+            requestAnimationFrame(gameLoop);
+        });
     });
 
     /* OUTSIDE THE GAME ENGINE */

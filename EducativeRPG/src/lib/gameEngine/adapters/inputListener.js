@@ -1,4 +1,4 @@
-export class inputListener {
+export class InputListener {
     constructor (target = document) {
         this.target = target;
         this.activeKeys = new Set();
@@ -6,6 +6,7 @@ export class inputListener {
         // checks if key is down & inserts in the set
         this.keyDownHandler = (event) => {
             this.activeKeys.add(event.code);
+            console.log(event.code);
         }
         
         // checks if key is up & removes from the set

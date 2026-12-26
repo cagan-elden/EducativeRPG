@@ -46,5 +46,7 @@ export class Entity {
     move (dx, dy) {
         this.x += dx;
         this.y += dy;
+
+        console.log(this.x, this.y);
     }
 }
