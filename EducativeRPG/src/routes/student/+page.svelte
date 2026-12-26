@@ -9,6 +9,7 @@
 	import { InputListener } from "#lib/gameEngine/adapters/InputListener.js";
 	import { MovementController } from "#lib/gameEngine/adapters/MovementControl.js";
 	import { SceneManager } from "#lib/gameEngine/Scene/SceneManager.js";
+	import { onMount } from "svelte";
 
     /* GAME ENGINE PART */
 
@@ -121,6 +122,16 @@
 
     // dialog stuff
     let fightDialog;
+    let noticeDialog;
+
+    let closeNoticeDialog = () => {
+        noticeDialog.close();
+    }
+
+    onMount(() => { 
+        noticeDialog?.showModal();
+     });
+
     let repeat = [1,2];
 
     let abilitySelect = () => {
@@ -130,6 +141,33 @@
 
 <canvas class="game-canvas" id="game-canvas" tabindex="0" bind:this={ gameCanvas }>
 </canvas>
+
+<dialog class="notice-dialog" bind:this={ noticeDialog }>
+    <div class="notice-header">
+        <h1>Ufak bi Duyuru</h1>
+    </div>
+    <div class="notice-body">
+        <div class="main-text-container">
+            <p class="notice-text">
+                Öncelikle <b>TÜBİTAK</b> projemize destek olduğunuz için sağolun ve
+                oyunu geliştirmeyi hâlen tam bitiremedim o yüzden size demo tarzı bi şey oynattığım için de kusuruma bakmayın.
+            </p>
+
+            <p class="notice-text">
+                Bu projeyi <b>TÜBİTAK</b> süreci bittikten sonra da devam ettirmek istiyorum o yüzden herhangi bi <i>öneriniz</i> veya yakaladığınız bi <i>hata</i> varsa <a href="https://github.com/cagan-elden" target="_blank">github</a> üzerinden bana iletebilirsiniz veya <b>11/FLB</b>'de beni bulabilirsiniz.
+            </p>
+        </div>
+
+        <div class="notice-end-container">
+            <span class="notice-end"><i>İyi oyunlar dilerim :)</i></span>
+            <span>- Çağan Bora Eldenk</span>
+        </div>
+
+    </div>
+    <div class="notice-footer">
+        <button onclick={ () => closeNoticeDialog() }>tıklayıp oyuna başlayabilirsiniz</button>
+    </div>
+</dialog>
 
 <!-- this is a fight dialog, maybe I may move this to a seperate file & refer it as a child -->
 <dialog class="fight-dialog" bind:this={ fightDialog }>
