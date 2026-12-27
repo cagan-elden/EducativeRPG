@@ -422,7 +422,6 @@
     }
 
     let selectSkill = (subjectId) => {
-        //for (let i = 0; i < questions.length; i++) {
         const availableQuestions = questions.filter(q => q.question_subject_id === subjectId);
 
         const i = Math.floor(Math.random() * availableQuestions.length);
@@ -431,11 +430,12 @@
 
         questionTurn = true;
         skillSelect = false;
-        //}
     }
 
     let submitQuestion = (choiceId) => {
-
+        if (choiceId == question[0].question_answer_id) {
+            enemyHealth -= Math.floor(Math.random() * 6) + 10;;
+        }
     }
 </script>
 
@@ -497,8 +497,8 @@
                     </div>
 
                     <div class="question-choices">
-                        {#each q.question_choices as choice}
-                            <button class="choice-button" onclick={ choice }>{@html choice }</button>
+                        {#each q.question_choices as choice, i}
+                            <button class="choice-button" onclick={ () => submitQuestion(i) }>{@html choice }</button>
                         {/each}
                     </div>
                 {/each}
