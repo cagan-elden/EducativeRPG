@@ -38,7 +38,7 @@
 		</dialog>
 
 		<div class="fixed-header">
-			<button class="menu-button" onclick={ () => menuDialog.showModal() }><img src="/mini-icons/menu.png" alt="couldn't load image ..." class="mini-icon"></button>
+			<button class="menu-button" onclick={ () => menuDialog.showModal() }><img src="/mini-icons/menu.png" alt="" class="mini-icon"></button>
 		</div>
 
 		{@render children()}
