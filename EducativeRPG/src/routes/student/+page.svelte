@@ -1,5 +1,5 @@
 <script>
-    import rendMD from "@caganelden/markdjs";
+    import rendMD, { clearTags } from "@caganelden/markdjs";
 
     // game engine related imports
 	import { Scene } from "#lib/gameEngine/Scene/Scene.js";
@@ -25,6 +25,10 @@
     // game engine related stuff
     let gameCanvas = $state();
 
+    
+    // game-status text handler
+    let statusbarText = $state("Anlaşılan bi şeyler yaşanmış, git ve **annenle** konuş ...");
+
     // effect makes sure the site is dynamic
     $effect (() => {
         // renderers
@@ -41,6 +45,9 @@
 
         const knight = new Entity(renderer, 32, -32, 32, 32);
         const mom    = new Entity(renderer, -32, -164, 32, 32);
+
+        // triggers
+        let momDialogEasterEggTrigger = false;
 
         // entity manager
         const evEntityManager = new EntityManager();
@@ -113,7 +120,23 @@
             let dx = Math.abs(player.x - 0);
             let dy = Math.abs(player.y - 0);
 
-            // change here again
+            // entity interactions
+            if (findDistance(player.x, mom.x) < 32 && findDistance(player.y, mom.y) < 32)
+            {
+                statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
+                momDialogEasterEggTrigger=true;
+
+                if (input.isKeyDown('KeyE'))
+                {
+                    statusbarText = "Yavrim da yavrim, sen uyurken Kayın Köyünde neler neler oldu bilion mu?";
+                }
+            }
+            else if(momDialogEasterEggTrigger == true)
+            {
+                statusbarText = "niye anandan kaçion? Git konuş işte kadıncağızla ..."
+            }
+
+            // scene changers
             if (input.isKeyDown('KeyE') && findDistance(player.x, 0) < 25 && findDistance(player.y, 0) < 25 && sceneManager.activeScene == ev) { changeScene('cayir', -50, 2108); }
             else if (input.isKeyDown('KeyE') && findDistance(player.x, 3550) < 25 && findDistance(player.y, 368) < 25 && sceneManager.activeScene == cayir) { changeScene('kale', 578, 2844); }
 
@@ -121,9 +144,10 @@
 
             // Player rendering
             sceneManager.activeScene.draw(camera, -385, -475);
-            player.draw(camera);
 
             sceneManager.activeScene.entityManager.spawnAllEntity(camera);
+
+            player.draw(camera);
 
             requestAnimationFrame(gameLoop);
         };
@@ -253,6 +277,13 @@
             </div>
         </div>
 </dialog>
+
+<!-- this will appear as a player notifier & guider -->
+<div class="game-status">
+    <div class="text-container">
+        {@html clearTags(statusbarText) }
+    </div>
+</div>
 
 <!-- <button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button> -->
 

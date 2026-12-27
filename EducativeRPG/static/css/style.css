@@ -112,6 +112,7 @@ a:hover {
     align-items: center;
     margin-top: 0.75em;
     margin-right: 0.5em;
+    z-index: 5;
 }
 .menu-button:hover {
     transform: none;
