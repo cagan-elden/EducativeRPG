@@ -1,387 +1,6 @@
 <script>
     import rendMD, { clearTags } from "@caganelden/markdjs";
-
-    // game engine related imports
-	import { Scene } from "#lib/gameEngine/Scene/Scene.js";
-	import { Renderer } from "#lib/gameEngine/adapters/Renderer.js";
-	import { Entity } from "#lib/gameEngine/Entity/Entity.js";
-	import { Camera } from "#lib/gameEngine/adapters/Camera.js";
-	import { InputListener } from "#lib/gameEngine/adapters/InputListener.js";
-	import { MovementController } from "#lib/gameEngine/adapters/MovementControl.js";
-	import { SceneManager } from "#lib/gameEngine/Scene/SceneManager.js";
 	import { onMount } from "svelte";
-	import { EntityManager } from "#lib/gameEngine/Entity/EntityManager.js";
-
-    /* GAME ENGINE PART */
-
-    const findDistance = (pos1, pos2) => {
-        const d = Math.abs(pos1 - pos2);
-
-        console.log(`distance : ${d}`);
-
-        return d;
-    }
-
-    // game engine related stuff
-    let gameCanvas = $state();
-    
-    // game-status text handler
-    let statusbarText = $state("Anlaşılan bi şeyler yaşanmış, git ve **annenle** konuş ...");
-
-    let wasNearMom = false;
-
-    // dialogs
-    let momDialog = [
-        "Yavrum da yavrum, sen uyuyuvereyken neler neler yaşandı bi bilsen!",
-        "Gece vakti bi patlama mı ne öyle bi şey oluverdi ve ...",
-        "Etrafta **hilkat garibesi** kılıklı **mahlukatlar** dolaşıveriyor!",
-        "İlimcan deden de seni çağırıveriyor,",
-        "**AMANİNNN**, Rabb'im sonumuzu hayreyle inşallah!"
-    ];
-
-    let dedeDialog = [
-        "Ben de tam seni bekliodum torunum,",
-        "Annenden olanları duymussundur belki, dün gece korkunç bi patlama yasandi ...",
-        "Ve, bilginlerin deyişiyle **Kürelerin Birleşimi** adında bi olay yaşandı,",
-        "Adından da anlaşılabileceği gibi **bizim dünyamız başka bir dünyayla** *iç içe geçti*.",
-        "Bu olayın sonucunda da ne olduğunu belirleyemediğimiz **menfur bir güçle** karşılaştık ...",
-        "Bu **menfur gücün** sonucu olarak da dünyamıza *Elfler*, *Cinler* ve *İblisler* geldi.",
-        "Şu anda kimse ne olduğuna tam hakim değil ama **Lugunica**'da bu *menfur güce* hakim olan birkaç kişi var ...",
-        "Görünen o ki, bu *menfur güç* senin de içinde sükûn ediyor, **Lugunica'nın geleceği** senin elinde.",
-        "Senden bu külliyatı almanı istiyorum, **Kürelerin Birleşimi** yaşandığında evimin hemen önüne düştü.",
-        "İçinde gerçekten de değerli bilgiler var, yolun açık olsun evlat!",
-        "**ps:** (külliyat içeriğini ekleyecek kadar vaktim yok idi, şimdiden özür dilemiş oliyim)"
-    ];
-
-    let villagerDialog = [
-        "Ne mi oldu?!",
-        "Baronumuz **Subaru** katledildi, duymadın mı?",
-        "Kendilerine **Vahşi Av** diyen bi şovalye grubu *Pleiades Kalesi*'ni ele geçirmiş!",
-        "Şimdi de **Vahşi Av** bizim köyümüze doğru geliyor!",
-        "Üstüne üstlük **Doğu Kapısını** da kapatmışlar!",
-        "Allah sonumuzu hayrede **inşallah**!"
-    ];
-
-    let wildHuntDialog = [
-        "Qu'est-que je sens? *Un humain* avec **le nerf**.",
-        "Non, ce n'est pas seulement **le nerf**. Il est *le Zirael*.",
-        "On doit **s'enchaîner**!"
-    ]
-
-    let dialogFlags = {
-        leaveHouseFlag: false,
-        leaveGozlemeviFlag: false,
-        squareFlag: false,
-        wildhunt: false,
-        winfight: false
-    }
-
-    let isDialogStateReset = false;
-
-    // effect makes sure the site is dynamic
-    $effect (() => {
-
-        // statusDialog handler, I defined it here because I'm too lazy to create another class etc. etc. with global variables this does the job too.
-        const dialogHandler = (dialogId, dialogArr) => {
-            if (input.isKeyDown('KeyE') && Date.now() - dialogState.lastInput >= 500)
-                {
-                    dialogState.active = true;
-
-                    dialogState.i += 1;
-                    dialogState.lastInput = Date.now();
-
-                    if (dialogState.i >= dialogArr.length) {
-                        dialogState.active = false;
-                        dialogState.i = -1;
-                        dialogState.lastInput = 0;
-
-                        switch (dialogId) {
-                            case 'mom':
-                                dialogFlags.leaveHouseFlag = true;
-                                break;
-                        
-                            case 'dede':
-                                dialogFlags.leaveGozlemeviFlag = true;
-                                break;
-
-                            case 'villager':
-                                dialogFlags.squareFlag = true;
-                                break;
-
-                            case 'wildhunt':
-                                dialogFlags.wildhunt = true;
-                                break;
-                            
-                            default:
-                                break;
-                        }
-                    }
-                }
-
-                if (dialogState.active == true)
-                {
-                    statusbarText = dialogArr[dialogState.i];
-                }
-        }
-
-        // renderers
-        const renderer = new Renderer(gameCanvas);
-
-        // input listener
-        const input = new InputListener();
-
-        // camera
-        const camera = new Camera(gameCanvas, 1);
-        
-        // entities
-        const player = new Entity(renderer, 0, 0, 32, 32);
-
-        const mom    = new Entity(renderer, -32, -164, 32, 32);
-        const dede   = new Entity(renderer, 768, -75, 32, 32);
-
-        const wildHuntNpc1 = new Entity(renderer, 1000, 2208, 32, 32);
-        const wildHuntNpc2 = new Entity(renderer, 1000, 2172, 32, 32);
-        const wildHuntNpc3 = new Entity(renderer, 1000, 2138, 32, 32);
-
-        const villager1 = new Entity(renderer, 64, 2108, 32, 32);
-        const villager2 = new Entity(renderer, 160, 2108, 32, 32);
-
-        // triggers
-        let momDialogEasterEggTrigger = false;
-
-        let dialogState = {
-            active: false,
-            i: -1,
-            lastInput: 0
-        }
-
-        // entity managers
-        const evEntityManager        = new EntityManager();
-        const cayirEntityManager     = new EntityManager();
-        const gozlemeviEntityManager = new EntityManager();
-
-        // scenes
-        const cayir     = new Scene(renderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png', cayirEntityManager);
-        const ev        = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png', evEntityManager);
-        const gozlemevi = new Scene(renderer, '/gameAssets/Scenes/gozlemevi/groundmap.png', '/gameAssets/Scenes/gozlemevi/collisionmap.png', gozlemeviEntityManager);
-        const kale      = new Scene(renderer, '/gameAssets/Scenes/kale/groundmap.png', '/gameAssets/Scenes/kale/collisionmap.png');
-
-        // scene manager
-        const sceneManager = new SceneManager(player);
-
-        sceneManager.insertScene('ev', ev);
-        sceneManager.insertScene('cayir', cayir);
-        sceneManager.insertScene('kale', kale);
-        sceneManager.insertScene('gozlemevi', gozlemevi);
-
-        // assigning entities to entity managers
-        evEntityManager.insertEntity('mom', mom);
-
-        cayirEntityManager.insertEntity('villager1', villager1);
-        cayirEntityManager.insertEntity('villager2', villager2);
-
-        gozlemeviEntityManager.insertEntity('dede', dede);
-
-        cayirEntityManager.insertEntity('wildhunt1', wildHuntNpc1);
-        cayirEntityManager.insertEntity('wildhunt2', wildHuntNpc2);
-        cayirEntityManager.insertEntity('wildhunt3', wildHuntNpc3);
-
-        // player movement control
-        const playerMovement = new MovementController(player, input, 4);
-
-        // this is how the first scene gets initialized
-        const initGame = async () => {
-            await sceneManager.loadScene('ev', 58, -174);
-
-            camera.bindTo(player);
-
-            await renderer.loadImage('/gameAssets/Entity/mom/mom.png');
-
-            await renderer.loadImage('/gameAssets/Entity/player/walkYneg/frame0.png');
-            await renderer.loadImage('/gameAssets/Entity/player/walkYpos/frame0.png');
-            await renderer.loadImage('/gameAssets/Entity/player/walkXneg/frame0.png');
-            await renderer.loadImage('/gameAssets/Entity/player/walkXpos/frame0.png');
-
-            requestAnimationFrame(gameLoop);
-        }
-
-        const changeScene = async (sceneId, spawnX, spawnY) => {
-            await sceneManager.loadScene(sceneId, spawnX, spawnY);
-
-            dialogState.active    = false;
-            dialogState.i         = -1;
-            dialogState.lastInput = 0;
-
-            switch (sceneId) {
-                case 'cayir':
-                    if (dialogFlags.leaveGozlemeviFlag == true) {
-                        await renderer.loadImage('/gameAssets/Entity/knight/knight.png');
-                        await renderer.loadImage('/gameAssets/Entity/npc1/npc.png');
-                        await renderer.loadImage('/gameAssets/Entity/npc2/npc.png');
-                    }
-                    break;
-            
-                case 'gozlemevi':
-                    await renderer.loadImage('/gameAssets/Entity/dede/dede.png');
-                    break;
-                
-                default:
-                    break;
-            }
-        }
-
-        // anything that will be looped is going to be written here
-        let lastFrame = 0;
-
-        const gameLoop = (timestamp) => {
-            console.log("game loop running ...");
-
-            if (sceneManager.activeScene == ev) {
-                sceneManager.activeScene.entityManager.getEntity('mom').setSprite('/gameAssets/Entity/mom/mom.png');
-            }
-
-            else if (sceneManager.activeScene == cayir) {
-                sceneManager.activeScene.entityManager.getEntity('wildhunt1').setSprite('/gameAssets/Entity/knight/knight.png');
-                sceneManager.activeScene.entityManager.getEntity('wildhunt2').setSprite('/gameAssets/Entity/knight/knight.png');
-                sceneManager.activeScene.entityManager.getEntity('wildhunt3').setSprite('/gameAssets/Entity/knight/knight.png');
-
-                sceneManager.activeScene.entityManager.getEntity('villager1').setSprite('/gameAssets/Entity/npc1/npc.png');
-                sceneManager.activeScene.entityManager.getEntity('villager2').setSprite('/gameAssets/Entity/npc2/npc.png');
-
-                if (dialogFlags.farmerDialog == false && dialogFlags.leaveGozlemeviFlag == false) {
-                    statusbarText = "*İlimcan dedeni* evinin hemen altındaki gözlemevinde bul";
-                }
-            }
-
-            else if (sceneManager.activeScene == gozlemevi) {
-                sceneManager.activeScene.entityManager.getEntity('dede').setSprite('/gameAssets/Entity/dede/dede.png');
-            }
-
-            const deltaTime = Math.min(
-                (timestamp - lastFrame) / 1000,
-                0.05
-            );
-
-            lastFrame = timestamp;
-
-            playerMovement.update(deltaTime);
-            camera.update();
-
-            console.log(player.x, player.y);
-
-            if (input.isKeyDown('KeyW')) { player.setSprite('/gameAssets/Entity/player/walkYpos/frame0.png'); }
-            if (input.isKeyDown('KeyS')) { player.setSprite('/gameAssets/Entity/player/walkYneg/frame0.png'); }
-            if (input.isKeyDown('KeyA')) { player.setSprite('/gameAssets/Entity/player/walkXneg/frame0.png'); }
-            if (input.isKeyDown('KeyD')) { player.setSprite('/gameAssets/Entity/player/walkXpos/frame0.png'); }
-
-            // ev entity interactions
-            if (sceneManager.activeScene == ev) {
-                if (findDistance(player.x, mom.x) < 32 && findDistance(player.y, mom.y) < 32)
-                {
-                    statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
-                    dialogHandler('mom', momDialog);
-
-                    wasNearMom = true;
-                } else {
-                    statusbarText = "Anlaşılan bi şeyler yaşanmış, git ve **annenle** konuş ...";
-
-                    if (wasNearMom == true) { statusbarText = "**Anandan** niye kaçion, git konuş hadi kadıncağızla"; }
-                }
-
-                if (dialogFlags.leaveHouseFlag == true) { statusbarText = "*İlimcan dedeni* bulmak için **dışarı** çık ..."; }
-            }
-
-            // gozlemevi entity interactions
-            if (sceneManager.activeScene == gozlemevi) {
-                statusbarText = "*İlimcan **EJDERRR** dedeni* koridorun sonunda bul ...";
-
-                if (findDistance(player.x, dede.x) < 32 && findDistance(player.y, dede.y) < 32)
-                {
-                    statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
-                    dialogHandler('dede', dedeDialog);
-                }
-
-                if (dialogFlags.leaveGozlemeviFlag == true) { statusbarText = "Gözlemevinin üzerindeki *Meydan*'a git ..."; }
-            }
-
-            // cayir entity interactions
-            if (sceneManager.activeScene == cayir && dialogFlags.leaveGozlemeviFlag == true) {
-                statusbarText = "Meydanda köylüleri sorup soruştur ...";
-
-                if ((findDistance(player.x, villager1.x) < 32 && findDistance(player.y, villager1.y) < 32) || (findDistance(player.x, villager2.x) < 32 && findDistance(player.y, villager2.y) < 32))
-                {
-                    statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
-                    dialogHandler('villager', villagerDialog);
-                }
-
-                if (dialogFlags.squareFlag == true) {
-                    statusbarText = "**Doğu Kapısına** ilerle ...";
-                }
-            }
-
-            // wild hunt
-            if (sceneManager.activeScene == cayir && dialogFlags.squareFlag == true && dialogFlags.wildhunt == false)
-            {
-                if (isDialogStateReset == false)
-                {
-                    dialogState.active = false;
-                    dialogState.i      = -2;
-
-                    isDialogStateReset = true;
-                }
-
-                if ((findDistance(player.x, wildHuntNpc1.x) < 128 && findDistance(player.y, wildHuntNpc1.y) < 128))
-                {
-                    statusbarText = "**[E]**'ye basarak konuşmayı ilerletebilirsin ...";
-
-                    dialogHandler('wildhunt', wildHuntDialog);
-
-                    // open fight dialog
-                    if (!fightDialog?.open && dialogFlags.wildhunt) {
-                        fightDialog?.showModal();
-                        dialogFlags.winfight = true;
-                    }
-                }
-            }
-
-            
-            if (dialogFlags.winfight) { statusbarText = "**Karadal**'a git"; }
-
-            // scene changers
-            if (input.isKeyDown('KeyE') && findDistance(player.x, 0) < 25 && findDistance(player.y, 0) < 25 && dialogFlags.leaveHouseFlag == true && sceneManager.activeScene == ev) {
-
-                changeScene('cayir', -50, 2108);
-
-            } else if (input.isKeyDown('KeyE') && findDistance(player.x, 3550) < 25 && findDistance(player.y, 368) < 25 && sceneManager.activeScene == cayir) {
-
-                changeScene('kale', 578, 2844);
-
-            } else if (input.isKeyDown('KeyE') && findDistance(player.x, -46) < 32 && findDistance(player.y, 2408) < 32 && dialogFlags.leaveGozlemeviFlag == false &&sceneManager.activeScene == cayir) {
-
-                changeScene('gozlemevi', 768, 344);
-
-            } else if (input.isKeyDown('KeyE') && findDistance(player.x, 768) < 32 && findDistance(player.y, 416) < 32 && dialogFlags.leaveGozlemeviFlag == true && sceneManager.activeScene == gozlemevi) {
-
-                changeScene('cayir', -50, 2447);
-
-            }
-
-            renderer.clear();
-
-            // Player rendering
-            sceneManager.activeScene.draw(camera, -385, -475);
-
-            sceneManager.activeScene.entityManager.spawnAllEntity(camera);
-
-            player.draw(camera);
-
-            requestAnimationFrame(gameLoop);
-        };
-
-        initGame();
-    });
-
-    /* OUTSIDE THE GAME ENGINE */
 
     // get onload data
     let { data } = $props();
@@ -488,6 +107,416 @@
     let giveUp = () => {
         turnNotifier = "**OMORI** pes etmedi.";
     }
+
+    // game engine related imports
+	import { Scene } from "#lib/gameEngine/Scene/Scene.js";
+	import { Renderer } from "#lib/gameEngine/adapters/Renderer.js";
+	import { Entity } from "#lib/gameEngine/Entity/Entity.js";
+	import { Camera } from "#lib/gameEngine/adapters/Camera.js";
+	import { InputListener } from "#lib/gameEngine/adapters/InputListener.js";
+	import { MovementController } from "#lib/gameEngine/adapters/MovementControl.js";
+	import { SceneManager } from "#lib/gameEngine/Scene/SceneManager.js";
+	import { EntityManager } from "#lib/gameEngine/Entity/EntityManager.js";
+
+    /* GAME ENGINE PART */
+
+    const findDistance = (pos1, pos2) => {
+        const d = Math.abs(pos1 - pos2);
+
+        console.log(`distance : ${d}`);
+
+        return d;
+    }
+
+    // game engine related stuff
+    let gameCanvas = $state();
+    
+    // game-status text handler
+    let statusbarText = $state("Anlaşılan bi şeyler yaşanmış, git ve **annenle** konuş ...");
+
+    let wasNearMom = false;
+
+    // dialogs
+    let momDialog = [
+        "Yavrum da yavrum, sen uyuyuvereyken neler neler yaşandı bi bilsen!",
+        "Gece vakti bi patlama mı ne öyle bi şey oluverdi ve ...",
+        "Etrafta **hilkat garibesi** kılıklı **mahlukatlar** dolaşıveriyor!",
+        "İlimcan deden de seni çağırıveriyor,",
+        "**AMANİNNN**, Rabb'im sonumuzu hayreyle inşallah!"
+    ];
+
+    let dedeDialog = [
+        "Ben de tam seni bekliodum torunum,",
+        "Annenden olanları duymussundur belki, dün gece korkunç bi patlama yasandi ...",
+        "Ve, bilginlerin deyişiyle **Kürelerin Birleşimi** adında bi olay yaşandı,",
+        "Adından da anlaşılabileceği gibi **bizim dünyamız başka bir dünyayla** *iç içe geçti*.",
+        "Bu olayın sonucunda da ne olduğunu belirleyemediğimiz **menfur bir güçle** karşılaştık ...",
+        "Bu **menfur gücün** sonucu olarak da dünyamıza *Elfler*, *Cinler* ve *İblisler* geldi.",
+        "Şu anda kimse ne olduğuna tam hakim değil ama **Lugunica**'da bu *menfur güce* hakim olan birkaç kişi var ...",
+        "Görünen o ki, bu *menfur güç* senin de içinde sükûn ediyor, **Lugunica'nın geleceği** senin elinde.",
+        "Senden bu külliyatı almanı istiyorum, **Kürelerin Birleşimi** yaşandığında evimin hemen önüne düştü.",
+        "İçinde gerçekten de değerli bilgiler var, yolun açık olsun evlat!",
+        "**ps:** (külliyat içeriğini ekleyecek kadar vaktim yok idi, şimdiden özür dilemiş oliyim)"
+    ];
+
+    let villagerDialog = [
+        "Ne mi oldu?!",
+        "Baronumuz **Subaru** katledildi, duymadın mı?",
+        "Kendilerine **Vahşi Av** diyen bi şovalye grubu *Pleiades Kalesi*'ni ele geçirmiş!",
+        "Şimdi de **Vahşi Av** bizim köyümüze doğru geliyor!",
+        "Üstüne üstlük **Doğu Kapısını** da kapatmışlar!",
+        "Allah sonumuzu hayrede **inşallah**!"
+    ];
+
+    let wildHuntDialog = [
+        "Qu'est-que je sens? *Un humain* avec **le nerf**.",
+        "Non, ce n'est pas seulement **le nerf**. Il est *le Zirael*.",
+        "On doit **s'enchaîner**!"
+    ];
+
+    let elfDialog = [
+        "Merhabalar, sizin az önceki **Vahşi Av** ile olan savaşınıza hayran kaldım.",
+        "...",
+        "Acaba,..",
+        "Acaba diyordum da bana yardım edebilir misiniz?",
+        "Meydanda bi tane iblis var, kimi görse saldirio.",
+        "Siz de malum güçlüsünüz, yardımınızı esirgemezsiniz acep?"
+    ];
+
+    let dialogFlags = {
+        leaveHouseFlag: false,
+        leaveGozlemeviFlag: false,
+        squareFlag: false,
+        wildhunt: false,
+        winfight: false
+    }
+
+    let isDialogStateReset = false;
+
+    // effect makes sure the site is dynamic
+    $effect (() => {
+
+        // statusDialog handler, I defined it here because I'm too lazy to create another class etc. etc. with global variables this does the job too.
+        const dialogHandler = (dialogId, dialogArr) => {
+            if (input.isKeyDown('KeyE') && Date.now() - dialogState.lastInput >= 500)
+                {
+                    dialogState.active = true;
+
+                    dialogState.i += 1;
+                    dialogState.lastInput = Date.now();
+
+                    if (dialogState.i >= dialogArr.length) {
+                        dialogState.active = false;
+                        dialogState.i = -1;
+                        dialogState.lastInput = 0;
+
+                        switch (dialogId) {
+                            case 'mom':
+                                dialogFlags.leaveHouseFlag = true;
+                                break;
+                        
+                            case 'dede':
+                                dialogFlags.leaveGozlemeviFlag = true;
+                                break;
+
+                            case 'villager':
+                                dialogFlags.squareFlag = true;
+                                break;
+
+                            case 'wildhunt':
+                                dialogFlags.wildhunt = true;
+                                break;
+                            
+                            default:
+                                break;
+                        }
+                    }
+                }
+
+                if (dialogState.active == true)
+                {
+                    statusbarText = dialogArr[dialogState.i];
+                }
+        }
+
+        // renderers
+        const renderer = new Renderer(gameCanvas);
+
+        // input listener
+        const input = new InputListener();
+
+        // camera
+        const camera = new Camera(gameCanvas, 1);
+        
+        // entities
+        const player = new Entity(renderer, 0, 0, 32, 32);
+
+        const mom    = new Entity(renderer, -32, -164, 32, 32);
+        const dede   = new Entity(renderer, 768, -75, 32, 32);
+
+        const wildHuntNpc1 = new Entity(renderer, 1000, 2208, 32, 32);
+        const wildHuntNpc2 = new Entity(renderer, 1000, 2172, 32, 32);
+        const wildHuntNpc3 = new Entity(renderer, 1000, 2138, 32, 32);
+
+        const villager1 = new Entity(renderer, 64, 2108, 32, 32);
+        const villager2 = new Entity(renderer, 160, 2108, 32, 32);
+
+        const elf = new Entity(renderer, 1710, 1959, 32, 32);
+
+        // triggers
+        let momDialogEasterEggTrigger = false;
+
+        let dialogState = {
+            active: false,
+            i: -1,
+            lastInput: 0
+        }
+
+        // entity managers
+        const evEntityManager        = new EntityManager();
+        const cayirEntityManager     = new EntityManager();
+        const gozlemeviEntityManager = new EntityManager();
+
+        // scenes
+        const cayir     = new Scene(renderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png', cayirEntityManager);
+        const ev        = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png', evEntityManager);
+        const gozlemevi = new Scene(renderer, '/gameAssets/Scenes/gozlemevi/groundmap.png', '/gameAssets/Scenes/gozlemevi/collisionmap.png', gozlemeviEntityManager);
+        const kale      = new Scene(renderer, '/gameAssets/Scenes/kale/groundmap.png', '/gameAssets/Scenes/kale/collisionmap.png');
+
+        // scene manager
+        const sceneManager = new SceneManager(player);
+
+        sceneManager.insertScene('ev', ev);
+        sceneManager.insertScene('cayir', cayir);
+        sceneManager.insertScene('kale', kale);
+        sceneManager.insertScene('gozlemevi', gozlemevi);
+
+        // assigning entities to entity managers
+        evEntityManager.insertEntity('mom', mom);
+
+        cayirEntityManager.insertEntity('villager1', villager1);
+        cayirEntityManager.insertEntity('villager2', villager2);
+
+        gozlemeviEntityManager.insertEntity('dede', dede);
+
+        cayirEntityManager.insertEntity('wildhunt1', wildHuntNpc1);
+        cayirEntityManager.insertEntity('wildhunt2', wildHuntNpc2);
+        cayirEntityManager.insertEntity('wildhunt3', wildHuntNpc3);
+
+        cayirEntityManager.insertEntity('elf', elf);
+
+        // player movement control
+        const playerMovement = new MovementController(player, input, 4);
+
+        // this is how the first scene gets initialized
+        const initGame = async () => {
+            await sceneManager.loadScene('ev', 58, -174);
+
+            camera.bindTo(player);
+
+            await renderer.loadImage('/gameAssets/Entity/mom/mom.png');
+
+            await renderer.loadImage('/gameAssets/Entity/player/walkYneg/frame0.png');
+            await renderer.loadImage('/gameAssets/Entity/player/walkYpos/frame0.png');
+            await renderer.loadImage('/gameAssets/Entity/player/walkXneg/frame0.png');
+            await renderer.loadImage('/gameAssets/Entity/player/walkXpos/frame0.png');
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        const changeScene = async (sceneId, spawnX, spawnY) => {
+            await sceneManager.loadScene(sceneId, spawnX, spawnY);
+
+            dialogState.active    = false;
+            dialogState.i         = -1;
+            dialogState.lastInput = 0;
+
+            switch (sceneId) {
+                case 'cayir':
+                    if (dialogFlags.leaveGozlemeviFlag == true) {
+                        await renderer.loadImage('/gameAssets/Entity/knight/knight.png');
+                        await renderer.loadImage('/gameAssets/Entity/npc1/npc.png');
+                        await renderer.loadImage('/gameAssets/Entity/npc2/npc.png');
+                        await renderer.loadImage('/gameAssets/Entity/elf/elf.png');
+                    }
+                    break;
+            
+                case 'gozlemevi':
+                    await renderer.loadImage('/gameAssets/Entity/dede/dede.png');
+                    break;
+                
+                default:
+                    break;
+            }
+        }
+
+        // anything that will be looped is going to be written here
+        let lastFrame = 0;
+
+        const gameLoop = (timestamp) => {
+            console.log("game loop running ...");
+
+            if (sceneManager.activeScene == ev) {
+                sceneManager.activeScene.entityManager.getEntity('mom').setSprite('/gameAssets/Entity/mom/mom.png');
+            }
+
+            else if (sceneManager.activeScene == cayir) {
+                sceneManager.activeScene.entityManager.getEntity('wildhunt1').setSprite('/gameAssets/Entity/knight/knight.png');
+                sceneManager.activeScene.entityManager.getEntity('wildhunt2').setSprite('/gameAssets/Entity/knight/knight.png');
+                sceneManager.activeScene.entityManager.getEntity('wildhunt3').setSprite('/gameAssets/Entity/knight/knight.png');
+
+                sceneManager.activeScene.entityManager.getEntity('elf').setSprite('/gameAssets/Entity/elf/elf.png');
+
+                sceneManager.activeScene.entityManager.getEntity('villager1').setSprite('/gameAssets/Entity/npc1/npc.png');
+                sceneManager.activeScene.entityManager.getEntity('villager2').setSprite('/gameAssets/Entity/npc2/npc.png');
+
+                if (dialogFlags.squareFlag == false && dialogFlags.leaveGozlemeviFlag == false) {
+                    statusbarText = "*İlimcan dedeni* evinin hemen altındaki gözlemevinde bul";
+                }
+            }
+
+            else if (sceneManager.activeScene == gozlemevi) {
+                sceneManager.activeScene.entityManager.getEntity('dede').setSprite('/gameAssets/Entity/dede/dede.png');
+            }
+
+            const deltaTime = Math.min(
+                (timestamp - lastFrame) / 1000,
+                0.05
+            );
+
+            lastFrame = timestamp;
+
+            playerMovement.update(deltaTime);
+            camera.update();
+
+            console.log(player.x, player.y);
+
+            if (input.isKeyDown('KeyW')) { player.setSprite('/gameAssets/Entity/player/walkYpos/frame0.png'); }
+            if (input.isKeyDown('KeyS')) { player.setSprite('/gameAssets/Entity/player/walkYneg/frame0.png'); }
+            if (input.isKeyDown('KeyA')) { player.setSprite('/gameAssets/Entity/player/walkXneg/frame0.png'); }
+            if (input.isKeyDown('KeyD')) { player.setSprite('/gameAssets/Entity/player/walkXpos/frame0.png'); }
+
+            // ev entity interactions
+            if (sceneManager.activeScene == ev) {
+                if (findDistance(player.x, mom.x) < 32 && findDistance(player.y, mom.y) < 32)
+                {
+                    statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
+                    dialogHandler('mom', momDialog);
+
+                    wasNearMom = true;
+                } else {
+                    statusbarText = "Anlaşılan bi şeyler yaşanmış, git ve **annenle** konuş ...";
+
+                    if (wasNearMom == true) { statusbarText = "**Anandan** niye kaçion, git konuş hadi kadıncağızla"; }
+                }
+
+                if (dialogFlags.leaveHouseFlag == true) { statusbarText = "*İlimcan dedeni* bulmak için **dışarı** çık ..."; }
+            }
+
+            // gozlemevi entity interactions
+            if (sceneManager.activeScene == gozlemevi) {
+                statusbarText = "*İlimcan **EJDERRR** dedeni* koridorun sonunda bul ...";
+
+                if (findDistance(player.x, dede.x) < 32 && findDistance(player.y, dede.y) < 32)
+                {
+                    statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
+                    dialogHandler('dede', dedeDialog);
+                }
+
+                if (dialogFlags.leaveGozlemeviFlag == true) { statusbarText = "Gözlemevinin üzerindeki *Meydan*'a git ..."; }
+            }
+
+            // cayir entity interactions
+            if (sceneManager.activeScene == cayir && dialogFlags.leaveGozlemeviFlag == true) {
+                statusbarText = "Meydanda köylüleri sorup soruştur ...";
+
+                if ((findDistance(player.x, villager1.x) < 32 && findDistance(player.y, villager1.y) < 32) || (findDistance(player.x, villager2.x) < 32 && findDistance(player.y, villager2.y) < 32))
+                {
+                    statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
+                    dialogHandler('villager', villagerDialog);
+                }
+
+                if (dialogFlags.squareFlag == true) {
+                    statusbarText = "**Doğu Kapısına** ilerle ...";
+                }
+            }
+
+            // wild hunt
+            if (sceneManager.activeScene == cayir && dialogFlags.squareFlag == true && dialogFlags.wildhunt == false)
+            {
+                if (isDialogStateReset == false)
+                {
+                    dialogState.active = false;
+                    dialogState.i      = -2;
+
+                    isDialogStateReset = true;
+                }
+
+                if ((findDistance(player.x, wildHuntNpc1.x) < 128 && findDistance(player.y, wildHuntNpc1.y) < 128))
+                {
+                    statusbarText = "**[E]**'ye basarak konuşmayı ilerletebilirsin ...";
+
+                    dialogHandler('wildhunt', wildHuntDialog);
+
+                    // open fight dialog
+                    if (!fightDialog?.open && dialogFlags.wildhunt) {
+                        fightDialog?.showModal();
+                        dialogFlags.winfight = true;
+                    }
+                }
+            }
+
+            if (dialogFlags.winfight) { statusbarText = "**Karadal**'a git"; isDialogStateReset = false; }
+
+            // I'm creating sth like this just to avoid errors for sure - I'm not sure ;( -
+            if (sceneManager.activeScene == cayir && dialogFlags.winfight == true) {
+                if (isDialogStateReset == false)
+                {
+                    dialogState.active = false;
+                    dialogState.i = -1;
+                    isDialogStateReset = true;
+                }
+
+                statusbarText = "**[E]**'ye basarak konuşabilirsin ...";
+
+                dialogHandler('elf', elfDialog);
+            }
+
+            // scene changers
+            if (input.isKeyDown('KeyE') && findDistance(player.x, 0) < 25 && findDistance(player.y, 0) < 25 && dialogFlags.leaveHouseFlag == true && sceneManager.activeScene == ev) {
+
+                changeScene('cayir', -50, 2108);
+
+            } else if (input.isKeyDown('KeyE') && findDistance(player.x, 3550) < 25 && findDistance(player.y, 368) < 25 && sceneManager.activeScene == cayir) {
+
+                changeScene('kale', 578, 2844);
+
+            } else if (input.isKeyDown('KeyE') && findDistance(player.x, -46) < 32 && findDistance(player.y, 2408) < 32 && dialogFlags.leaveGozlemeviFlag == false &&sceneManager.activeScene == cayir) {
+
+                changeScene('gozlemevi', 768, 344);
+
+            } else if (input.isKeyDown('KeyE') && findDistance(player.x, 768) < 32 && findDistance(player.y, 416) < 32 && dialogFlags.leaveGozlemeviFlag == true && sceneManager.activeScene == gozlemevi) {
+
+                changeScene('cayir', -50, 2447);
+
+            }
+
+            renderer.clear();
+
+            // Player rendering
+            sceneManager.activeScene.draw(camera, -385, -475);
+
+            sceneManager.activeScene.entityManager.spawnAllEntity(camera);
+
+            player.draw(camera);
+
+            requestAnimationFrame(gameLoop);
+        };
+
+        initGame();
+    });
+
+    /* OUTSIDE THE GAME ENGINE */
 </script>
 
 <canvas class="game-canvas" id="game-canvas" tabindex="0" bind:this={ gameCanvas }>
