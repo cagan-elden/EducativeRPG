@@ -170,8 +170,8 @@
             let dx = Math.abs(player.x - 0);
             let dy = Math.abs(player.y - 0);
 
+            // ev scene entity interactions
             if (sceneManager.activeScene == ev) {
-                // entity interactions
                 if (findDistance(player.x, mom.x) < 32 && findDistance(player.y, mom.y) < 32)
                 {
                     statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
