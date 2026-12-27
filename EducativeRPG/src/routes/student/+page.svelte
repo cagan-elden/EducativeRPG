@@ -24,10 +24,22 @@
 
     // game engine related stuff
     let gameCanvas = $state();
-
     
     // game-status text handler
     let statusbarText = $state("Anlaşılan bi şeyler yaşanmış, git ve **annenle** konuş ...");
+
+    // dialogs
+    let momDialog = [
+        "Yavrum da yavrum, sen uyuyuvereyken neler neler yaşandı bi bilsen!",
+        "Gece vakti bi patlama mı ne öyle bi şey oluverdi ve ...",
+        "Etrafta **hilkat garibesi** kılıklı **mahlukatlar** dolaşıveriyor!",
+        "İlimcan deden de seni çağırıveriyor,",
+        "**AMANİNNN**, Rabb'im sonumuzu hayreyle inşallah!"
+    ];
+
+    let dialogFlags = {
+        leaveHouseFlag: false
+    }
 
     // effect makes sure the site is dynamic
     $effect (() => {
@@ -43,19 +55,29 @@
         // entities
         const player = new Entity(renderer, 0, 0, 32, 32);
 
-        const knight = new Entity(renderer, 32, -32, 32, 32);
+        const knight = new Entity(renderer, 32, 2108, 32, 32);
         const mom    = new Entity(renderer, -32, -164, 32, 32);
+        const dede   = new Entity(renderer, 768, -75, 32, 32);
 
         // triggers
         let momDialogEasterEggTrigger = false;
 
-        // entity manager
-        const evEntityManager = new EntityManager();
+        let dialogState = {
+            active: false,
+            i: -1,
+            lastInput: 0
+        }
+
+        // entity managers
+        const evEntityManager        = new EntityManager();
+        const cayirEntityManager     = new EntityManager();
+        const gozlemeviEntityManager = new EntityManager();
 
         // scenes
-        const cayir = new Scene(renderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png');
-        const ev    = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png', evEntityManager);
-        const kale  = new Scene(renderer, '/gameAssets/Scenes/kale/groundmap.png', '/gameAssets/Scenes/kale/collisionmap.png')
+        const cayir     = new Scene(renderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png', cayirEntityManager);
+        const ev        = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png', evEntityManager);
+        const gozlemevi = new Scene(renderer, '/gameAssets/Scenes/gozlemevi/groundmap.png', '/gameAssets/Scenes/gozlemevi/collisionmap.png', gozlemeviEntityManager);
+        const kale      = new Scene(renderer, '/gameAssets/Scenes/kale/groundmap.png', '/gameAssets/Scenes/kale/collisionmap.png');
 
         // scene manager
         const sceneManager = new SceneManager(player);
@@ -63,9 +85,14 @@
         sceneManager.insertScene('ev', ev);
         sceneManager.insertScene('cayir', cayir);
         sceneManager.insertScene('kale', kale);
+        sceneManager.insertScene('gozlemevi', gozlemevi);
 
         // assigning entities to entity managers
         evEntityManager.insertEntity('mom', mom);
+
+        cayirEntityManager.insertEntity('knight', knight);
+
+        gozlemeviEntityManager.insertEntity('dede', dede);
 
         // player movement control
         const playerMovement = new MovementController(player, input, 4);
@@ -88,6 +115,19 @@
 
         const changeScene = async (sceneId, spawnX, spawnY) => {
             await sceneManager.loadScene(sceneId, spawnX, spawnY);
+
+            switch (sceneId) {
+                case 'cayir':
+                    await renderer.loadImage('/gameAssets/Entity/knight/knight.png');
+                    break;
+            
+                case 'gozlemevi':
+                    await renderer.loadImage('/gameAssets/Entity/dede/dede.png');
+                    break;
+                
+                default:
+                    break;
+            }
         }
 
         // anything that will be looped is going to be written here
@@ -98,6 +138,16 @@
 
             if (sceneManager.activeScene == ev) {
                 sceneManager.activeScene.entityManager.getEntity('mom').setSprite('/gameAssets/Entity/mom/mom.png');
+            }
+
+            else if (sceneManager.activeScene == cayir) {
+                sceneManager.activeScene.entityManager.getEntity('knight').setSprite('/gameAssets/Entity/knight/knight.png');
+
+                statusbarText = "*İlimcan dedeni* evinin hemen altındaki gözlemevinde bul"
+            }
+
+            else if (sceneManager.activeScene == gozlemevi) {
+                sceneManager.activeScene.entityManager.getEntity('dede').setSprite('/gameAssets/Entity/dede/dede.png');
             }
 
             const deltaTime = Math.min(
@@ -120,25 +170,57 @@
             let dx = Math.abs(player.x - 0);
             let dy = Math.abs(player.y - 0);
 
-            // entity interactions
-            if (findDistance(player.x, mom.x) < 32 && findDistance(player.y, mom.y) < 32)
-            {
-                statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
-                momDialogEasterEggTrigger=true;
-
-                if (input.isKeyDown('KeyE'))
+            if (sceneManager.activeScene == ev) {
+                // entity interactions
+                if (findDistance(player.x, mom.x) < 32 && findDistance(player.y, mom.y) < 32)
                 {
-                    statusbarText = "Yavrim da yavrim, sen uyurken Kayın Köyünde neler neler oldu bilion mu?";
-                }
-            }
-            else if(momDialogEasterEggTrigger == true)
-            {
-                statusbarText = "niye anandan kaçion? Git konuş işte kadıncağızla ..."
-            }
+                    statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
+                    momDialogEasterEggTrigger = true;
 
+                    if (input.isKeyDown('KeyE') && Date.now() - dialogState.lastInput >= 500)
+                    {
+                        momDialogEasterEggTrigger = false;
+                        dialogState.active = true;
+
+                        dialogState.i += 1;
+                        dialogState.lastInput = Date.now();
+
+                        if (dialogState.i == momDialog.length) {
+                            dialogState.active = false;
+                            momDialogEasterEggTrigger = false;
+
+                            dialogFlags.leaveHouseFlag = true;
+                        }
+                    }
+
+                    if (dialogState.active == true)
+                    {
+                        statusbarText = momDialog[dialogState.i];
+                    }
+                }
+
+                else if(momDialogEasterEggTrigger == true)
+                {
+                    statusbarText = "niye anandan kaçion? Git konuş işte kadıncağızla ..."
+                }
+
+                if (dialogFlags.leaveHouseFlag == true) { statusbarText = "*İlimcan dedeni* bulmak için **dışarı** çık ..."; }
+            }
             // scene changers
-            if (input.isKeyDown('KeyE') && findDistance(player.x, 0) < 25 && findDistance(player.y, 0) < 25 && sceneManager.activeScene == ev) { changeScene('cayir', -50, 2108); }
-            else if (input.isKeyDown('KeyE') && findDistance(player.x, 3550) < 25 && findDistance(player.y, 368) < 25 && sceneManager.activeScene == cayir) { changeScene('kale', 578, 2844); }
+            if (input.isKeyDown('KeyE') && findDistance(player.x, 0) < 25 && findDistance(player.y, 0) < 25 && sceneManager.activeScene == ev) {
+
+                changeScene('cayir', -50, 2108);
+
+            } else if (input.isKeyDown('KeyE') && findDistance(player.x, 3550) < 25 && findDistance(player.y, 368) < 25 && sceneManager.activeScene == cayir) {
+
+                changeScene('kale', 578, 2844);
+
+            } else if (input.isKeyDown('KeyE') && findDistance(player.x, -46) < 32 && findDistance(player.y, 2408) < 32 && sceneManager.activeScene == cayir) {
+
+                changeScene('gozlemevi', 768, 392);
+                statusbarText = "*İlimcan **EJDERRR** dedeni* koridorun sonunda bul ...";
+
+            }
 
             renderer.clear();
 
@@ -171,7 +253,7 @@
     }
 
     onMount(() => { 
-        noticeDialog?.showModal();
+        // noticeDialog?.showModal();
      });
 
     let repeat = [1,2];
