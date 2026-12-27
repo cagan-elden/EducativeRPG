@@ -284,6 +284,9 @@
         const elf   = new Entity(renderer, 1710, 1959, 32, 32);
         const demon = new Entity(renderer, 1874, 1759, 32, 32);
 
+        const king = new Entity(renderer, 594, 100, 32, 32);
+        const wildHuntCastle1 = new Entity(renderer, 802, 1336, 32, 32);
+
         // triggers
         let momDialogEasterEggTrigger = false;
 
@@ -297,12 +300,13 @@
         const evEntityManager        = new EntityManager();
         const cayirEntityManager     = new EntityManager();
         const gozlemeviEntityManager = new EntityManager();
+        const kaleEntityManager      = new EntityManager();
 
         // scenes
         const cayir     = new Scene(renderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png', cayirEntityManager);
         const ev        = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png', evEntityManager);
         const gozlemevi = new Scene(renderer, '/gameAssets/Scenes/gozlemevi/groundmap.png', '/gameAssets/Scenes/gozlemevi/collisionmap.png', gozlemeviEntityManager);
-        const kale      = new Scene(renderer, '/gameAssets/Scenes/kale/groundmap.png', '/gameAssets/Scenes/kale/collisionmap.png');
+        const kale      = new Scene(renderer, '/gameAssets/Scenes/kale/groundmap.png', '/gameAssets/Scenes/kale/collisionmap.png', kaleEntityManager);
 
         // scene manager
         const sceneManager = new SceneManager(player);
@@ -326,6 +330,9 @@
 
         cayirEntityManager.insertEntity('elf', elf);
         cayirEntityManager.insertEntity('demon', demon);
+
+        kaleEntityManager.insertEntity('king', king);
+        kaleEntityManager.insertEntity('wildhunt4', wildHuntCastle1);
 
         // player movement control
         const playerMovement = new MovementController(player, input, 4);
@@ -367,6 +374,10 @@
                 case 'gozlemevi':
                     await renderer.loadImage('/gameAssets/Entity/dede/dede.png');
                     break;
+
+                case 'kale':
+                    await renderer.loadImage('/gameAssets/Entity/king/king.png');
+                    break;
                 
                 default:
                     break;
@@ -401,6 +412,11 @@
 
             else if (sceneManager.activeScene == gozlemevi) {
                 sceneManager.activeScene.entityManager.getEntity('dede').setSprite('/gameAssets/Entity/dede/dede.png');
+            }
+
+            else if (sceneManager.activeScene == kale) {
+                sceneManager.activeScene.entityManager.getEntity('king').setSprite('/gameAssets/Entity/king/king.png');
+                sceneManager.activeScene.entityManager.getEntity('wildhunt4').setSprite('/gameAssets/Entity/knight/knight.png');
             }
 
             const deltaTime = Math.min(
