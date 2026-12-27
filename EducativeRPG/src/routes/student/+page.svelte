@@ -188,7 +188,8 @@
         leaveGozlemeviFlag: false,
         squareFlag: false,
         wildhunt: false,
-        winfight: false
+        winfight: false,
+        elfFlag: false
     }
 
     let isDialogStateReset = false;
@@ -226,6 +227,10 @@
                             case 'wildhunt':
                                 dialogFlags.wildhunt = true;
                                 break;
+
+                            case 'elf':
+                                dialogFlags.elfFlag = true;
+                                break;
                             
                             default:
                                 break;
@@ -261,7 +266,8 @@
         const villager1 = new Entity(renderer, 64, 2108, 32, 32);
         const villager2 = new Entity(renderer, 160, 2108, 32, 32);
 
-        const elf = new Entity(renderer, 1710, 1959, 32, 32);
+        const elf   = new Entity(renderer, 1710, 1959, 32, 32);
+        const demon = new Entity(renderer, 1874, 1759, 32, 32);
 
         // triggers
         let momDialogEasterEggTrigger = false;
@@ -304,6 +310,7 @@
         cayirEntityManager.insertEntity('wildhunt3', wildHuntNpc3);
 
         cayirEntityManager.insertEntity('elf', elf);
+        cayirEntityManager.insertEntity('demon', demon);
 
         // player movement control
         const playerMovement = new MovementController(player, input, 4);
@@ -338,6 +345,7 @@
                         await renderer.loadImage('/gameAssets/Entity/npc1/npc.png');
                         await renderer.loadImage('/gameAssets/Entity/npc2/npc.png');
                         await renderer.loadImage('/gameAssets/Entity/elf/elf.png');
+                        await renderer.loadImage('/gameAssets/Entity/demon/demon.png');
                     }
                     break;
             
@@ -366,6 +374,7 @@
                 sceneManager.activeScene.entityManager.getEntity('wildhunt3').setSprite('/gameAssets/Entity/knight/knight.png');
 
                 sceneManager.activeScene.entityManager.getEntity('elf').setSprite('/gameAssets/Entity/elf/elf.png');
+                sceneManager.activeScene.entityManager.getEntity('demon').setSprite('/gameAssets/Entity/demon/demon.png');
 
                 sceneManager.activeScene.entityManager.getEntity('villager1').setSprite('/gameAssets/Entity/npc1/npc.png');
                 sceneManager.activeScene.entityManager.getEntity('villager2').setSprite('/gameAssets/Entity/npc2/npc.png');
@@ -466,8 +475,6 @@
                 }
             }
 
-            if (dialogFlags.winfight) { statusbarText = "**Karadal**'a git"; isDialogStateReset = false; }
-
             // I'm creating sth like this just to avoid errors for sure - I'm not sure ;( -
             if (sceneManager.activeScene == cayir && dialogFlags.winfight == true) {
                 if (isDialogStateReset == false)
@@ -476,10 +483,20 @@
                     dialogState.i = -1;
                     isDialogStateReset = true;
                 }
+                
+                if (dialogFlags.winfight) {
+                    if (!dialogState.active) { 
+                        statusbarText = "**Karadal**'a git";
+                    }
+                }
 
-                statusbarText = "**[E]**'ye basarak konuşabilirsin ...";
+                if ((findDistance(player.x, elf.x) < 32 && findDistance(player.y, elf.y) < 32)) {
+                    if (!dialogState.active) { statusbarText = "**[E]**'ye basarak konuşabilirsin ..."; }
 
-                dialogHandler('elf', elfDialog);
+                    dialogHandler('elf', elfDialog);
+                }
+
+                if (dialogFlags.elfFlag == true) { statusbarText = "*Meydan*'da **İblis** ile savaş ..."; }
             }
 
             // scene changers
