@@ -5,7 +5,7 @@
 
     let subjects      = $derived(data.subjects);
 
-    let subjectDialog;
+    let subjectDialog = $state();
 </script>
 
 <div class="crud-header">
