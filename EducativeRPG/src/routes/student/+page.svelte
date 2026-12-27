@@ -28,7 +28,7 @@
     // effect makes sure the site is dynamic
     $effect (() => {
         // renderers
-        const renderer  = new Renderer(gameCanvas);
+        const renderer = new Renderer(gameCanvas);
 
         // input listener
         const input = new InputListener();
@@ -40,7 +40,7 @@
         const player = new Entity(renderer, 0, 0, 32, 32);
 
         const knight = new Entity(renderer, 32, -32, 32, 32);
-        const mom    = new Entity(renderer, 64, -32, 32, 32);
+        const mom    = new Entity(renderer, -32, -164, 32, 32);
 
         // entity manager
         const evEntityManager = new EntityManager();
@@ -58,7 +58,6 @@
         sceneManager.insertScene('kale', kale);
 
         // assigning entities to entity managers
-        evEntityManager.insertEntity('knight', knight);
         evEntityManager.insertEntity('mom', mom);
 
         // player movement control
@@ -70,7 +69,6 @@
 
             camera.bindTo(player);
 
-            await renderer.loadImage('/gameAssets/Entity/knight/knight.png');
             await renderer.loadImage('/gameAssets/Entity/mom/mom.png');
 
             await renderer.loadImage('/gameAssets/Entity/player/walkYneg/frame0.png');
@@ -92,7 +90,6 @@
             console.log("game loop running ...");
 
             if (sceneManager.activeScene == ev) {
-                sceneManager.activeScene.entityManager.getEntity('knight').setSprite('/gameAssets/Entity/knight/knight.png');
                 sceneManager.activeScene.entityManager.getEntity('mom').setSprite('/gameAssets/Entity/mom/mom.png');
             }
 
