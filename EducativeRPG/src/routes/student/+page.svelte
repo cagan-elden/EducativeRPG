@@ -131,6 +131,7 @@
 	import { MovementController } from "#lib/gameEngine/adapters/MovementControl.js";
 	import { SceneManager } from "#lib/gameEngine/Scene/SceneManager.js";
 	import { EntityManager } from "#lib/gameEngine/Entity/EntityManager.js";
+	import { enhance } from "$app/forms";
 
     /* GAME ENGINE PART */
 
@@ -661,9 +662,14 @@
 
                     <!-- cevapları shuffle'lamaya ugrasamayacagim -->
                     <div class="question-choices">
-                        {#each q.question_choices as choice, i}
-                            <button class="choice-button" onclick={ () => submitQuestion(i) }>{@html choice }</button>
-                        {/each}
+                        <form action="?/insertAnswer" method="post" use:enhance>
+                            {#each q.question_choices as choice, i}
+                                <button class="choice-button" type="submit" name="choiceId" onclick={ () => submitQuestion(i) } value={ i }>{@html choice }</button>
+                            {/each}
+
+                            <!-- I've even given up on security at this point -->
+                            <input type="hidden" name="questionId" value={ q.question_id }>
+                        </form>
                     </div>
                 {/each}
             </div>
