@@ -36,6 +36,18 @@
 
     let question = $state([]);
 
+     let resetValues = () => {
+        playerHealth = 100;
+        enemyHealth  = 100;
+
+        turnNotifier = "";
+        turnCounter = 1;
+
+        questionTurn = false;
+        question = [];
+        skillSelect = false;
+     }
+
     let enemyTurn = () => {
         questionTurn = false;
         skillSelect  = false;
@@ -45,6 +57,7 @@
                 turnNotifier = "**Galibiyet!**";
             }, 3000);
 
+            resetValues();
             fightDialog?.close();
             return;
         }
@@ -189,10 +202,12 @@
         squareFlag: false,
         wildhunt: false,
         winfight: false,
-        elfFlag: false
+        elfFlag: false,
+        demonFlag: false
     }
 
     let isDialogStateReset = false;
+    let wasDialogReset = false; // I declared this for fight dialogs
 
     // effect makes sure the site is dynamic
     $effect (() => {
@@ -497,6 +512,12 @@
                 }
 
                 if (dialogFlags.elfFlag == true) { statusbarText = "*Meydan*'da **İblis** ile savaş ..."; }
+
+                if (dialogFlags.elfFlag == true && findDistance(player.x, demon.x) < 64 && findDistance(player.y, demon.y) < 64 && dialogFlags.demonFlag == false) {
+                    if (!fightDialog?.open) { fightDialog?.showModal(); dialogFlags.demonFlag = true; }
+                }
+
+                if (dialogFlags.demonFlag == true) { statusbarText = "*Kuzeydoğu*'da bulunan **Pleiades Kalesi**'ne git ..." }
             }
 
             // scene changers
