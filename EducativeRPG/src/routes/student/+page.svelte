@@ -412,9 +412,34 @@
 
     let question = $state([]);
 
+    let enemyTurn = () => {
+        if (enemyHealth <= 0) {
+            setTimeout(() => {
+                turnNotifier = "**Galibiyet!**";
+            }, 3000);
+
+            fightDialog?.close();
+        }
+
+        turnNotifier = "*Düşman* bi şey yapmaya hazirlanio";
+
+        setTimeout(() => {
+            enemyAttack();
+            turnNotifier = "Düşman saldırı kullandı";
+
+            if (playerHealth <= 0) {
+                playerHealth = 1;
+                turnNotifier += "\n**OMORI** pes etmedi.";
+            }
+
+            turnCounter = 1;
+        }, 1000);
+    }
+
     let attack = () => {
         enemyHealth -= Math.floor(Math.random() * 6) + 5;
         turnCounter = 2;
+        enemyTurn();
     }
 
     let enemyAttack = () => {
@@ -448,6 +473,7 @@
         }
 
         turnCounter = 2;
+        enemyTurn();
     }
 
     let giveUp = () => {
@@ -542,7 +568,7 @@
     <div class="dialog-child-container">
         <div class="dummy-class">
                 <div class="status-container">
-                    <span class="fight-status">{@html clearTags(turnNotifier) }</span>
+                    <span class="fight-status">{@html rendMD(turnNotifier) }</span>
                     <em class="turn-status">sıra sende, ne yapmayı planlıyorsun?</em>
                 </div>
 
