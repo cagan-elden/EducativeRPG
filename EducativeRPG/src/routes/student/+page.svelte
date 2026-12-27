@@ -26,8 +26,8 @@
     let playerHealth = $state(100);
     let enemyHealth  = $state(100);
 
-    let enemyName = "VAHŞİ AV";
-    let enemyFoto = "/gameAssets/Entity/knight/knight.png";
+    let enemyName = $state("VAHŞİ AV");
+    let enemyFoto = $state("/gameAssets/Entity/knight/knight.png");
 
     let turnNotifier = $state("");
     let turnCounter  = $state(1); // 1 means player, 2 means enemy
