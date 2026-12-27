@@ -132,6 +132,7 @@
 	import { SceneManager } from "#lib/gameEngine/Scene/SceneManager.js";
 	import { EntityManager } from "#lib/gameEngine/Entity/EntityManager.js";
 	import { enhance } from "$app/forms";
+	import { fail } from "@sveltejs/kit";
 
     /* GAME ENGINE PART */
 
@@ -662,9 +663,21 @@
 
                     <!-- cevapları shuffle'lamaya ugrasamayacagim -->
                     <div class="question-choices">
-                        <form action="?/insertAnswer" method="post" use:enhance>
+                        <form action="?/insertAnswer" method="post" use:enhance={
+                            ({ formData }) => {
+                                const choiceId = Number(formData.get('choiceId'));
+
+                                return async ({ result, update }) => {
+                                    if (result.type === 'success' && result.data?.success) {
+                                        submitQuestion(choiceId);
+                                    }
+
+                                    await update({ reset: false });
+                                };
+                            }}>
+
                             {#each q.question_choices as choice, i}
-                                <button class="choice-button" type="submit" name="choiceId" onclick={ () => submitQuestion(i) } value={ i }>{@html choice }</button>
+                                <button class="choice-button" type="submit" name="choiceId" value={ i }>{@html choice }</button>
                             {/each}
 
                             <!-- I've even given up on security at this point -->
