@@ -27,6 +27,7 @@
     let enemyHealth  = $state(100);
 
     let enemyName = "VAHŞİ AV";
+    let enemyFoto = "/gameAssets/Entity/knight/knight.png";
 
     let turnNotifier = $state("");
     let turnCounter  = $state(1); // 1 means player, 2 means enemy
@@ -203,7 +204,9 @@
         wildhunt: false,
         winfight: false,
         elfFlag: false,
-        demonFlag: false
+        demonFlag: false,
+        castleKnightFlag: false,
+        castleKingFlag: false
     }
 
     let isDialogStateReset = false;
@@ -496,6 +499,8 @@
                 {
                     statusbarText = "**[E]**'ye basarak konuşmayı ilerletebilirsin ...";
 
+                    enemyHealth = 300;
+
                     dialogHandler('wildhunt', wildHuntDialog);
 
                     // open fight dialog
@@ -530,10 +535,34 @@
                 if (dialogFlags.elfFlag == true) { statusbarText = "*Meydan*'da **İblis** ile savaş ..."; }
 
                 if (dialogFlags.elfFlag == true && findDistance(player.x, demon.x) < 64 && findDistance(player.y, demon.y) < 64 && dialogFlags.demonFlag == false) {
+                    enemyHealth = 450;
+                    enemyFoto   = '/gameAssets/Entity/demon/demon.png';
+                    enemyName   = "İBLİS";
+
                     if (!fightDialog?.open) { fightDialog?.showModal(); dialogFlags.demonFlag = true; }
                 }
 
                 if (dialogFlags.demonFlag == true) { statusbarText = "*Kuzeydoğu*'da bulunan **Pleiades Kalesi**'ne git ..." }
+            }
+
+            // castle type shi
+            if (sceneManager.activeScene == kale && dialogFlags.demonFlag == true) {
+                statusbarText = "*ŞENOL*'u bul ...";
+
+                if ((findDistance(player.x, wildHuntCastle1.x) < 128 && findDistance(player.y, wildHuntCastle1.y) < 128 && dialogFlags.castleKnightFlag == false)) {
+                    if (!fightDialog?.open) { enemyHealth = 300; enemyFoto = '/gameAssets/Entity/knight/knight.png'; fightDialog?.showModal(); dialogFlags.castleKnightFlag = true; }
+                }
+
+                if (findDistance(player.x, king.x) < 96 && findDistance(player.y, king.y) < 96 && dialogFlags.castleKingFlag == false) {
+                    enemyHealth = 750;
+                    enemyName   = "SENOL KING 👑";
+                    enemyFoto   = '/gameAssets/cards/test-card.jpg';
+
+                    if (!fightDialog?.open) {
+                        fightDialog?.showModal();
+                        dialogFlags.castleKingFlag = true;
+                    }
+                }
             }
 
             // scene changers
@@ -616,7 +645,7 @@
                 <h3 class="card-title">ALDEBARAN</h3>
 
                 <div class="card-info">
-                    <span><b>sağlık</b> : <progress class="health-bar" value={ playerHealth } max=100></progress> <span class="mini-text">{ playerHealth }/100 hp</span></span>
+                    <span><b>sağlık</b> : <progress class="health-bar" value={ playerHealth } max=300></progress> <span class="mini-text">{ playerHealth }/100 hp</span></span>
                     <span><b>ruh hâli</b> : mutlu</span>
                 </div>
             </div>
@@ -642,15 +671,14 @@
 
         <div class="game-card" id="enemy-card">
             <div class="card-header">
-                <img src="/gameAssets/Entity/knight/knight.png" alt="couldn't load asset ..." draggable="false" class="card-img">
+                <img src={ enemyFoto } alt="couldn't load asset ..." draggable="false" class="card-img">
             </div>
 
             <div class="card-body">
                 <h3 class="card-title">{ enemyName }</h3>
 
                 <div class="card-info">
-                    <span><b>sağlık</b> : <progress value={ enemyHealth } class="health-bar" id="enemy-health" max=100></progress> <span class="mini-text">{ enemyHealth }/100 hp</span></span>
-                    <span><b>ruh hâli</b> : mutlu</span>
+                    <span><b>sağlık</b> : <progress value={ enemyHealth } class="health-bar" id="enemy-health" max=750></progress> <span class="mini-text">{ enemyHealth }/750 hp</span></span>
                 </div>
             </div>
         </div>
