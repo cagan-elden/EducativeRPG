@@ -1,6 +1,6 @@
 
 export class Scene {
-    constructor (renderer, groundmap, collisionmap) {
+    constructor (renderer, groundmap, collisionmap, entityManager) {
         this.renderer = renderer;
 
         this.groundmap    = groundmap;
@@ -10,6 +10,8 @@ export class Scene {
 
         this.sceneWidth  = 0;
         this.sceneHeight = 0;
+
+        this.entityManager = entityManager;
     }
 
     // initializes a scene

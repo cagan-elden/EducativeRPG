@@ -10,6 +10,7 @@
 	import { MovementController } from "#lib/gameEngine/adapters/MovementControl.js";
 	import { SceneManager } from "#lib/gameEngine/Scene/SceneManager.js";
 	import { onMount } from "svelte";
+	import { EntityManager } from "#lib/gameEngine/Entity/EntityManager.js";
 
     /* GAME ENGINE PART */
 
@@ -38,9 +39,15 @@
         // entities
         const player = new Entity(renderer, 0, 0, 32, 32);
 
+        const knight = new Entity(renderer, 32, -32, 32, 32);
+        const mom    = new Entity(renderer, 64, -32, 32, 32);
+
+        // entity manager
+        const evEntityManager = new EntityManager();
+
         // scenes
         const cayir = new Scene(renderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png');
-        const ev    = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png');
+        const ev    = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png', evEntityManager);
         const kale  = new Scene(renderer, '/gameAssets/Scenes/kale/groundmap.png', '/gameAssets/Scenes/kale/collisionmap.png')
 
         // scene manager
@@ -50,6 +57,10 @@
         sceneManager.insertScene('cayir', cayir);
         sceneManager.insertScene('kale', kale);
 
+        // assigning entities to entity managers
+        evEntityManager.insertEntity('knight', knight);
+        evEntityManager.insertEntity('mom', mom);
+
         // player movement control
         const playerMovement = new MovementController(player, input, 4);
 
@@ -58,6 +69,9 @@
             await sceneManager.loadScene('ev', 58, -174);
 
             camera.bindTo(player);
+
+            await renderer.loadImage('/gameAssets/Entity/knight/knight.png');
+            await renderer.loadImage('/gameAssets/Entity/mom/mom.png');
 
             await renderer.loadImage('/gameAssets/Entity/player/walkYneg/frame0.png');
             await renderer.loadImage('/gameAssets/Entity/player/walkYpos/frame0.png');
@@ -76,6 +90,11 @@
 
         const gameLoop = (timestamp) => {
             console.log("game loop running ...");
+
+            if (sceneManager.activeScene == ev) {
+                sceneManager.activeScene.entityManager.getEntity('knight').setSprite('/gameAssets/Entity/knight/knight.png');
+                sceneManager.activeScene.entityManager.getEntity('mom').setSprite('/gameAssets/Entity/mom/mom.png');
+            }
 
             const deltaTime = Math.min(
                 (timestamp - lastFrame) / 1000,
@@ -106,6 +125,8 @@
             // Player rendering
             sceneManager.activeScene.draw(camera, -385, -475);
             player.draw(camera);
+
+            sceneManager.activeScene.entityManager.spawnAllEntity(camera);
 
             requestAnimationFrame(gameLoop);
         };
