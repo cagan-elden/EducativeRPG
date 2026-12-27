@@ -29,6 +29,7 @@
                     };
                 }}>
                 <input type="text" name="subjectName" placeholder="tema adı giriniz ...">
+                <input type="text" name="skillName" placeholder="yetenek adı giriniz ...">
                 <button type="submit">oluştur</button>
             </form>
         </div>

@@ -28,11 +28,13 @@ export const actions = {
         const data = await request.formData();
 
         const subjectName = data.get('subjectName');
+        const skillName   = data.get('skillName');
             
         const [userData]    = await conn`SELECT session_user_id FROM sessions WHERE session_value=${ sessionValue }`;
         const [teacherData] = await conn`SELECT teacher_profession FROM teachers WHERE teacher_user_id=${ userData.session_user_id }`;
 
-        const query = await conn`INSERT INTO subjects (subject_title, subject_lesson) VALUES (${ subjectName }, ${ teacherData.teacher_profession })`;
+        const [query]  = await conn`INSERT INTO subjects (subject_title, subject_lesson) VALUES (${ subjectName }, ${ teacherData.teacher_profession }) RETURNING subject_id`;
+        const query2 = await conn`INSERT INTO skills (skill_name, skill_subject_id) VALUES (${skillName}, ${ query.subject_id })`;
 
         return { success : true };
     }

@@ -335,6 +335,7 @@
 
                     dialogHandler('wildhunt', wildHuntDialog);
 
+                    // open fight dialog
                     if (!fightDialog.open && dialogFlags.wildhunt) {
                         fightDialog.showModal();
                     }
@@ -381,6 +382,7 @@
     let { data } = $props();
 
     let questions = $derived(data.questions);
+    let skills    = $derived(data.skills);
 
     // dialog stuff
     let fightDialog;
@@ -396,7 +398,43 @@
 
     let repeat = [1,2];
 
-    let abilitySelect = () => {
+    /* fight dialog related stuff */
+    let playerHealth = $state(100);
+    let enemyHealth  = $state(100);
+
+    let enemyName = "VAHŞİ AV";
+
+    let turnNotifier = $state("");
+    let turnCounter  = 1; // 1 means player, 2 means enemy
+
+    let questionTurn = $state(false);
+    let skillSelect  = $state(false);
+
+    let question = $state([]);
+
+    let attack = () => {
+        enemyHealth -= Math.floor(Math.random() * 6) + 5;
+        turnCounter = 2;
+    }
+
+    let skillSet = () => {
+        skillSelect = true;
+    }
+
+    let selectSkill = (subjectId) => {
+        //for (let i = 0; i < questions.length; i++) {
+        const availableQuestions = questions.filter(q => q.question_subject_id === subjectId);
+
+        const i = Math.floor(Math.random() * availableQuestions.length);
+
+        question = [availableQuestions[i]];
+
+        questionTurn = true;
+        skillSelect = false;
+        //}
+    }
+
+    let submitQuestion = (choiceId) => {
 
     }
 </script>
@@ -437,43 +475,46 @@
 
         <div class="game-card" id="player-card">
             <div class="card-header">
-                <img src="/gameAssets/cards/test-card.jpg" alt="couldn't load asset ..." draggable="false" class="card-img">
+                <img src="/gameAssets/Entity/player/walkYneg/frame0.png" alt="couldn't load asset ..." draggable="false" class="card-img">
             </div>
 
             <div class="card-body">
-                <h3 class="card-title">HERO</h3>
+                <h3 class="card-title">ALDEBARAN</h3>
 
                 <div class="card-info">
-                    <span><b>sağlık</b> : <progress value="60" class="health-bar"></progress> <span class="mini-text">100/100 hp</span></span>
+                    <span><b>sağlık</b> : <progress class="health-bar" value={ playerHealth } max=100></progress> <span class="mini-text">{ playerHealth }/100 hp</span></span>
                     <span><b>ruh hâli</b> : mutlu</span>
                 </div>
             </div>
         </div>
 
-        <div class="question-card">
-            {#each questions as q}
-                <div class="question-text">
-                    {@html rendMD(q.question_text) }
-                </div>
+        
+        {#if questionTurn}
+            <div class="question-card">
+                {#each question as q}
+                    <div class="question-text">
+                        {@html rendMD(q.question_text) }
+                    </div>
 
-                <div class="question-choices">
-                    {#each q.question_choices as choice}
-                        <button class="choice-button">{@html choice }</button>
-                    {/each}
-                </div>
-            {/each}
-        </div>
+                    <div class="question-choices">
+                        {#each q.question_choices as choice}
+                            <button class="choice-button" onclick={ choice }>{@html choice }</button>
+                        {/each}
+                    </div>
+                {/each}
+            </div>
+        {/if}
 
         <div class="game-card" id="enemy-card">
             <div class="card-header">
-                <img src="/gameAssets/cards/test-card.jpg" alt="couldn't load asset ..." draggable="false" class="card-img">
+                <img src="/gameAssets/Entity/knight/knight.png" alt="couldn't load asset ..." draggable="false" class="card-img">
             </div>
 
             <div class="card-body">
-                <h3 class="card-title">ENTITY</h3>
+                <h3 class="card-title">{ enemyName }</h3>
 
                 <div class="card-info">
-                    <span><b>sağlık</b> : <progress value="60" class="health-bar" id="enemy-health"></progress> <span class="mini-text">100/100 hp</span></span>
+                    <span><b>sağlık</b> : <progress value={ enemyHealth } class="health-bar" id="enemy-health" max=100></progress> <span class="mini-text">{ enemyHealth }/100 hp</span></span>
                     <span><b>ruh hâli</b> : mutlu</span>
                 </div>
             </div>
@@ -484,16 +525,23 @@
     <div class="dialog-child-container">
         <div class="dummy-class">
                 <div class="status-container">
-                    <span class="fight-status"><b>ENTITY</b> <em>yetenek</em> kullanarak <b>10hp</b> hasar verdi ...</span>
+                    <span class="fight-status">{ turnNotifier }</span>
                     <em class="turn-status">sıra sende, ne yapmayı planlıyorsun?</em>
                 </div>
 
-                <div class="decision-container">
-                    <button class="decision-button">SALDIR</button>
-                    <button class="decision-button">YETENEK KULLAN</button>
-                    <button class="decision-button">SAVUN</button>
-                    <button class="decision-button">KAÇ</button>
-                </div>
+                {#if !skillSelect}
+                    <div class="decision-container">
+                        <button class="decision-button" onclick={ attack }>SALDIR</button>
+                        <button class="decision-button" onclick={ skillSet }>YETENEK KULLAN</button>
+                        <button class="decision-button">SAVUN</button>
+                    </div>
+                {:else}
+                    <div class="decision-container">
+                        {#each skills as skill}
+                            <button class="decision-button" id={ skill.skill_id } onclick={ () => selectSkill(skill.skill_subject_id) }>{ skill.skill_name }</button>
+                        {/each}
+                    </div>
+                {/if}
             </div>
         </div>
 </dialog>
@@ -505,5 +553,5 @@
     </div>
 </div>
 
-<!-- <button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button> -->
+<button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button>
 
