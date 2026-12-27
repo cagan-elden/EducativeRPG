@@ -123,14 +123,14 @@
     }
 
     // game engine related imports
-	import { Scene } from "#lib/gameEngine/Scene/Scene.js";
+	import { Scene } from "#lib/gameEngine/scene/scene.js";
 	import { Renderer } from "#lib/gameEngine/adapters/Renderer.js";
-	import { Entity } from "#lib/gameEngine/Entity/Entity.js";
-	import { Camera } from "#lib/gameEngine/adapters/Camera.js";
-	import { InputListener } from "#lib/gameEngine/adapters/InputListener.js";
+	import { Entity } from "#lib/gameEngine/entity/entity.js";
+	import { Camera } from "#lib/gameEngine/adapters/camera.js";
+	import { InputListener } from "#lib/gameEngine/adapters/inputListener.js";
 	import { MovementController } from "#lib/gameEngine/adapters/MovementControl.js";
-	import { SceneManager } from "#lib/gameEngine/Scene/SceneManager.js";
-	import { EntityManager } from "#lib/gameEngine/Entity/EntityManager.js";
+	import { SceneManager } from "#lib/gameEngine/scene/SceneManager.js";
+	import { EntityManager } from "#lib/gameEngine/entity/EntityManager.js";
 	import { enhance } from "$app/forms";
 	import { fail } from "@sveltejs/kit";
 
