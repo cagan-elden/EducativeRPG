@@ -323,8 +323,8 @@
             {
                 if (isDialogStateReset == false)
                 {
-                    dialogState.active    = false;
-                    dialogState.i         = -2;
+                    dialogState.active = false;
+                    dialogState.i      = -2;
 
                     isDialogStateReset = true;
                 }
@@ -334,6 +334,10 @@
                     statusbarText = "**[E]**'ye basarak konuşmayı ilerletebilirsin ...";
 
                     dialogHandler('wildhunt', wildHuntDialog);
+
+                    if (!fightDialog.open && dialogFlags.wildhunt) {
+                        fightDialog.showModal();
+                    }
                 }
             }
 
