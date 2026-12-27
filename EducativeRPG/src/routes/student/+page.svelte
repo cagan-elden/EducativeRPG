@@ -62,11 +62,20 @@
         "Allah sonumuzu hayrede **inşallah**!"
     ];
 
+    let wildHuntDialog = [
+        "Qu'est-que je sens? *Un humain* avec **le nerf**.",
+        "Non, ce n'est pas seulement **le nerf**. Il est *le Zirael*.",
+        "On doit **s'enchaîner**!"
+    ]
+
     let dialogFlags = {
         leaveHouseFlag: false,
         leaveGozlemeviFlag: false,
-        squareFlag: false
+        squareFlag: false,
+        wildhunt: false
     }
+
+    let isDialogStateReset = false;
 
     // effect makes sure the site is dynamic
     $effect (() => {
@@ -82,6 +91,8 @@
 
                     if (dialogState.i >= dialogArr.length) {
                         dialogState.active = false;
+                        dialogState.i = -1;
+                        dialogState.lastInput = 0;
 
                         switch (dialogId) {
                             case 'mom':
@@ -94,6 +105,11 @@
 
                             case 'villager':
                                 dialogFlags.squareFlag = true;
+                                break;
+
+                            case 'wildhunt':
+                                dialogFlags.wildhunt = true;
+                                break;
                             
                             default:
                                 break;
@@ -297,7 +313,28 @@
                     dialogHandler('villager', villagerDialog);
                 }
 
-                if (dialogFlags.squareFlag == true) { statusbarText = "**Doğu Kapısına** ilerle ..."; }
+                if (dialogFlags.squareFlag == true) {
+                    statusbarText = "**Doğu Kapısına** ilerle ...";
+                }
+            }
+
+            // wild hunt
+            if (sceneManager.activeScene == cayir && dialogFlags.squareFlag == true && dialogFlags.wildhunt == false)
+            {
+                if (isDialogStateReset == false)
+                {
+                    dialogState.active    = false;
+                    dialogState.i         = -2;
+
+                    isDialogStateReset = true;
+                }
+
+                if ((findDistance(player.x, wildHuntNpc1.x) < 128 && findDistance(player.y, wildHuntNpc1.y) < 128))
+                {
+                    statusbarText = "**[E]**'ye basarak konuşmayı ilerletebilirsin ...";
+
+                    dialogHandler('wildhunt', wildHuntDialog);
+                }
             }
 
             // scene changers
@@ -309,7 +346,7 @@
 
                 changeScene('kale', 578, 2844);
 
-            } else if (input.isKeyDown('KeyE') && findDistance(player.x, -46) < 32 && findDistance(player.y, 2408) < 32 && sceneManager.activeScene == cayir) {
+            } else if (input.isKeyDown('KeyE') && findDistance(player.x, -46) < 32 && findDistance(player.y, 2408) < 32 && dialogFlags.leaveGozlemeviFlag == false &&sceneManager.activeScene == cayir) {
 
                 changeScene('gozlemevi', 768, 344);
 
