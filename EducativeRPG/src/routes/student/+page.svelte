@@ -72,7 +72,8 @@
         leaveHouseFlag: false,
         leaveGozlemeviFlag: false,
         squareFlag: false,
-        wildhunt: false
+        wildhunt: false,
+        winfight: false
     }
 
     let isDialogStateReset = false;
@@ -338,9 +339,13 @@
                     // open fight dialog
                     if (!fightDialog?.open && dialogFlags.wildhunt) {
                         fightDialog?.showModal();
+                        dialogFlags.winfight = true;
                     }
                 }
             }
+
+            
+            if (dialogFlags.winfight) { statusbarText = "**Karadal**'a git"; }
 
             // scene changers
             if (input.isKeyDown('KeyE') && findDistance(player.x, 0) < 25 && findDistance(player.y, 0) < 25 && dialogFlags.leaveHouseFlag == true && sceneManager.activeScene == ev) {
@@ -413,12 +418,16 @@
     let question = $state([]);
 
     let enemyTurn = () => {
+        questionTurn = false;
+        skillSelect  = false;
+
         if (enemyHealth <= 0) {
             setTimeout(() => {
                 turnNotifier = "**Galibiyet!**";
             }, 3000);
 
             fightDialog?.close();
+            return;
         }
 
         turnNotifier = "*Düşman* bi şey yapmaya hazirlanio";
@@ -597,5 +606,5 @@
     </div>
 </div>
 
-<button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button>
+<!-- <button onclick={ () => fightDialog.showModal() }>saldırı diyalog aç</button> -->
 
