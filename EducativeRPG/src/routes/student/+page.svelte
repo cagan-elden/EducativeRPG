@@ -28,6 +28,8 @@
     // game-status text handler
     let statusbarText = $state("Anlaşılan bi şeyler yaşanmış, git ve **annenle** konuş ...");
 
+    let wasNearMom = false;
+
     // dialogs
     let momDialog = [
         "Yavrum da yavrum, sen uyuyuvereyken neler neler yaşandı bi bilsen!",
@@ -37,12 +39,74 @@
         "**AMANİNNN**, Rabb'im sonumuzu hayreyle inşallah!"
     ];
 
+    let dedeDialog = [
+        "Ben de tam seni bekliodum torunum,",
+        "Annenden olanları duymussundur belki, dün gece korkunç bi patlama yasandi ...",
+        "Ve, bilginlerin deyişiyle **Kürelerin Birleşimi** adında bi olay yaşandı,",
+        "Adından da anlaşılabileceği gibi **bizim dünyamız başka bir dünyayla** *iç içe geçti*.",
+        "Bu olayın sonucunda da ne olduğunu belirleyemediğimiz **menfur bir güçle** karşılaştık ...",
+        "Bu **menfur gücün** sonucu olarak da dünyamıza *Elfler*, *Cinler* ve *İblisler* geldi.",
+        "Şu anda kimse ne olduğuna tam hakim değil ama **Lugunica**'da bu *menfur güce* hakim olan birkaç kişi var ...",
+        "Görünen o ki, bu *menfur güç* senin de içinde sükûn ediyor, **Lugunica'nın geleceği** senin elinde.",
+        "Senden bu külliyatı almanı istiyorum, **Kürelerin Birleşimi** yaşandığında evimin hemen önüne düştü.",
+        "İçinde gerçekten de değerli bilgiler var, yolun açık olsun evlat!",
+        "**ps:** (külliyat içeriğini ekleyecek kadar vaktim yok idi, şimdiden özür dilemiş oliyim)"
+    ];
+
+    let villagerDialog = [
+        "Ne mi oldu?!",
+        "Baronumuz **Subaru** katledildi, duymadın mı?",
+        "Kendilerine **Vahşi Av** diyen bi şovalye grubu *Pleiades Kalesi*'ni ele geçirmiş!",
+        "Şimdi de **Vahşi Av** bizim köyümüze doğru geliyor!",
+        "Üstüne üstlük **Doğu Kapısını** da kapatmışlar!",
+        "Allah sonumuzu hayrede **inşallah**!"
+    ];
+
     let dialogFlags = {
-        leaveHouseFlag: false
+        leaveHouseFlag: false,
+        leaveGozlemeviFlag: false,
+        squareFlag: false
     }
 
     // effect makes sure the site is dynamic
     $effect (() => {
+
+        // statusDialog handler, I defined it here because I'm too lazy to create another class etc. etc. with global variables this does the job too.
+        const dialogHandler = (dialogId, dialogArr) => {
+            if (input.isKeyDown('KeyE') && Date.now() - dialogState.lastInput >= 500)
+                {
+                    dialogState.active = true;
+
+                    dialogState.i += 1;
+                    dialogState.lastInput = Date.now();
+
+                    if (dialogState.i >= dialogArr.length) {
+                        dialogState.active = false;
+
+                        switch (dialogId) {
+                            case 'mom':
+                                dialogFlags.leaveHouseFlag = true;
+                                break;
+                        
+                            case 'dede':
+                                dialogFlags.leaveGozlemeviFlag = true;
+                                break;
+
+                            case 'villager':
+                                dialogFlags.squareFlag = true;
+                            
+                            default:
+                                break;
+                        }
+                    }
+                }
+
+                if (dialogState.active == true)
+                {
+                    statusbarText = dialogArr[dialogState.i];
+                }
+        }
+
         // renderers
         const renderer = new Renderer(gameCanvas);
 
@@ -55,9 +119,15 @@
         // entities
         const player = new Entity(renderer, 0, 0, 32, 32);
 
-        const knight = new Entity(renderer, 32, 2108, 32, 32);
         const mom    = new Entity(renderer, -32, -164, 32, 32);
         const dede   = new Entity(renderer, 768, -75, 32, 32);
+
+        const wildHuntNpc1 = new Entity(renderer, 1000, 2208, 32, 32);
+        const wildHuntNpc2 = new Entity(renderer, 1000, 2172, 32, 32);
+        const wildHuntNpc3 = new Entity(renderer, 1000, 2138, 32, 32);
+
+        const villager1 = new Entity(renderer, 64, 2108, 32, 32);
+        const villager2 = new Entity(renderer, 160, 2108, 32, 32);
 
         // triggers
         let momDialogEasterEggTrigger = false;
@@ -90,9 +160,14 @@
         // assigning entities to entity managers
         evEntityManager.insertEntity('mom', mom);
 
-        cayirEntityManager.insertEntity('knight', knight);
+        cayirEntityManager.insertEntity('villager1', villager1);
+        cayirEntityManager.insertEntity('villager2', villager2);
 
         gozlemeviEntityManager.insertEntity('dede', dede);
+
+        cayirEntityManager.insertEntity('wildhunt1', wildHuntNpc1);
+        cayirEntityManager.insertEntity('wildhunt2', wildHuntNpc2);
+        cayirEntityManager.insertEntity('wildhunt3', wildHuntNpc3);
 
         // player movement control
         const playerMovement = new MovementController(player, input, 4);
@@ -116,9 +191,17 @@
         const changeScene = async (sceneId, spawnX, spawnY) => {
             await sceneManager.loadScene(sceneId, spawnX, spawnY);
 
+            dialogState.active    = false;
+            dialogState.i         = -1;
+            dialogState.lastInput = 0;
+
             switch (sceneId) {
                 case 'cayir':
-                    await renderer.loadImage('/gameAssets/Entity/knight/knight.png');
+                    if (dialogFlags.leaveGozlemeviFlag == true) {
+                        await renderer.loadImage('/gameAssets/Entity/knight/knight.png');
+                        await renderer.loadImage('/gameAssets/Entity/npc1/npc.png');
+                        await renderer.loadImage('/gameAssets/Entity/npc2/npc.png');
+                    }
                     break;
             
                 case 'gozlemevi':
@@ -141,9 +224,16 @@
             }
 
             else if (sceneManager.activeScene == cayir) {
-                sceneManager.activeScene.entityManager.getEntity('knight').setSprite('/gameAssets/Entity/knight/knight.png');
+                sceneManager.activeScene.entityManager.getEntity('wildhunt1').setSprite('/gameAssets/Entity/knight/knight.png');
+                sceneManager.activeScene.entityManager.getEntity('wildhunt2').setSprite('/gameAssets/Entity/knight/knight.png');
+                sceneManager.activeScene.entityManager.getEntity('wildhunt3').setSprite('/gameAssets/Entity/knight/knight.png');
 
-                statusbarText = "*İlimcan dedeni* evinin hemen altındaki gözlemevinde bul"
+                sceneManager.activeScene.entityManager.getEntity('villager1').setSprite('/gameAssets/Entity/npc1/npc.png');
+                sceneManager.activeScene.entityManager.getEntity('villager2').setSprite('/gameAssets/Entity/npc2/npc.png');
+
+                if (dialogFlags.farmerDialog == false && dialogFlags.leaveGozlemeviFlag == false) {
+                    statusbarText = "*İlimcan dedeni* evinin hemen altındaki gözlemevinde bul";
+                }
             }
 
             else if (sceneManager.activeScene == gozlemevi) {
@@ -167,47 +257,51 @@
             if (input.isKeyDown('KeyA')) { player.setSprite('/gameAssets/Entity/player/walkXneg/frame0.png'); }
             if (input.isKeyDown('KeyD')) { player.setSprite('/gameAssets/Entity/player/walkXpos/frame0.png'); }
 
-            let dx = Math.abs(player.x - 0);
-            let dy = Math.abs(player.y - 0);
-
-            // ev scene entity interactions
+            // ev entity interactions
             if (sceneManager.activeScene == ev) {
                 if (findDistance(player.x, mom.x) < 32 && findDistance(player.y, mom.y) < 32)
                 {
                     statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
-                    momDialogEasterEggTrigger = true;
+                    dialogHandler('mom', momDialog);
 
-                    if (input.isKeyDown('KeyE') && Date.now() - dialogState.lastInput >= 500)
-                    {
-                        momDialogEasterEggTrigger = false;
-                        dialogState.active = true;
+                    wasNearMom = true;
+                } else {
+                    statusbarText = "Anlaşılan bi şeyler yaşanmış, git ve **annenle** konuş ...";
 
-                        dialogState.i += 1;
-                        dialogState.lastInput = Date.now();
-
-                        if (dialogState.i == momDialog.length) {
-                            dialogState.active = false;
-                            momDialogEasterEggTrigger = false;
-
-                            dialogFlags.leaveHouseFlag = true;
-                        }
-                    }
-
-                    if (dialogState.active == true)
-                    {
-                        statusbarText = momDialog[dialogState.i];
-                    }
-                }
-
-                else if(momDialogEasterEggTrigger == true)
-                {
-                    statusbarText = "niye anandan kaçion? Git konuş işte kadıncağızla ..."
+                    if (wasNearMom == true) { statusbarText = "**Anandan** niye kaçion, git konuş hadi kadıncağızla"; }
                 }
 
                 if (dialogFlags.leaveHouseFlag == true) { statusbarText = "*İlimcan dedeni* bulmak için **dışarı** çık ..."; }
             }
+
+            // gozlemevi entity interactions
+            if (sceneManager.activeScene == gozlemevi) {
+                statusbarText = "*İlimcan **EJDERRR** dedeni* koridorun sonunda bul ...";
+
+                if (findDistance(player.x, dede.x) < 32 && findDistance(player.y, dede.y) < 32)
+                {
+                    statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
+                    dialogHandler('dede', dedeDialog);
+                }
+
+                if (dialogFlags.leaveGozlemeviFlag == true) { statusbarText = "Gözlemevinin üzerindeki *Meydan*'a git ..."; }
+            }
+
+            // cayir entity interactions
+            if (sceneManager.activeScene == cayir && dialogFlags.leaveGozlemeviFlag == true) {
+                statusbarText = "Meydanda köylüleri sorup soruştur ...";
+
+                if ((findDistance(player.x, villager1.x) < 32 && findDistance(player.y, villager1.y) < 32) || (findDistance(player.x, villager2.x) < 32 && findDistance(player.y, villager2.y) < 32))
+                {
+                    statusbarText = "**[E]**'ye basarak etkileşime geçebilirsin ...";
+                    dialogHandler('villager', villagerDialog);
+                }
+
+                if (dialogFlags.squareFlag == true) { statusbarText = "**Doğu Kapısına** ilerle ..."; }
+            }
+
             // scene changers
-            if (input.isKeyDown('KeyE') && findDistance(player.x, 0) < 25 && findDistance(player.y, 0) < 25 && sceneManager.activeScene == ev) {
+            if (input.isKeyDown('KeyE') && findDistance(player.x, 0) < 25 && findDistance(player.y, 0) < 25 && dialogFlags.leaveHouseFlag == true && sceneManager.activeScene == ev) {
 
                 changeScene('cayir', -50, 2108);
 
@@ -217,8 +311,11 @@
 
             } else if (input.isKeyDown('KeyE') && findDistance(player.x, -46) < 32 && findDistance(player.y, 2408) < 32 && sceneManager.activeScene == cayir) {
 
-                changeScene('gozlemevi', 768, 392);
-                statusbarText = "*İlimcan **EJDERRR** dedeni* koridorun sonunda bul ...";
+                changeScene('gozlemevi', 768, 344);
+
+            } else if (input.isKeyDown('KeyE') && findDistance(player.x, 768) < 32 && findDistance(player.y, 416) < 32 && dialogFlags.leaveGozlemeviFlag == true && sceneManager.activeScene == gozlemevi) {
+
+                changeScene('cayir', -50, 2447);
 
             }
 

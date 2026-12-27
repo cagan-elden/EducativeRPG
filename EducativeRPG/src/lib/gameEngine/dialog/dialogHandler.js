@@ -1,4 +1,4 @@
-const dialogHandler = (input, dialogState, dialogFlags, statusbar, dialogArr) => {
+export const dialogHandler = (dialogArr) => {
     if (input.isKeyDown('KeyE') && Date.now() - dialogState.lastInput >= 500)
         {
             // momDialogEasterEggTrigger = false;
@@ -17,6 +17,6 @@ const dialogHandler = (input, dialogState, dialogFlags, statusbar, dialogArr) =>
 
         if (dialogState.active == true)
         {
-            statusbar = dialogArr[dialogState.i];
+            statusbarText = dialogArr[dialogState.i];
         }
 }
