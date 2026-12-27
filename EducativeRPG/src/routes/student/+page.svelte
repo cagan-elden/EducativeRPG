@@ -336,8 +336,8 @@
                     dialogHandler('wildhunt', wildHuntDialog);
 
                     // open fight dialog
-                    if (!fightDialog.open && dialogFlags.wildhunt) {
-                        fightDialog.showModal();
+                    if (!fightDialog?.open && dialogFlags.wildhunt) {
+                        fightDialog?.showModal();
                     }
                 }
             }
@@ -405,7 +405,7 @@
     let enemyName = "VAHŞİ AV";
 
     let turnNotifier = $state("");
-    let turnCounter  = 1; // 1 means player, 2 means enemy
+    let turnCounter  = $state(1); // 1 means player, 2 means enemy
 
     let questionTurn = $state(false);
     let skillSelect  = $state(false);
@@ -415,6 +415,16 @@
     let attack = () => {
         enemyHealth -= Math.floor(Math.random() * 6) + 5;
         turnCounter = 2;
+    }
+
+    let enemyAttack = () => {
+        playerHealth -= Math.floor(Math.random() * 6) + 10;
+        turnCounter = 1;
+    }
+
+    let enemySkillAttack = () => {
+        playerHealth -= Math.floor(Math.random() * 6) + 15;
+        turnCounter = 1;
     }
 
     let skillSet = () => {
@@ -434,8 +444,14 @@
 
     let submitQuestion = (choiceId) => {
         if (choiceId == question[0].question_answer_id) {
-            enemyHealth -= Math.floor(Math.random() * 6) + 10;;
+            enemyHealth -= Math.floor(Math.random() * 6) + 10;
         }
+
+        turnCounter = 2;
+    }
+
+    let giveUp = () => {
+        turnNotifier = "**OMORI** pes etmedi.";
     }
 </script>
 
@@ -496,6 +512,7 @@
                         {@html rendMD(q.question_text) }
                     </div>
 
+                    <!-- cevapları shuffle'lamaya ugrasamayacagim -->
                     <div class="question-choices">
                         {#each q.question_choices as choice, i}
                             <button class="choice-button" onclick={ () => submitQuestion(i) }>{@html choice }</button>
@@ -525,7 +542,7 @@
     <div class="dialog-child-container">
         <div class="dummy-class">
                 <div class="status-container">
-                    <span class="fight-status">{ turnNotifier }</span>
+                    <span class="fight-status">{@html clearTags(turnNotifier) }</span>
                     <em class="turn-status">sıra sende, ne yapmayı planlıyorsun?</em>
                 </div>
 
@@ -534,6 +551,7 @@
                         <button class="decision-button" onclick={ attack }>SALDIR</button>
                         <button class="decision-button" onclick={ skillSet }>YETENEK KULLAN</button>
                         <button class="decision-button">SAVUN</button>
+                        <button class="decision-button" onclick={ giveUp }>KAÇ</button>
                     </div>
                 {:else}
                     <div class="decision-container">
