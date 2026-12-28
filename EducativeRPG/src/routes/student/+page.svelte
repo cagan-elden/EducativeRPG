@@ -1,5 +1,5 @@
 <script>
-    import rendMD, { clearTags } from "@caganelden/markdjs";
+    import rendMD, { clearTags } from "#lib/markdjs/main.js";
 	import { onMount } from "svelte";
 
     // get onload data

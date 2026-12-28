@@ -1,5 +1,5 @@
 <script>
-    import rendMD, { clearTags } from "@caganelden/markdjs";
+    import rendMD, { clearTags } from "#lib/markdjs/main.js";
     import { enhance } from "$app/forms";
     import createArrayLiteral from "#lib/tools/stringManipulator.js";
 
