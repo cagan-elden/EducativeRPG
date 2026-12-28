@@ -27,7 +27,7 @@
     let enemyHealth  = $state(100);
 
     let enemyName = $state("VAHŞİ AV");
-    let enemyFoto = $state("/gameAssets/Entity/knight/knight.png");
+    let enemyFoto = $state("/gameAssets/entity/knight/knight.png");
 
     let turnNotifier = $state("");
     let turnCounter  = $state(1); // 1 means player, 2 means enemy
@@ -308,10 +308,10 @@
         const kaleEntityManager      = new EntityManager();
 
         // scenes
-        const cayir     = new Scene(renderer, '/gameAssets/Scenes/cayir/groundmap.png', '/gameAssets/Scenes/cayir/collisionmap.png', cayirEntityManager);
-        const ev        = new Scene(renderer, '/gameAssets/Scenes/ev/groundmap.png', '/gameAssets/Scenes/ev/collisionmap.png', evEntityManager);
-        const gozlemevi = new Scene(renderer, '/gameAssets/Scenes/gozlemevi/groundmap.png', '/gameAssets/Scenes/gozlemevi/collisionmap.png', gozlemeviEntityManager);
-        const kale      = new Scene(renderer, '/gameAssets/Scenes/kale/groundmap.png', '/gameAssets/Scenes/kale/collisionmap.png', kaleEntityManager);
+        const cayir     = new Scene(renderer, '/gameAssets/scenes/cayir/groundmap.png', '/gameAssets/scenes/cayir/collisionmap.png', cayirEntityManager);
+        const ev        = new Scene(renderer, '/gameAssets/scenes/ev/groundmap.png', '/gameAssets/scenes/ev/collisionmap.png', evEntityManager);
+        const gozlemevi = new Scene(renderer, '/gameAssets/scenes/gozlemevi/groundmap.png', '/gameAssets/scenes/gozlemevi/collisionmap.png', gozlemeviEntityManager);
+        const kale      = new Scene(renderer, '/gameAssets/scenes/kale/groundmap.png', '/gameAssets/scenes/kale/collisionmap.png', kaleEntityManager);
 
         // scene manager
         const sceneManager = new SceneManager(player);
@@ -352,17 +352,16 @@
 
             camera.bindTo(player);
 
-            
             console.log("case2 passed");
 
-            await renderer.loadImage('/gameAssets/Entity/mom/mom.png');
+            await renderer.loadImage('/gameAssets/entity/mom/mom.png');
 
             console.log("case3 passed");
 
-            await renderer.loadImage('/gameAssets/Entity/player/walkYneg/frame0.png');
-            await renderer.loadImage('/gameAssets/Entity/player/walkYpos/frame0.png');
-            await renderer.loadImage('/gameAssets/Entity/player/walkXneg/frame0.png');
-            await renderer.loadImage('/gameAssets/Entity/player/walkXpos/frame0.png');
+            await renderer.loadImage('/gameAssets/entity/player/walkYneg/frame0.png');
+            await renderer.loadImage('/gameAssets/entity/player/walkYpos/frame0.png');
+            await renderer.loadImage('/gameAssets/entity/player/walkXneg/frame0.png');
+            await renderer.loadImage('/gameAssets/entity/player/walkXpos/frame0.png');
 
             requestAnimationFrame(gameLoop);
         }
@@ -377,20 +376,20 @@
             switch (sceneId) {
                 case 'cayir':
                     if (dialogFlags.leaveGozlemeviFlag == true) {
-                        await renderer.loadImage('/gameAssets/Entity/knight/knight.png');
-                        await renderer.loadImage('/gameAssets/Entity/npc1/npc.png');
-                        await renderer.loadImage('/gameAssets/Entity/npc2/npc.png');
-                        await renderer.loadImage('/gameAssets/Entity/elf/elf.png');
-                        await renderer.loadImage('/gameAssets/Entity/demon/demon.png');
+                        await renderer.loadImage('/gameAssets/entity/knight/knight.png');
+                        await renderer.loadImage('/gameAssets/entity/npc1/npc.png');
+                        await renderer.loadImage('/gameAssets/entity/npc2/npc.png');
+                        await renderer.loadImage('/gameAssets/entity/elf/elf.png');
+                        await renderer.loadImage('/gameAssets/entity/demon/demon.png');
                     }
                     break;
             
                 case 'gozlemevi':
-                    await renderer.loadImage('/gameAssets/Entity/dede/dede.png');
+                    await renderer.loadImage('/gameAssets/entity/dede/dede.png');
                     break;
 
                 case 'kale':
-                    await renderer.loadImage('/gameAssets/Entity/king/king.png');
+                    await renderer.loadImage('/gameAssets/entity/king/king.png');
                     break;
                 
                 default:
@@ -407,19 +406,19 @@
             console.log("game loop running ...");
 
             if (sceneManager.activeScene == ev) {
-                sceneManager.activeScene.entityManager.getEntity('mom').setSprite('/gameAssets/Entity/mom/mom.png');
+                sceneManager.activeScene.entityManager.getEntity('mom').setSprite('/gameAssets/entity/mom/mom.png');
             }
 
             else if (sceneManager.activeScene == cayir) {
-                sceneManager.activeScene.entityManager.getEntity('wildhunt1').setSprite('/gameAssets/Entity/knight/knight.png');
-                sceneManager.activeScene.entityManager.getEntity('wildhunt2').setSprite('/gameAssets/Entity/knight/knight.png');
-                sceneManager.activeScene.entityManager.getEntity('wildhunt3').setSprite('/gameAssets/Entity/knight/knight.png');
+                sceneManager.activeScene.entityManager.getEntity('wildhunt1').setSprite('/gameAssets/entity/knight/knight.png');
+                sceneManager.activeScene.entityManager.getEntity('wildhunt2').setSprite('/gameAssets/entity/knight/knight.png');
+                sceneManager.activeScene.entityManager.getEntity('wildhunt3').setSprite('/gameAssets/entity/knight/knight.png');
 
-                sceneManager.activeScene.entityManager.getEntity('elf').setSprite('/gameAssets/Entity/elf/elf.png');
-                sceneManager.activeScene.entityManager.getEntity('demon').setSprite('/gameAssets/Entity/demon/demon.png');
+                sceneManager.activeScene.entityManager.getEntity('elf').setSprite('/gameAssets/entity/elf/elf.png');
+                sceneManager.activeScene.entityManager.getEntity('demon').setSprite('/gameAssets/entity/demon/demon.png');
 
-                sceneManager.activeScene.entityManager.getEntity('villager1').setSprite('/gameAssets/Entity/npc1/npc.png');
-                sceneManager.activeScene.entityManager.getEntity('villager2').setSprite('/gameAssets/Entity/npc2/npc.png');
+                sceneManager.activeScene.entityManager.getEntity('villager1').setSprite('/gameAssets/entity/npc1/npc.png');
+                sceneManager.activeScene.entityManager.getEntity('villager2').setSprite('/gameAssets/entity/npc2/npc.png');
 
                 if (dialogFlags.squareFlag == false && dialogFlags.leaveGozlemeviFlag == false) {
                     statusbarText = "*İlimcan dedeni* evinin hemen altındaki gözlemevinde bul";
@@ -427,12 +426,12 @@
             }
 
             else if (sceneManager.activeScene == gozlemevi) {
-                sceneManager.activeScene.entityManager.getEntity('dede').setSprite('/gameAssets/Entity/dede/dede.png');
+                sceneManager.activeScene.entityManager.getEntity('dede').setSprite('/gameAssets/entity/dede/dede.png');
             }
 
             else if (sceneManager.activeScene == kale) {
-                sceneManager.activeScene.entityManager.getEntity('king').setSprite('/gameAssets/Entity/king/king.png');
-                sceneManager.activeScene.entityManager.getEntity('wildhunt4').setSprite('/gameAssets/Entity/knight/knight.png');
+                sceneManager.activeScene.entityManager.getEntity('king').setSprite('/gameAssets/entity/king/king.png');
+                sceneManager.activeScene.entityManager.getEntity('wildhunt4').setSprite('/gameAssets/entity/knight/knight.png');
             }
 
             const deltaTime = Math.min(
@@ -447,10 +446,10 @@
 
             console.log(player.x, player.y);
 
-            if (input.isKeyDown('KeyW')) { player.setSprite('/gameAssets/Entity/player/walkYpos/frame0.png'); }
-            if (input.isKeyDown('KeyS')) { player.setSprite('/gameAssets/Entity/player/walkYneg/frame0.png'); }
-            if (input.isKeyDown('KeyA')) { player.setSprite('/gameAssets/Entity/player/walkXneg/frame0.png'); }
-            if (input.isKeyDown('KeyD')) { player.setSprite('/gameAssets/Entity/player/walkXpos/frame0.png'); }
+            if (input.isKeyDown('KeyW')) { player.setSprite('/gameAssets/entity/player/walkYpos/frame0.png'); }
+            if (input.isKeyDown('KeyS')) { player.setSprite('/gameAssets/entity/player/walkYneg/frame0.png'); }
+            if (input.isKeyDown('KeyA')) { player.setSprite('/gameAssets/entity/player/walkXneg/frame0.png'); }
+            if (input.isKeyDown('KeyD')) { player.setSprite('/gameAssets/entity/player/walkXpos/frame0.png'); }
 
             // ev entity interactions
             if (sceneManager.activeScene == ev) {
@@ -549,7 +548,7 @@
 
                 if (dialogFlags.elfFlag == true && findDistance(player.x, demon.x) < 64 && findDistance(player.y, demon.y) < 64 && dialogFlags.demonFlag == false) {
                     enemyHealth = 450;
-                    enemyFoto   = '/gameAssets/Entity/demon/demon.png';
+                    enemyFoto   = '/gameAssets/entity/demon/demon.png';
                     enemyName   = "İBLİS";
 
                     if (!fightDialog?.open) { fightDialog?.showModal(); dialogFlags.demonFlag = true; }
@@ -563,7 +562,7 @@
                 statusbarText = "*ŞENOL*'u bul ...";
 
                 if ((findDistance(player.x, wildHuntCastle1.x) < 128 && findDistance(player.y, wildHuntCastle1.y) < 128 && dialogFlags.castleKnightFlag == false)) {
-                    if (!fightDialog?.open) { enemyHealth = 300; enemyFoto = '/gameAssets/Entity/knight/knight.png'; fightDialog?.showModal(); dialogFlags.castleKnightFlag = true; }
+                    if (!fightDialog?.open) { enemyHealth = 300; enemyFoto = '/gameAssets/entity/knight/knight.png'; fightDialog?.showModal(); dialogFlags.castleKnightFlag = true; }
                 }
 
                 if (findDistance(player.x, king.x) < 96 && findDistance(player.y, king.y) < 96 && dialogFlags.castleKingFlag == false) {
@@ -651,7 +650,7 @@
 
         <div class="game-card" id="player-card">
             <div class="card-header">
-                <img src="/gameAssets/Entity/player/walkYneg/frame0.png" alt="couldn't load asset ..." draggable="false" class="card-img">
+                <img src="/gameAssets/entity/player/walkYneg/frame0.png" alt="couldn't load asset ..." draggable="false" class="card-img">
             </div>
 
             <div class="card-body">
