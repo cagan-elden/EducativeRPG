@@ -578,7 +578,7 @@
             }
 
             // special dialog for the ones who actually finish the game
-            if (dialogFlags.castleKingFlag == true) {
+            if (dialogFlags.castleKingFlag == true && !fightDialog?.open) {
                 noticeDialog.showModal();
             }
 
