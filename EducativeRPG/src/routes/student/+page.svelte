@@ -551,7 +551,7 @@
                     enemyFoto   = '/gameAssets/entity/demon/demon.png';
                     enemyName   = "İBLİS";
 
-                    if (!fightDialog?.open) { fightDialog?.showModal(); dialogFlags.demonFlag = true; }
+                    if (!fightDialog?.open) { fightDialog?.showModal(); dialogFlags.demonFlag = true; playerHealth=300; }
                 }
 
                 if (dialogFlags.demonFlag == true) { statusbarText = "*Kuzeydoğu*'da bulunan **Pleiades Kalesi**'ne git ..." }
@@ -562,7 +562,7 @@
                 statusbarText = "*ŞENOL*'u bul ...";
 
                 if ((findDistance(player.x, wildHuntCastle1.x) < 128 && findDistance(player.y, wildHuntCastle1.y) < 128 && dialogFlags.castleKnightFlag == false)) {
-                    if (!fightDialog?.open) { enemyHealth = 300; enemyFoto = '/gameAssets/entity/knight/knight.png'; fightDialog?.showModal(); dialogFlags.castleKnightFlag = true; }
+                    if (!fightDialog?.open) { enemyHealth = 300; enemyFoto = '/gameAssets/entity/knight/knight.png'; fightDialog?.showModal(); dialogFlags.castleKnightFlag = true; playerHealth=300; }
                 }
 
                 if (findDistance(player.x, king.x) < 96 && findDistance(player.y, king.y) < 96 && dialogFlags.castleKingFlag == false) {
