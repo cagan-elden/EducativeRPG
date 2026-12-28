@@ -340,7 +340,7 @@
         kaleEntityManager.insertEntity('wildhunt4', wildHuntCastle1);
 
         // player movement control
-        const playerMovement = new MovementController(player, input, 4);
+        const playerMovement = new MovementController(player, input, 2);
 
         // this is how the first scene gets initialized
         const initGame = async () => {
