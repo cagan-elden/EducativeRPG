@@ -93,8 +93,8 @@
     justify-content: center;
 }
 .fight-dialog .card-container .game-card .card-img {
-    min-width: 7.5em;
-    min-height: 7.5em;
+    width: 7.5em;
+    height: 8em;
     border: 3px solid #ccc;
     border-style: groove;
     border-radius: 0.25em;
