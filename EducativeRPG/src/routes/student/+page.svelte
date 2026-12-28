@@ -23,7 +23,7 @@
     let repeat = [1,2];
 
     /* fight dialog related stuff */
-    let playerHealth = $state(100);
+    let playerHealth = $state(300);
     let enemyHealth  = $state(100);
 
     let enemyName = $state("VAHŞİ AV");
@@ -38,7 +38,7 @@
     let question = $state([]);
 
      let resetValues = () => {
-        playerHealth = 100;
+        playerHealth = 300;
         enemyHealth  = 100;
 
         turnNotifier = "";
@@ -657,7 +657,7 @@
                 <h3 class="card-title">ALDEBARAN</h3>
 
                 <div class="card-info">
-                    <span><b>sağlık</b> : <progress class="health-bar" value={ playerHealth } max=300></progress> <span class="mini-text">{ playerHealth }/100 hp</span></span>
+                    <span><b>sağlık</b> : <progress class="health-bar" value={ playerHealth } max=300></progress> <span class="mini-text">{ playerHealth }/300 hp</span></span>
                     <span><b>ruh hâli</b> : mutlu</span>
                 </div>
             </div>
