@@ -27,7 +27,7 @@
     let enemyHealth  = $state(100);
 
     let enemyName = $state("VAHŞİ AV");
-    let enemyFoto = $state("/gameAssets/entity/knight/knight.png");
+    let enemyFoto = $state("/gameAssets/cards/amele-card.jpg");
 
     let turnNotifier = $state("");
     let turnCounter  = $state(1); // 1 means player, 2 means enemy
@@ -548,7 +548,7 @@
 
                 if (dialogFlags.elfFlag == true && findDistance(player.x, demon.x) < 64 && findDistance(player.y, demon.y) < 64 && dialogFlags.demonFlag == false) {
                     enemyHealth = 450;
-                    enemyFoto   = '/gameAssets/entity/demon/demon.png';
+                    enemyFoto   = '/gameAssets/cards/demon-card.jpg';
                     enemyName   = "İBLİS";
 
                     if (!fightDialog?.open) { fightDialog?.showModal(); dialogFlags.demonFlag = true; playerHealth=300; }
@@ -562,7 +562,7 @@
                 statusbarText = "*ŞENOL*'u bul ...";
 
                 if ((findDistance(player.x, wildHuntCastle1.x) < 128 && findDistance(player.y, wildHuntCastle1.y) < 128 && dialogFlags.castleKnightFlag == false)) {
-                    if (!fightDialog?.open) { enemyHealth = 300; enemyFoto = '/gameAssets/entity/knight/knight.png'; fightDialog?.showModal(); dialogFlags.castleKnightFlag = true; playerHealth=300; }
+                    if (!fightDialog?.open) { enemyHealth = 300; enemyFoto = '/gameAssets/cards/elf-card.jpg'; fightDialog?.showModal(); dialogFlags.castleKnightFlag = true; playerHealth=300; }
                 }
 
                 if (findDistance(player.x, king.x) < 96 && findDistance(player.y, king.y) < 96 && dialogFlags.castleKingFlag == false) {
@@ -650,7 +650,7 @@
 
         <div class="game-card" id="player-card">
             <div class="card-header">
-                <img src="/gameAssets/entity/player/walkYneg/frame0.png" alt="couldn't load asset ..." draggable="false" class="card-img">
+                <img src="/gameAssets/cards/player-card.jpg" alt="couldn't load asset ..." draggable="false" class="card-img">
             </div>
 
             <div class="card-body">
@@ -740,9 +740,11 @@
 </dialog>
 
 <!-- this will appear as a player notifier & guider -->
-<div class="game-status">
-    <div class="text-container">
-        {@html clearTags(statusbarText) }
+<div class="game-status-container">
+    <div class="game-status">
+        <div class="text-container">
+            {@html clearTags(statusbarText) }
+        </div>
     </div>
 </div>
 
