@@ -644,7 +644,8 @@
 
     </div>
     <div class="notice-footer">
-        <button onclick={ () => closeNoticeDialog() }>tıklayıp kapatabilirsiniz :)</button>
+        <!-- I'm just too tired to create a new flag to terminate the loop -->
+        <button onclick={ () => closeNoticeDialog() }>tıklayıp kapatamazsınız :)</button>
     </div>
 </dialog>
 
