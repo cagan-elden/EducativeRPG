@@ -392,6 +392,8 @@
         // anything that will be looped is going to be written here
         let lastFrame = 0;
 
+        console.log("avant gameloop");
+
         const gameLoop = (timestamp) => {
             console.log("game loop running ...");
 
