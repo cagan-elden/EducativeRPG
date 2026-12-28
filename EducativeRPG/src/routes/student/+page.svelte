@@ -344,11 +344,20 @@
 
         // this is how the first scene gets initialized
         const initGame = async () => {
+            console.log("initGame started");
+
             await sceneManager.loadScene('ev', 58, -174);
+            
+            console.log("ev loaded");
 
             camera.bindTo(player);
 
+            
+            console.log("case2 passed");
+
             await renderer.loadImage('/gameAssets/Entity/mom/mom.png');
+
+            console.log("case3 passed");
 
             await renderer.loadImage('/gameAssets/Entity/player/walkYneg/frame0.png');
             await renderer.loadImage('/gameAssets/Entity/player/walkYpos/frame0.png');
