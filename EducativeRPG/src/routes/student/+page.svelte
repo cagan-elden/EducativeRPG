@@ -740,11 +740,9 @@
 </dialog>
 
 <!-- this will appear as a player notifier & guider -->
-<div class="game-status-container">
-    <div class="game-status">
-        <div class="text-container">
-            {@html clearTags(statusbarText) }
-        </div>
+<div class="game-status">
+    <div class="text-container">
+        {@html clearTags(statusbarText) }
     </div>
 </div>
 
