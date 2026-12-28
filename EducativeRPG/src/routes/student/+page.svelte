@@ -577,6 +577,11 @@
                 }
             }
 
+            // special dialog for the ones who actually finish the game
+            if (dialogFlags.castleKingFlag == true) {
+                noticeDialog.showModal();
+            }
+
             // scene changers
             if (input.isKeyDown('KeyE') && findDistance(player.x, 0) < 25 && findDistance(player.y, 0) < 25 && dialogFlags.leaveHouseFlag == true && sceneManager.activeScene == ev) {
 
@@ -624,23 +629,22 @@
     <div class="notice-body">
         <div class="main-text-container">
             <p class="notice-text">
-                Öncelikle <b>TÜBİTAK</b> projemize destek olduğunuz için sağolun ve
-                oyunu geliştirmeyi hâlen tam bitiremedim o yüzden size demo tarzı bi şey oynattığım için de kusuruma bakmayın.
+                Oyunu sonuna kadar oynadığınız için saolun :)
             </p>
 
             <p class="notice-text">
-                Bu projeyi <b>TÜBİTAK</b> süreci bittikten sonra da devam ettirmek istiyorum o yüzden herhangi bi <i>öneriniz</i> veya yakaladığınız bi <i>hata</i> varsa <a href="https://github.com/cagan-elden" target="_blank">github</a> üzerinden bana iletebilirsiniz veya <b>11/FLB</b>'de beni bulabilirsiniz.
+                Projeyi <b>TÜBİTAK</b> sürecinden sonra da devam ettirmek istiyorum o yüzden <i>olsa güzel olurdu</i> dediğiniz veya <i>bulduğunuz hataları</i> <a href="https://github.com/cagan-elden" target="_blank">github</a> hesabım üzerinden bana iletebilirsiniz.
             </p>
         </div>
 
         <div class="notice-end-container">
-            <span class="notice-end"><i>İyi oyunlar dilerim :)</i></span>
+            <span class="notice-end"><i>Oyunu bitiren sana bi özel teşekkür :)</i></span>
             <span>- Çağan Bora Eldenk</span>
         </div>
 
     </div>
     <div class="notice-footer">
-        <button onclick={ () => closeNoticeDialog() }>tıklayıp oyuna başlayabilirsiniz</button>
+        <button onclick={ () => closeNoticeDialog() }>tıklayıp kapatabilirsiniz :)</button>
     </div>
 </dialog>
 
