@@ -79,7 +79,7 @@
     }
 
     let attack = () => {
-        enemyHealth -= Math.floor(Math.random() * 6) + 5;
+        enemyHealth += Math.floor(Math.random() * 6) + 5;
         turnCounter = 2;
         enemyTurn();
     }
@@ -513,6 +513,10 @@
 
                     enemyHealth = 300;
 
+                    if (enemyHealth > 300) {
+                        enemyHealth = 300;
+                    }
+
                     dialogHandler('wildhunt', wildHuntDialog);
 
                     // open fight dialog
@@ -548,6 +552,11 @@
 
                 if (dialogFlags.elfFlag == true && findDistance(player.x, demon.x) < 64 && findDistance(player.y, demon.y) < 64 && dialogFlags.demonFlag == false) {
                     enemyHealth = 450;
+
+                    if (enemyHealth > 450) {
+                        enemyHealth = 450;
+                    }
+
                     enemyFoto   = '/gameAssets/cards/demon-card.jpg';
                     enemyName   = "İBLİS";
 
@@ -562,11 +571,16 @@
                 statusbarText = "*ŞENOL*'u bul ...";
 
                 if ((findDistance(player.x, wildHuntCastle1.x) < 128 && findDistance(player.y, wildHuntCastle1.y) < 128 && dialogFlags.castleKnightFlag == false)) {
-                    if (!fightDialog?.open) { enemyHealth = 300; enemyFoto = '/gameAssets/cards/elf-card.jpg'; fightDialog?.showModal(); dialogFlags.castleKnightFlag = true; playerHealth=300; }
+                    if (!fightDialog?.open) { enemyHealth = 300; if(enemyHealth > 300) { enemyHealth = 300; } enemyFoto = '/gameAssets/cards/elf-card.jpg'; fightDialog?.showModal(); dialogFlags.castleKnightFlag = true; playerHealth=300; }
                 }
 
                 if (findDistance(player.x, king.x) < 96 && findDistance(player.y, king.y) < 96 && dialogFlags.castleKingFlag == false) {
                     enemyHealth = 750;
+
+                    if (enemyHealth > 750) {
+                        enemyHealth = 750;
+                    }
+
                     enemyName   = "SENOL KING 👑";
                     enemyFoto   = '/gameAssets/cards/test-card.jpg';
 
